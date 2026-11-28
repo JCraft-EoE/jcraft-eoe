@@ -1,6 +1,7 @@
 package net.arna.jcraft.client.gui.screen;
 
 import lombok.NonNull;
+import net.arna.jcraft.JCraft;
 import net.arna.jcraft.api.attack.MoveMap;
 import net.arna.jcraft.api.attack.enums.MoveClass;
 import net.arna.jcraft.api.component.living.CommonStandComponent;
@@ -23,6 +24,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.FormattedCharSequence;
 
@@ -33,6 +35,9 @@ public class MainMenuScreen extends Screen {
 
     public static final Component NORMAL_MOVES = Component.translatable("jcraft.gui.normal_moves");
     public static final Component SPECIAL_MOVES = Component.translatable("jcraft.gui.special_moves");
+    public static final ResourceLocation MENU_SCREEN = JCraft.id("textures/gui/menu_screen.png");
+    public static final ResourceLocation MENU_BOXES = JCraft.id("textures/gui/menu_boxes.png");
+    public static final ResourceLocation MENU_EXTRAS = JCraft.id("textures/gui/menu_extras.png");
 
     protected StandEntity<?,?> stand;
     protected List<Integer> skins;
@@ -62,10 +67,10 @@ public class MainMenuScreen extends Screen {
     // add components in this method
     @Override
     protected void init() {
-        final BnbList bnbList = new BnbList(Minecraft.getInstance(), width / 4, height / 2, height / 2, height, 9*2);
-        bnbList.setLeftPos(width/2);
+        final BnbList bnbList = new BnbList(Minecraft.getInstance(), 64, 186, upperLeftY() + 9, 214, 9*2);
+        bnbList.setLeftPos(upperLeftX() + 89);
         addRenderableWidget(bnbList);
-        final int skinBtnY = 6*height/7 + 10;
+        /*final int skinBtnY = 6*height/7 + 10;
         final int skinBtnHeight = height - skinBtnY;
         final Button prevSkinBtn = Button.builder(Component.literal("<"), button -> setDisplayedSkin(stand.getSkin()-1))
                 .bounds(3*width/4, skinBtnY, Math.max(2, 5*width/6 - 3*width/4), Math.max(2, skinBtnHeight))
@@ -78,10 +83,18 @@ public class MainMenuScreen extends Screen {
         final Button nextSkinBtn = Button.builder(Component.literal(">"), button -> setDisplayedSkin(stand.getSkin()+1))
                 .bounds(11*width/12, skinBtnY, Math.max(2, width - 11*width/12), Math.max(2, skinBtnHeight))
                 .build();
-        addRenderableWidget(nextSkinBtn);
+        addRenderableWidget(nextSkinBtn);*/
     }
 
-    protected void setDisplayedSkin(int skin) {
+    protected int upperLeftX() {
+        return width/2 - 116;
+    }
+
+    protected int upperLeftY() {
+        return height/2 - 107;
+    }
+
+    protected void setDisplayedSkin(final int skin) {
         final int skinCount = stand.getStandData().getInfo().getSkinCount();
         final int actualSkin = (skin + skinCount) % skinCount;
         stand.setSkin(actualSkin);
@@ -134,8 +147,10 @@ public class MainMenuScreen extends Screen {
     @Override
     public void render(final @NonNull GuiGraphics guiGraphics, final int mouseX, final int mouseY, final float partialTick) {
         renderBackground(guiGraphics);
-        super.render(guiGraphics, mouseX, mouseY, partialTick); // takes care of the scroll widget and such
-        if (stand != null) {
+        super.render(guiGraphics, mouseX, mouseY, partialTick); // takes care of the scroll widgets and such
+        guiGraphics.blit(MENU_SCREEN, upperLeftX(), upperLeftY(), 12, 21, 233, 204);
+        guiGraphics.blit(MENU_BOXES, upperLeftX() + 5, upperLeftY() - 16, 19, 5, 226, 214);
+        /*if (stand != null) {
             guiGraphics.drawString(font, NORMAL_MOVES, 10, height/7 + 10, 0xFFFFFF);
             guiGraphics.drawString(font, SPECIAL_MOVES, width/4 + 10, height/7 + 10, 0xFFFFFF);
             final MoveMap<?,?> moveMap = stand.getMoveMap();
@@ -182,6 +197,8 @@ public class MainMenuScreen extends Screen {
             // stand render
             InventoryScreen.renderEntityInInventoryFollowsMouse(guiGraphics, 7*width/8, 8*height/14 + 10, 45, 7f*width/8 - mouseX, 8f*height/14 + 10 - mouseY, stand);
         }
+        */
+
     }
 
     protected static void drawMoveString(final @NonNull GuiGraphics guiGraphics, final @NonNull Font font, final @NonNull MoveMap.Entry<?,?> move, final boolean isVariant, final int x, final int y, final int color) {
