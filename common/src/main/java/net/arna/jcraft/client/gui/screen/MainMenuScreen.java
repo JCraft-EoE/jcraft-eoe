@@ -8,6 +8,7 @@ import net.arna.jcraft.api.component.living.CommonStandComponent;
 import net.arna.jcraft.api.stand.StandEntity;
 import net.arna.jcraft.api.stand.StandType;
 import net.arna.jcraft.api.stand.StandTypeUtil;
+import net.arna.jcraft.common.config.JServerConfig;
 import net.arna.jcraft.common.item.StandDiscItem;
 import net.arna.jcraft.common.util.JUtils;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
@@ -39,9 +40,11 @@ public class MainMenuScreen extends Screen {
     protected StandEntity<?,?> stand;
     protected List<Integer> skins;
 
-    BnbList bnbList;
+    SingleLine standName;
     MovesList normalMoves;
     MovesList specialMoves;
+    SingleLine skinName;
+    BnbList bnbList;
 
     public MainMenuScreen() {
         super(Component.literal("JCraft Menu"));
@@ -67,15 +70,25 @@ public class MainMenuScreen extends Screen {
     @Override
     protected void init() {
         final Minecraft instance = Minecraft.getInstance();
-        bnbList = new BnbList(instance, 58, 186, upperLeftY() + 9, upperLeftY() + 195, 9*2);
-        bnbList.setLeftPos(upperLeftX() + 87);
-        addRenderableWidget(bnbList);
-        normalMoves = new MovesList(instance, 58, 88, upperLeftY() + 9, upperLeftY() + 97, 9, false);
-        normalMoves.setLeftPos(upperLeftX() + 11);
-        addRenderableWidget(normalMoves);
-        specialMoves = new MovesList(instance, 58, 88, upperLeftY() + 107, upperLeftY() + 195, 9, true);
-        specialMoves.setLeftPos(upperLeftX() + 11);
-        addRenderableWidget(specialMoves);
+        if (stand != null) {
+            final int upperLeftX = upperLeftX();
+            final int upperLeftY = upperLeftY();
+            standName = new SingleLine(instance, 63, 16, upperLeftY - 16, upperLeftY, 10, stand.getStandData().getInfo().getName());
+            standName.setLeftPos(upperLeftX + 166);
+            addRenderableWidget(standName);
+            normalMoves = new MovesList(instance, 58, 88, upperLeftY + 9, upperLeftY + 97, 9, false);
+            normalMoves.setLeftPos(upperLeftX + 11);
+            addRenderableWidget(normalMoves);
+            specialMoves = new MovesList(instance, 58, 88, upperLeftY + 107, upperLeftY + 195, 9, true);
+            specialMoves.setLeftPos(upperLeftX + 11);
+            addRenderableWidget(specialMoves);
+            skinName = new SingleLine(instance, 58, 16, upperLeftY + 128, upperLeftY + 144, 10, getSkinName(), StandDiscItem.SKIN_LEVEL_COLORS[stand.getSkin()].getValue());
+            skinName.setLeftPos(upperLeftX + 164);
+            addRenderableWidget(skinName);
+            bnbList = new BnbList(instance, 58, 186, upperLeftY + 9, upperLeftY + 195, 9*2);
+            bnbList.setLeftPos(upperLeftX + 87);
+            addRenderableWidget(bnbList);
+        }
         /*final int skinBtnY = 6*height/7 + 10;
         final int skinBtnHeight = height - skinBtnY;
         final Button prevSkinBtn = Button.builder(Component.literal("<"), button -> setDisplayedSkin(stand.getSkin()-1))
@@ -93,22 +106,34 @@ public class MainMenuScreen extends Screen {
     }
 
     protected int upperLeftX() {
-        return width/2 - 116;
+        return width / 2 - 116;
     }
 
     protected int upperLeftY() {
-        return height/2 - 100;
+        return height / 2 - 100;
+    }
+
+    protected boolean hasMultipleSkins() {
+        if (stand != null) {
+            return stand.getStandData().getInfo().getSkinCount() > 1;
+        }
+        return false;
     }
 
     protected void setDisplayedSkin(final int skin) {
         final int skinCount = stand.getStandData().getInfo().getSkinCount();
         final int actualSkin = (skin + skinCount) % skinCount;
         stand.setSkin(actualSkin);
-        /*if (applySkinBtn != null) {
-            final LocalPlayer player = Minecraft.getInstance().player;
-            boolean lockedSkins = JServerConfig.LOCKED_SKINS.getValue();
-            applySkinBtn.active = (player != null && player.isCreative()) || !lockedSkins || skins.contains(actualSkin);
-        }*/
+        skinName.setText(getSkinName());
+        skinName.setColor(StandDiscItem.SKIN_LEVEL_COLORS[actualSkin].getValue());
+    }
+
+    protected boolean canApplySkin(final int skin) {
+        final int skinCount = stand.getStandData().getInfo().getSkinCount();
+        final int actualSkin = (skin + skinCount) % skinCount;
+        final LocalPlayer player = Minecraft.getInstance().player;
+        boolean lockedSkins = JServerConfig.LOCKED_SKINS.getValue();
+        return (player != null && player.isCreative()) || !lockedSkins || skins.contains(actualSkin);
     }
 
     protected void applySkin() {
@@ -147,11 +172,17 @@ public class MainMenuScreen extends Screen {
         if (stand != null) {
             stand.tick();
         }
+        if (standName != null) {
+            standName.tick();
+        }
         if (normalMoves != null) {
             normalMoves.tick();
         }
         if (specialMoves != null) {
             specialMoves.tick();
+        }
+        if (skinName != null) {
+            skinName.tick();
         }
         if (bnbList != null) {
             bnbList.tick();
@@ -163,25 +194,29 @@ public class MainMenuScreen extends Screen {
     @Override
     public void render(final @NonNull GuiGraphics guiGraphics, final int mouseX, final int mouseY, final float partialTick) {
         renderBackground(guiGraphics);
-        guiGraphics.blit(MENU_SCREEN, upperLeftX(), upperLeftY(), 12, 21, 233, 204);
-        guiGraphics.blit(MENU_EXTRAS, upperLeftX() - 11, upperLeftY() - 18, 1, 3, 38, 35); // star
-        guiGraphics.blit(MENU_BOXES, upperLeftX() + 5, upperLeftY() - 16, 19, 5, 226, 214);
+        final int upperLeftX = upperLeftX();
+        final int upperLeftY = upperLeftY();
+        guiGraphics.blit(MENU_SCREEN, upperLeftX, upperLeftY, 12, 21, 233, 204);
+        guiGraphics.blit(MENU_EXTRAS, upperLeftX - 11, upperLeftY - 18, 1, 3, 38, 35); // star
+        guiGraphics.blit(MENU_BOXES, upperLeftX + 5, upperLeftY - 16, 19, 5, 226, 214);
+        if (hasMultipleSkins()) {
+            guiGraphics.blit(MENU_EXTRAS, upperLeftX + 165, upperLeftY + 109, 3, 56, 15, 15); // skin left arrow
+            guiGraphics.blit(MENU_EXTRAS, upperLeftX + 208, upperLeftY + 109, 46, 56, 15, 15); // skin right arrow
+        }
+        else {
+            guiGraphics.blit(MENU_EXTRAS, upperLeftX + 165, upperLeftY + 109, 3, 72, 15, 15); // skin left arrow (not)
+            guiGraphics.blit(MENU_EXTRAS, upperLeftX + 208, upperLeftY + 109, 46, 72, 15, 15); // skin right arrow (not)
+        }
+        if (stand != null && canApplySkin(stand.getSkin())) {
+            guiGraphics.blit(MENU_EXTRAS, upperLeftX + 181, upperLeftY + 109, 19, 56, 26, 15); // skin apply
+        }
+        else {
+            guiGraphics.blit(MENU_EXTRAS, upperLeftX + 181, upperLeftY + 109, 19, 72, 26, 15); // skin apply (not)
+        }
         super.render(guiGraphics, mouseX, mouseY, partialTick); // takes care of the scroll widgets and such
         if (stand != null) {
-            /*
-            guiGraphics.drawString(font, NORMAL_MOVES, 10, height/7 + 10, 0xFFFFFF);
-            guiGraphics.drawString(font, SPECIAL_MOVES, width/4 + 10, height/7 + 10, 0xFFFFFF);
-            // description
-            List<FormattedCharSequence> descLines = font.split(Component.translatable(stand.getStandData().getInfo().getNameKey() + ".info.desc"), width/4);
-            int lineCount = 0;
-            for (final var descLine : descLines) {
-                guiGraphics.drawString(font, descLine, width/2 + 10, height/7 + 10 + 9*lineCount++, 0xFFFFFF);
-            }
-            // skin name
-            guiGraphics.drawCenteredString(font, getSkinName(), 7*width/8, 6*height/7, StandDiscItem.SKIN_LEVEL_COLORS[stand.getSkin()].getValue());
-            */
             // stand render
-            final int standRenderX = upperLeftX() + 194, standRenderY = upperLeftY() + 103;
+            final int standRenderX = upperLeftX + 194, standRenderY = upperLeftY + 103;
             InventoryScreen.renderEntityInInventoryFollowsMouse(guiGraphics, standRenderX, standRenderY, 45, standRenderX - mouseX, standRenderY - mouseY, stand);
         }
         int go1xo = 0, go1yo = 0, go2xo = 0, go2yo = 0;
@@ -203,20 +238,9 @@ public class MainMenuScreen extends Screen {
                 go2yo = -1;
             }
         }
-        guiGraphics.blit(MENU_EXTRAS, upperLeftX() + 192 + go1xo, upperLeftY() + 196 + go1yo, 4, 155, 23, 23); // go
-        guiGraphics.blit(MENU_EXTRAS, upperLeftX() + 215 + go2xo, upperLeftY() + 174 + go2yo, 4, 155, 23, 23); // go
-        guiGraphics.blit(MENU_EXTRAS, upperLeftX() - 5, upperLeftY() + 189, 3, 93, 142, 30); // arrow
-    }
-
-    protected static void drawMoveString(final @NonNull GuiGraphics guiGraphics, final @NonNull Font font, final @NonNull MoveMap.Entry<?,?> move, final boolean isVariant, final int x, final int y, final int color) {
-        guiGraphics.drawString(font, move.getMove().getName().copy().withStyle(ChatFormatting.DARK_PURPLE), x, y, color);
-        final Component text = Component.empty()
-                .append(move.getMoveClass().getFriendlyName())
-                .append(Component.empty()
-                        .append(Component.literal(" ("))
-                        .append(move.getMoveClass().getKey().copy().withStyle(ChatFormatting.AQUA))
-                        .append(Component.literal(")")));
-        guiGraphics.drawString(font, text, x, y + 10, color);
+        guiGraphics.blit(MENU_EXTRAS, upperLeftX + 192 + go1xo, upperLeftY + 196 + go1yo, 4, 155, 23, 23); // go
+        guiGraphics.blit(MENU_EXTRAS, upperLeftX + 215 + go2xo, upperLeftY + 174 + go2yo, 4, 155, 23, 23); // go
+        guiGraphics.blit(MENU_EXTRAS, upperLeftX - 5, upperLeftY + 189, 3, 93, 142, 30); // arrow
     }
 
     @Override
@@ -265,6 +289,22 @@ public class MainMenuScreen extends Screen {
                 return true;
             }
             */
+            final int upperLeftX = upperLeftX();
+            final int upperLeftY = upperLeftY();
+            if (hasMultipleSkins()) {
+                if (mouseX >= upperLeftX + 165 && mouseX <= upperLeftX + 180 && mouseY >= upperLeftY + 109 && mouseY <= upperLeftY + 124) {
+                    setDisplayedSkin(stand.getSkin() - 1);
+                    return true;
+                }
+                if (mouseX >= upperLeftX + 208 && mouseX <= upperLeftX + 223 && mouseY >= upperLeftY + 109 && mouseY <= upperLeftY + 124) {
+                    setDisplayedSkin(stand.getSkin() + 1);
+                    return true;
+                }
+            }
+            if (canApplySkin(stand.getSkin()) && mouseX >= upperLeftX + 181 && mouseX <= upperLeftX + 207 && mouseY >= upperLeftY + 109 && mouseY <= upperLeftY + 124) {
+                applySkin();
+                return true;
+            }
         }
         return super.mouseClicked(mouseX, mouseY, button);
     }
@@ -317,6 +357,48 @@ public class MainMenuScreen extends Screen {
 //    protected void drawText(final GuiGraphics guiGraphics, final Component text, final int row, final int col, final int color) {
 //        guiGraphics.drawString(this.font, text, this.titleLabelX+10*col, this.titleLabelY+10*row, color, false);
 //    }
+
+    @Environment(EnvType.CLIENT)
+    class SingleLine extends ObjectSelectionList<TruncatedText> {
+
+        final @NonNull TruncatedText truncatedText;
+
+        public SingleLine(final Minecraft minecraft, final int width, final int height, final int y0, final int y1, final int itemHeight, final @NonNull Component text, final int color) {
+            super(minecraft, width, height, y0, y1, itemHeight);
+            truncatedText = new TruncatedText(text, font, color, width);
+            addEntry(truncatedText);
+            setRenderBackground(false);
+            setRenderTopAndBottom(false);
+        }
+
+        public SingleLine(final Minecraft minecraft, final int width, final int height, final int y0, final int y1, final int itemHeight, final @NonNull Component text) {
+            this(minecraft, width, height, y0, y1, itemHeight, text, 16777215);
+        }
+
+        public void tick() {
+            truncatedText.tick();
+        }
+
+        public void setText(final @NonNull Component text) {
+            truncatedText.setText(text);
+            tick = 0;
+        }
+
+        public void setColor(final int color) {
+            truncatedText.setColor(color);
+        }
+
+        @Override
+        public int getRowWidth() {
+            return width;
+        }
+
+        @Override
+        protected int getScrollbarPosition() {
+            return getRowRight();
+        }
+
+    }
 
     @Environment(EnvType.CLIENT)
     class MovesList extends ObjectSelectionList<TruncatedText> {

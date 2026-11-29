@@ -1,6 +1,7 @@
 package net.arna.jcraft.client.gui.screen;
 
 import lombok.NonNull;
+import lombok.Setter;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.Font;
@@ -12,9 +13,11 @@ import net.minecraft.util.FormattedCharSequence;
 @Environment(EnvType.CLIENT)
 public class TruncatedText extends ObjectSelectionList.Entry<TruncatedText> {
 
-    protected final @NonNull Component text;
+    @Setter
+    protected @NonNull Component text;
     protected final Font font;
-    protected final int color;
+    @Setter
+    protected int color;
     protected final int width;
 
     protected int tick;
