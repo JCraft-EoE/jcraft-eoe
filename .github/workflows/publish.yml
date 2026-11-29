@@ -52,13 +52,47 @@ jobs:
 
       - name: Build & Publish
         if: steps.tag_check.outputs.exists == 'false'
+        env:
+          PLANET_MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
+          PLANET_MAVEN_PASSWORD: ${{ secrets.MAVEN_PASSWORD }}
+          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
-          ./gradlew publish \
-            -PplanetMavenUsername="${{ secrets.MAVEN_USERNAME }}" \
-            -PplanetMavenPassword="${{ secrets.MAVEN_PASSWORD }}" \
-            -Psigning.secretKeyRingFile="$RUNNER_TEMP/signing.gpg" \
-            -Psigning.keyId="${{ secrets.SIGNING_KEY_ID }}" \
-            -Psigning.password="${{ secrets.SIGNING_PASSWORD }}"
+          set -o pipefail
+          LOG="$RUNNER_TEMP/gradle-publish.log"
+
+          run_publish() {
+            ./gradlew publish \
+              -PplanetMavenUsername="$PLANET_MAVEN_USERNAME" \
+              -PplanetMavenPassword="$PLANET_MAVEN_PASSWORD" \
+              -Psigning.secretKeyRingFile="$RUNNER_TEMP/signing.gpg" \
+              -Psigning.keyId="$SIGNING_KEY_ID" \
+              -Psigning.password="$SIGNING_PASSWORD" 2>&1 | tee "$LOG"
+          }
+
+          # Retry only when a maven repository failed in a way that is actually
+          # transient: 408/429 rate limiting, a 5xx from the host, or a dropped
+          # connection. Note 409 is deliberately excluded -- that is a rejected
+          # duplicate upload, which retrying cannot fix. Any other failure
+          # (compile error, failing test, bad signature) fails immediately.
+          TRANSIENT='Received status code (408|429|5[0-9][0-9])|Could not GET|Read timed out|connect timed out|Connection reset|Premature end of Content-Length|Remote host (closed|terminated)'
+
+          for attempt in 1 2 3; do
+            if run_publish; then
+              exit 0
+            fi
+            if ! grep -qE "$TRANSIENT" "$LOG"; then
+              echo "::error::Build failed for a non-transient reason; not retrying."
+              exit 1
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::Still hitting repository errors after 3 attempts."
+              exit 1
+            fi
+            delay=$(( attempt * 60 ))
+            echo "::warning::Transient repository failure (attempt $attempt of 3); retrying in ${delay}s. Already-downloaded dependencies are cached, so the retry sends far fewer requests."
+            sleep "$delay"
+          done
 
       - name: Find previous tag
         if: steps.tag_check.outputs.exists == 'false'
