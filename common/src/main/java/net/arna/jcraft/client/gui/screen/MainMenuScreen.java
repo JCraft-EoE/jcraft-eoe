@@ -8,7 +8,6 @@ import net.arna.jcraft.api.component.living.CommonStandComponent;
 import net.arna.jcraft.api.stand.StandEntity;
 import net.arna.jcraft.api.stand.StandType;
 import net.arna.jcraft.api.stand.StandTypeUtil;
-import net.arna.jcraft.common.config.JServerConfig;
 import net.arna.jcraft.common.item.StandDiscItem;
 import net.arna.jcraft.common.util.JUtils;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
@@ -18,15 +17,12 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.util.FormattedCharSequence;
 
 import java.util.List;
 
@@ -42,6 +38,10 @@ public class MainMenuScreen extends Screen {
     protected int tick;
     protected StandEntity<?,?> stand;
     protected List<Integer> skins;
+
+    BnbList bnbList;
+    MovesList normalMoves;
+    MovesList specialMoves;
 
     public MainMenuScreen() {
         super(Component.literal("JCraft Menu"));
@@ -66,9 +66,16 @@ public class MainMenuScreen extends Screen {
     // add components in this method
     @Override
     protected void init() {
-        final BnbList bnbList = new BnbList(Minecraft.getInstance(), 58, 186, upperLeftY() + 9, upperLeftY() + 195, 9*2);
+        final Minecraft instance = Minecraft.getInstance();
+        bnbList = new BnbList(instance, 58, 186, upperLeftY() + 9, upperLeftY() + 195, 9*2);
         bnbList.setLeftPos(upperLeftX() + 87);
         addRenderableWidget(bnbList);
+        normalMoves = new MovesList(instance, 58, 88, upperLeftY() + 9, upperLeftY() + 97, 9, false);
+        normalMoves.setLeftPos(upperLeftX() + 11);
+        addRenderableWidget(normalMoves);
+        specialMoves = new MovesList(instance, 58, 88, upperLeftY() + 107, upperLeftY() + 195, 9, true);
+        specialMoves.setLeftPos(upperLeftX() + 11);
+        addRenderableWidget(specialMoves);
         /*final int skinBtnY = 6*height/7 + 10;
         final int skinBtnHeight = height - skinBtnY;
         final Button prevSkinBtn = Button.builder(Component.literal("<"), button -> setDisplayedSkin(stand.getSkin()-1))
@@ -140,6 +147,15 @@ public class MainMenuScreen extends Screen {
         if (stand != null) {
             stand.tick();
         }
+        if (normalMoves != null) {
+            normalMoves.tick();
+        }
+        if (specialMoves != null) {
+            specialMoves.tick();
+        }
+        if (bnbList != null) {
+            bnbList.tick();
+        }
         tick++;
     }
 
@@ -155,39 +171,6 @@ public class MainMenuScreen extends Screen {
             /*
             guiGraphics.drawString(font, NORMAL_MOVES, 10, height/7 + 10, 0xFFFFFF);
             guiGraphics.drawString(font, SPECIAL_MOVES, width/4 + 10, height/7 + 10, 0xFFFFFF);
-            final MoveMap<?,?> moveMap = stand.getMoveMap();
-            if (!moveMap.getEntries(MoveClass.LIGHT).isEmpty()) {
-                drawMoveString(guiGraphics, font, moveMap.getEntries(MoveClass.LIGHT).iterator().next(), false,
-                        10, 2*height/7 + 10, 0xFFFFFF);
-            }
-            if (!moveMap.getEntries(MoveClass.HEAVY).isEmpty()) {
-                drawMoveString(guiGraphics, font, moveMap.getEntries(MoveClass.HEAVY).iterator().next(), false,
-                        10, 3*height/7 + 10, 0xFFFFFF);
-            }
-            if (!moveMap.getEntries(MoveClass.BARRAGE).isEmpty()) {
-                drawMoveString(guiGraphics, font, moveMap.getEntries(MoveClass.BARRAGE).iterator().next(), false,
-                        10, 4*height/7 + 10, 0xFFFFFF);
-            }
-            if (!moveMap.getEntries(MoveClass.UTILITY).isEmpty()) {
-                drawMoveString(guiGraphics, font, moveMap.getEntries(MoveClass.UTILITY).iterator().next(), false,
-                        10, 5*height/7 + 10, 0xFFFFFF);
-            }
-            if (!moveMap.getEntries(MoveClass.SPECIAL1).isEmpty()) {
-                drawMoveString(guiGraphics, font, moveMap.getEntries(MoveClass.SPECIAL1).iterator().next(), false,
-                        width/4 + 10, 2*height/7 + 10, 0xFFFFFF);
-            }
-            if (!moveMap.getEntries(MoveClass.SPECIAL2).isEmpty()) {
-                drawMoveString(guiGraphics, font, moveMap.getEntries(MoveClass.SPECIAL2).iterator().next(), false,
-                        width/4 + 10, 3*height/7 + 10, 0xFFFFFF);
-            }
-            if (!moveMap.getEntries(MoveClass.SPECIAL3).isEmpty()) {
-                drawMoveString(guiGraphics, font, moveMap.getEntries(MoveClass.SPECIAL3).iterator().next(), false,
-                        width/4 + 10, 4*height/7 + 10, 0xFFFFFF);
-            }
-            if (!moveMap.getEntries(MoveClass.ULTIMATE).isEmpty()) {
-                drawMoveString(guiGraphics, font, moveMap.getEntries(MoveClass.ULTIMATE).iterator().next(), false,
-                        width/4 + 10, 5*height/7 + 10, 0xFFFFFF);
-            }
             // description
             List<FormattedCharSequence> descLines = font.split(Component.translatable(stand.getStandData().getInfo().getNameKey() + ".info.desc"), width/4);
             int lineCount = 0;
@@ -336,29 +319,87 @@ public class MainMenuScreen extends Screen {
 //    }
 
     @Environment(EnvType.CLIENT)
-    class BnbList extends ObjectSelectionList<BnbList.BnbListEntry> {
+    class MovesList extends ObjectSelectionList<TruncatedText> {
+
+        public MovesList(final Minecraft minecraft, final int width, final int height, final int y0, final int y1, final int itemHeight, final boolean special) {
+            super(minecraft, width, height, y0, y1, itemHeight);
+            setRenderBackground(false);
+            setRenderTopAndBottom(false);
+            if (stand != null) {
+                final MoveMap<?,?> moveMap = stand.getMoveMap();
+                if (!special && !moveMap.getEntries(MoveClass.LIGHT).isEmpty()) {
+                    addMove(moveMap.getEntries(MoveClass.LIGHT).iterator().next());
+                }
+                if (!special && !moveMap.getEntries(MoveClass.HEAVY).isEmpty()) {
+                    addMove(moveMap.getEntries(MoveClass.HEAVY).iterator().next());
+                }
+                if (!special && !moveMap.getEntries(MoveClass.BARRAGE).isEmpty()) {
+                    addMove(moveMap.getEntries(MoveClass.BARRAGE).iterator().next());
+                }
+                if (!special && !moveMap.getEntries(MoveClass.UTILITY).isEmpty()) {
+                    addMove(moveMap.getEntries(MoveClass.UTILITY).iterator().next());
+                }
+                if (special && !moveMap.getEntries(MoveClass.SPECIAL1).isEmpty()) {
+                    addMove(moveMap.getEntries(MoveClass.SPECIAL1).iterator().next());
+                }
+                if (special && !moveMap.getEntries(MoveClass.SPECIAL2).isEmpty()) {
+                    addMove(moveMap.getEntries(MoveClass.SPECIAL2).iterator().next());
+                }
+                if (special && !moveMap.getEntries(MoveClass.SPECIAL3).isEmpty()) {
+                    addMove(moveMap.getEntries(MoveClass.SPECIAL3).iterator().next());
+                }
+                if (special && !moveMap.getEntries(MoveClass.ULTIMATE).isEmpty()) {
+                    addMove(moveMap.getEntries(MoveClass.ULTIMATE).iterator().next());
+                }
+            }
+        }
+
+        private void addMove(final MoveMap.Entry<?, ?> move) {
+            addEntry(new TruncatedText(move.getMove().getName().copy().withStyle(ChatFormatting.LIGHT_PURPLE), font, 58));
+            final Component text = Component.empty()
+                    .append(move.getMoveClass().getFriendlyName())
+                    .append(Component.empty()
+                            .append(Component.literal(" ("))
+                            .append(move.getMoveClass().getKey().copy().withStyle(ChatFormatting.AQUA))
+                            .append(Component.literal(")")));
+            addEntry(new TruncatedText(text, font, 58));
+        }
+
+        public void tick() {
+            for (int i = 0; i < getItemCount(); i++) {
+                getEntry(i).tick();
+            }
+        }
+
+        @Override
+        public int getRowWidth() {
+            return 58;
+        }
+
+        @Override
+        protected int getScrollbarPosition() {
+            return upperLeftX() + 67;
+        }
+
+    }
+
+    @Environment(EnvType.CLIENT)
+    class BnbList extends ObjectSelectionList<TruncatedText> {
 
         public BnbList(final Minecraft minecraft, final int width, final int height, final int y0, final int y1, final int itemHeight) {
             super(minecraft, width, height, y0, y1, itemHeight);
             setRenderBackground(false);
             setRenderTopAndBottom(false);
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
-            addEntry(new BnbListEntry());
+            addEntry(new TruncatedText(Component.literal("1"), font, 58));
+            addEntry(new TruncatedText(Component.literal("this is a test, baka"), font, 58));
+            addEntry(new TruncatedText(Component.literal("this is a test 10, baka"), font, 58));
+            addEntry(new TruncatedText(Component.literal("this is a test 100, baka"), font, 58));
+        }
+
+        public void tick() {
+            for (int i = 0; i < getItemCount(); i++) {
+                getEntry(i).tick();
+            }
         }
 
         @Override
@@ -371,20 +412,6 @@ public class MainMenuScreen extends Screen {
             return upperLeftX() + 145;
         }
 
-        @Environment(EnvType.CLIENT)
-        class BnbListEntry extends ObjectSelectionList.Entry<BnbListEntry> {
-
-            @NonNull
-            @Override
-            public Component getNarration() {
-                return Component.empty();
-            }
-
-            @Override
-            public void render(final GuiGraphics guiGraphics, final int index, final int top, final int left, final int width, final int height, final int mouseX, final int mouseY, final boolean hovering, final float partialTick) {
-                guiGraphics.drawString(font, Component.literal("this is a test " + index + ", baka!"), left, top+1, 16777215);
-            }
-        }
-
     }
+
 }
