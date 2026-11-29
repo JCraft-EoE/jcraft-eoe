@@ -99,6 +99,7 @@ subprojects {
         maven {
             name = "Ladysnake"
             url = "https://maven.ladysnake.org/releases"
+            content { excludeGroup "com.github.glitchfiend" }
         }
         maven { url "https://maven.terraformersmc.com/releases/" }
         maven { url "https://maven.shedaniel.me/" }
