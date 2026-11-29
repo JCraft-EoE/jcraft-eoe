@@ -39,10 +39,9 @@ public class MainMenuScreen extends Screen {
     public static final ResourceLocation MENU_BOXES = JCraft.id("textures/gui/menu_boxes.png");
     public static final ResourceLocation MENU_EXTRAS = JCraft.id("textures/gui/menu_extras.png");
 
+    protected int tick;
     protected StandEntity<?,?> stand;
     protected List<Integer> skins;
-
-    protected Button applySkinBtn;
 
     public MainMenuScreen() {
         super(Component.literal("JCraft Menu"));
@@ -67,8 +66,8 @@ public class MainMenuScreen extends Screen {
     // add components in this method
     @Override
     protected void init() {
-        final BnbList bnbList = new BnbList(Minecraft.getInstance(), 64, 186, upperLeftY() + 9, 214, 9*2);
-        bnbList.setLeftPos(upperLeftX() + 89);
+        final BnbList bnbList = new BnbList(Minecraft.getInstance(), 58, 186, upperLeftY() + 9, upperLeftY() + 195, 9*2);
+        bnbList.setLeftPos(upperLeftX() + 87);
         addRenderableWidget(bnbList);
         /*final int skinBtnY = 6*height/7 + 10;
         final int skinBtnHeight = height - skinBtnY;
@@ -91,18 +90,18 @@ public class MainMenuScreen extends Screen {
     }
 
     protected int upperLeftY() {
-        return height/2 - 107;
+        return height/2 - 100;
     }
 
     protected void setDisplayedSkin(final int skin) {
         final int skinCount = stand.getStandData().getInfo().getSkinCount();
         final int actualSkin = (skin + skinCount) % skinCount;
         stand.setSkin(actualSkin);
-        if (applySkinBtn != null) {
+        /*if (applySkinBtn != null) {
             final LocalPlayer player = Minecraft.getInstance().player;
             boolean lockedSkins = JServerConfig.LOCKED_SKINS.getValue();
             applySkinBtn.active = (player != null && player.isCreative()) || !lockedSkins || skins.contains(actualSkin);
-        }
+        }*/
     }
 
     protected void applySkin() {
@@ -141,16 +140,19 @@ public class MainMenuScreen extends Screen {
         if (stand != null) {
             stand.tick();
         }
+        tick++;
     }
 
     // draw text in this method
     @Override
     public void render(final @NonNull GuiGraphics guiGraphics, final int mouseX, final int mouseY, final float partialTick) {
         renderBackground(guiGraphics);
-        super.render(guiGraphics, mouseX, mouseY, partialTick); // takes care of the scroll widgets and such
         guiGraphics.blit(MENU_SCREEN, upperLeftX(), upperLeftY(), 12, 21, 233, 204);
+        guiGraphics.blit(MENU_EXTRAS, upperLeftX() - 11, upperLeftY() - 18, 1, 3, 38, 35); // star
         guiGraphics.blit(MENU_BOXES, upperLeftX() + 5, upperLeftY() - 16, 19, 5, 226, 214);
-        /*if (stand != null) {
+        super.render(guiGraphics, mouseX, mouseY, partialTick); // takes care of the scroll widgets and such
+        if (stand != null) {
+            /*
             guiGraphics.drawString(font, NORMAL_MOVES, 10, height/7 + 10, 0xFFFFFF);
             guiGraphics.drawString(font, SPECIAL_MOVES, width/4 + 10, height/7 + 10, 0xFFFFFF);
             final MoveMap<?,?> moveMap = stand.getMoveMap();
@@ -194,11 +196,33 @@ public class MainMenuScreen extends Screen {
             }
             // skin name
             guiGraphics.drawCenteredString(font, getSkinName(), 7*width/8, 6*height/7, StandDiscItem.SKIN_LEVEL_COLORS[stand.getSkin()].getValue());
+            */
             // stand render
-            InventoryScreen.renderEntityInInventoryFollowsMouse(guiGraphics, 7*width/8, 8*height/14 + 10, 45, 7f*width/8 - mouseX, 8f*height/14 + 10 - mouseY, stand);
+            final int standRenderX = upperLeftX() + 194, standRenderY = upperLeftY() + 103;
+            InventoryScreen.renderEntityInInventoryFollowsMouse(guiGraphics, standRenderX, standRenderY, 45, standRenderX - mouseX, standRenderY - mouseY, stand);
         }
-        */
-
+        int go1xo = 0, go1yo = 0, go2xo = 0, go2yo = 0;
+        switch (tick % 4) {
+            case 0 -> {
+                go1xo = -1;
+                go2xo = 1;
+            }
+            case 1 -> {
+                go1yo = -1;
+                go2yo = 1;
+            }
+            case 2 -> {
+                go1xo = 1;
+                go2xo = -1;
+            }
+            case 3 -> {
+                go1yo = 1;
+                go2yo = -1;
+            }
+        }
+        guiGraphics.blit(MENU_EXTRAS, upperLeftX() + 192 + go1xo, upperLeftY() + 196 + go1yo, 4, 155, 23, 23); // go
+        guiGraphics.blit(MENU_EXTRAS, upperLeftX() + 215 + go2xo, upperLeftY() + 174 + go2yo, 4, 155, 23, 23); // go
+        guiGraphics.blit(MENU_EXTRAS, upperLeftX() - 5, upperLeftY() + 189, 3, 93, 142, 30); // arrow
     }
 
     protected static void drawMoveString(final @NonNull GuiGraphics guiGraphics, final @NonNull Font font, final @NonNull MoveMap.Entry<?,?> move, final boolean isVariant, final int x, final int y, final int color) {
@@ -216,6 +240,7 @@ public class MainMenuScreen extends Screen {
     public boolean mouseClicked(final double mouseX, final double mouseY, final int button) {
         if (stand != null) {
             final MoveMap<?,?> moveMap = stand.getMoveMap();
+            /*
             if (mouseX >= 3f * width / 4 && mouseY >= height / 7f + 10 && mouseY < 6f * height / 7 + 10) {
                 final SoundEvent summonSound = stand.getStandData().getSummonData().getSound();
                 final LocalPlayer player = Minecraft.getInstance().player;
@@ -256,8 +281,14 @@ public class MainMenuScreen extends Screen {
                 Minecraft.getInstance().setScreen(new MoveScreen(stand, moveMap.getEntries(MoveClass.ULTIMATE).iterator().next()));
                 return true;
             }
+            */
         }
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseReleased(final double mouseX, final double mouseY, final int button) {
+        return super.mouseReleased(mouseX, mouseY, button);
     }
 
     //    @Override
@@ -332,12 +363,12 @@ public class MainMenuScreen extends Screen {
 
         @Override
         public int getRowWidth() {
-            return MainMenuScreen.this.width/4;
+            return 58;
         }
 
         @Override
         protected int getScrollbarPosition() {
-            return 3*MainMenuScreen.this.width/4 - 6; // -6 to ensure it completely stays in the 3rd quarter
+            return upperLeftX() + 145;
         }
 
         @Environment(EnvType.CLIENT)
@@ -351,7 +382,7 @@ public class MainMenuScreen extends Screen {
 
             @Override
             public void render(final GuiGraphics guiGraphics, final int index, final int top, final int left, final int width, final int height, final int mouseX, final int mouseY, final boolean hovering, final float partialTick) {
-                guiGraphics.drawString(font, Component.literal("this is a test " + index + ", baka!"), left+2, top+1, 16777215);
+                guiGraphics.drawString(font, Component.literal("this is a test " + index + ", baka!"), left, top+1, 16777215);
             }
         }
 
