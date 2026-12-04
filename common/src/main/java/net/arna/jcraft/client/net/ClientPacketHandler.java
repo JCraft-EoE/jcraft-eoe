@@ -97,7 +97,6 @@ public class ClientPacketHandler {
         register(S2C_DAMAGE_NUMBER, ClientPacketHandler::handleDamageNumber);
         register(S2C_BLOCK_BREAKAGE, ClientPacketHandler::handleBlockBreakage);
         register(S2C_BOUND_SOUND, ClientPacketHandler::handleBoundSound);
-        register(S2C_MENU_CALL, ClientPacketHandler::handleMenuCall);
     }
 
     private static void handleBoundSound(final @NonNull Minecraft client, final FriendlyByteBuf buf) {
