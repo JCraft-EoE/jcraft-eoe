@@ -11,27 +11,54 @@ out vec4 fragColor;
 void main() {
     vec4 color = texture(DiffuseSampler, texCoord);
 
+    vec3 dawnTint  = vec3(1.0, 0.9, 0.3);
     vec3 dayTint   = vec3(1.0, 0.9, 0.3); // warm yellow
+    vec3 duskTint  = vec3(0.2, 0.2, 1.0);
     vec3 nightTint = vec3(0.2, 0.2, 1.0); // cold blue
 
-    float blendFactor = 0.0; // default to day
+    vec3 biomeTint = vec3(1.0); // placeholder
+    float blendFactor = 0.0; // placeholder
+    // old formula: mix(dayTint, nightTint, blendFactor)
 
-    // sunset
-    if (GameTime >= 0.45 && GameTime <= 0.55) {
-        blendFactor = smoothstep(0.45, 0.55, GameTime);
+    // day
+    if (GameTime > 0.008333 && GameTime < 0.491667) {
+        biomeTint = dayTint;
     }
-    // night cycle
+    // day to sunset/dusk
+    else if (GameTime >= 0.491667 && GameTime <= 0.508333) {
+        blendFactor = smoothstep(0.491667, 0.508333, GameTime);
+        biomeTint = mix(dayTint, duskTint, blendFactor);
+    }
+    // sunset/dusk
+    else if (GameTime > 0.508333 && GameTime < 0.533333) {
+        biomeTint = duskTint;
+    }
+    // sunset/dusk to night
+    else if (GameTime >= 0.533333 && GameTime <= 0.55) {
+        blendFactor = smoothstep(0.533333, 0.55, GameTime);
+        biomeTint = mix(duskTint, nightTint, blendFactor);
+    }
+    // night
     else if (GameTime > 0.55 && GameTime < 0.95) {
-        blendFactor = 1.0;
+        biomeTint = nightTint;
     }
-    // sunrise
-    else if (GameTime >= 0.95 || GameTime <= 0.05) {
+    // night to sunrise/dawn
+    else if (GameTime >= 0.95 && GameTime <= 0.966667) {
+        blendFactor = smoothstep(0.95, 0.966667, GameTime);
+        biomeTint = mix(nightTint, dawnTint, blendFactor);
+    }
+    // sunrise/dawn
+    else if (GameTime > 0.966667 && GameTime < 0.991667) {
+        biomeTint = dawnTint;
+    }
+    // sunrise/dawn to daytime
+    else if (GameTime >= 0.991667 || GameTime <= 0.008333) {
         // adjust for the 1.0 to 0.0 loop boundary point
-        float adjustedTime = (GameTime >= 0.95) ? GameTime : (GameTime + 1.0);
-        blendFactor = 1.0 - smoothstep(0.95, 1.05, adjustedTime);
+        float adjustedTime = (GameTime >= 0.991667) ? GameTime : (GameTime + 1.0);
+        blendFactor = 1.0 - smoothstep(0.991667, 1.008333, adjustedTime);
+        biomeTint = mix(dayTint, dawnTint, blendFactor);
     }
 
-    vec3 biomeTint = mix(dayTint, nightTint, blendFactor);
     vec3 finalTint = mix(vec3(1.0), biomeTint, BiomeWeight);
     color.rgb *= finalTint;
 
