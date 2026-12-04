@@ -722,10 +722,4 @@ public class ClientPacketHandler {
         });
     }
 
-    private static void handleMenuCall(final Minecraft client, final FriendlyByteBuf friendlyByteBuf) {
-        client.execute(() -> {
-            Minecraft.getInstance().setScreen(new MainMenuScreen());
-        });
-    }
-
 }

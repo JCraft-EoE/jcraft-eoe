@@ -84,6 +84,72 @@ subprojects {
     }
 
     repositories {
+        // ------------------------------------------------------------------
+        // Exclusive sources. For each group below, Gradle looks in exactly
+        // one repository, and that repository is queried for nothing else.
+        // This stops every mod group from being searched for in Maven Central
+        // (and in every other maven here) before falling through, which is
+        // what was triggering Central's 429 rate limit on CI.
+        // Each host was verified to serve its group before being listed.
+        // ------------------------------------------------------------------
+        exclusiveContent {
+            forRepository { maven { name = 'AzureLibExclusive'; url = 'https://maven.azuredoom.com/mods' } }
+            filter { includeGroup 'mod.azure.azurelib' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'KosmXExclusive'; url = 'https://maven.kosmx.dev/' } }
+            filter { includeGroup 'dev.kosmx.player-anim' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'ClothConfigExclusive'; url = 'https://maven.shedaniel.me/' } }
+            filter { includeGroup 'me.shedaniel.cloth' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'FTBExclusive'; url = 'https://maven.ftb.dev/releases' } }
+            filter { includeGroup 'dev.ftb.mods' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'PlanetExclusive'; url = 'https://maven.jcraft-eoe.com/releases' } }
+            filter { includeGroup 'com.jcraft-eoe.jjbacosplay' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'ModrinthExclusive'; url = 'https://api.modrinth.com/maven' } }
+            filter { includeGroup 'maven.modrinth' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'LadysnakeExclusive'; url = 'https://maven.ladysnake.org/releases' } }
+            filter { includeGroup 'dev.onyxstudios.cardinal-components-api' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'TerraformersExclusive'; url = 'https://maven.terraformersmc.com/releases/' } }
+            filter { includeGroup 'com.terraformersmc' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'ParchmentExclusive'; url = 'https://maven.parchmentmc.org' } }
+            filter { includeGroup 'org.parchmentmc.data' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'CurseMavenExclusive'; url = 'https://cursemaven.com' } }
+            filter { includeGroup 'curse.maven' }
+        }
+        // TerraBlender: Ladysnake only ever proxied this group and that proxy
+        // now returns 502, so it is pinned to the Forge maven, which hosts it.
+        exclusiveContent {
+            forRepository { maven { name = 'TerraBlenderExclusive'; url = 'https://maven.minecraftforge.net/' } }
+            filter { includeGroup 'com.github.glitchfiend' }
+        }
+
+        // ------------------------------------------------------------------
+        // General repositories: everything not claimed above, including all
+        // transitive dependencies. Order still matters here.
+        // ------------------------------------------------------------------
+        // Google's full mirror of Maven Central, which is not rate limited.
+        // Central itself stays below as a fallback, since the mirror can lag
+        // slightly behind for freshly published artifacts.
+        maven {
+            name = "CentralMirror"
+            url = "https://maven-central.storage-download.googleapis.com/maven2/"
+        }
         mavenCentral()
 
         maven { url 'https://maven.azuredoom.com/mods' }
@@ -99,6 +165,7 @@ subprojects {
         maven {
             name = "Ladysnake"
             url = "https://maven.ladysnake.org/releases"
+            content { excludeGroup "com.github.glitchfiend" }
         }
         maven { url "https://maven.terraformersmc.com/releases/" }
         maven { url "https://maven.shedaniel.me/" }

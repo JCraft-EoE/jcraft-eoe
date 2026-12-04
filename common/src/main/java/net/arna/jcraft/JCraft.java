@@ -37,6 +37,7 @@ import net.arna.jcraft.common.network.RemoteStandInteractPacket;
 import net.arna.jcraft.common.network.c2s.*;
 import net.arna.jcraft.common.network.s2c.*;
 import net.arna.jcraft.common.saveddata.ExclusiveStandsData;
+import net.arna.jcraft.common.saveddata.ServerJoinData;
 import net.arna.jcraft.common.spec.AnubisSpec;
 import net.arna.jcraft.common.spec.BrawlerSpec;
 import net.arna.jcraft.common.spec.HamonSpec;
@@ -155,9 +156,6 @@ public final class JCraft {
      */
     public static final String BASE_CONTROLLER = "base_controller";
 
-    // General-purpose gun controllers
-    public static final String FIRE_CONTROLLER = "fire_controller";
-
     // Dimensional travel bullshit
     /**
      * Used to lock the AU chunks from being unloaded automatically by JServerTickEvents
@@ -184,6 +182,10 @@ public final class JCraft {
     @Getter
     @Setter
     private static ExclusiveStandsData exclusiveStandsData = null;
+
+    @Getter
+    @Setter
+    private static ServerJoinData serverJoinData = null;
 
     public static void init() {
         /*  NAMING PATTERN:
@@ -344,7 +346,7 @@ public final class JCraft {
         }
     }
 
-    public static void registerEntitySelectorOptions(EntitySelectorOptionsRegistrar registrar) {
+    public static void registerEntitySelectorOptions(final EntitySelectorOptionsRegistrar registrar) {
         registrar.register("jcraft_timestopped", parser -> {
             parser.setSuggestions((builder, consumer) ->
                     SharedSuggestionProvider.suggest(Arrays.asList("true", "false"), builder));
