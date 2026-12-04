@@ -49,8 +49,8 @@ public class Peacemaker extends Item {
     // as soon as it is back, and the animation is cut off by the shot.
     private static final int COCK_INPUT_LOCKOUT = 2;
 
-    public static final AzCommand FIRE = Attacks.createAnimationCommand(JCraft.FIRE_CONTROLLER, "fire", AzPlayBehaviors.PLAY_ONCE);
-    public static final AzCommand COCK = Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "cock", AzPlayBehaviors.PLAY_ONCE);
+    public static final AzCommand FIRE = Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "fire", AzPlayBehaviors.PLAY_ONCE);
+    public static final AzCommand COCK = Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "cock", AzPlayBehaviors.HOLD_ON_LAST_FRAME);
 
     public Peacemaker(Properties settings) {
         super(settings);

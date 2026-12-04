@@ -18,7 +18,7 @@ import java.util.UUID;
 public class PeacemakerAnimator extends AzItemAnimator {
     private static final ResourceLocation ANIMATION = JCraft.id("animations/peacemaker.animation.json");
 
-    private AzAnimationController<ItemStack> baseController, fireController;
+    private AzAnimationController<ItemStack> baseController;
     private UUID lastStackId;
     private long lastSequence;
     private boolean sequenceInitialized;
@@ -27,9 +27,6 @@ public class PeacemakerAnimator extends AzItemAnimator {
     public void registerControllers(AzAnimationControllerContainer<ItemStack> container) {
         baseController = AzAnimationController.builder(this, JCraft.BASE_CONTROLLER).build();
         container.add(baseController);
-
-        fireController = AzAnimationController.builder(this, JCraft.FIRE_CONTROLLER).build();
-        container.add(fireController);
     }
 
     @Override
@@ -80,10 +77,10 @@ public class PeacemakerAnimator extends AzItemAnimator {
     }
 
     public boolean isFireEffectVisible() {
-        final var queuedAnim = fireController.currentAnimation();
+        final var queuedAnim = baseController.currentAnimation();
         if (queuedAnim == null) return false;
         final var anim = queuedAnim.animation();
-        if (!fireController.stateMachine().isPlaying()) return false;
+        if (!baseController.stateMachine().isPlaying()) return false;
         return "fire".equals(anim.name());
     }
 
