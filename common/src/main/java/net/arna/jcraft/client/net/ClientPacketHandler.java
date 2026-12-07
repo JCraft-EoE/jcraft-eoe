@@ -97,6 +97,7 @@ public class ClientPacketHandler {
         register(S2C_DAMAGE_NUMBER, ClientPacketHandler::handleDamageNumber);
         register(S2C_BLOCK_BREAKAGE, ClientPacketHandler::handleBlockBreakage);
         register(S2C_BOUND_SOUND, ClientPacketHandler::handleBoundSound);
+        register(S2C_MENU_CALL, ClientPacketHandler::handleMenuCall);
     }
 
     private static void handleBoundSound(final @NonNull Minecraft client, final FriendlyByteBuf buf) {
@@ -718,6 +719,12 @@ public class ClientPacketHandler {
             living.invulnerableTime = 20;
             living.hurtTime = living.hurtDuration = 10;
             //living.knockbackVelocity = 0f;
+        });
+    }
+
+    private static void handleMenuCall(final Minecraft client, final FriendlyByteBuf friendlyByteBuf) {
+        client.execute(() -> {
+            Minecraft.getInstance().setScreen(new MainMenuScreen());
         });
     }
 
