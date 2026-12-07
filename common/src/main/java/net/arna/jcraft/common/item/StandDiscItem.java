@@ -10,6 +10,7 @@ import net.arna.jcraft.api.component.living.CommonStandComponent;
 import net.arna.jcraft.api.stand.StandEntity;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
 import net.arna.jcraft.api.registry.JItemRegistry;
+import net.arna.jcraft.platform.JPlatformUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -89,7 +90,7 @@ public class StandDiscItem extends Item {
             return InteractionResultHolder.fail(itemStack);
         }
 
-        if (StandTypeUtil.isIn(itemStand, JTagRegistry.PLAYER_STAND_BLACKLIST, world.registryAccess())) {
+        if (JPlatformUtils.isStandIn(itemStand, JTagRegistry.PLAYER_STAND_BLACKLIST, world.registryAccess())) {
             user.displayClientMessage(Component.translatable("jcraft.disc.blacklisted"), true);
             return InteractionResultHolder.fail(itemStack);
         }

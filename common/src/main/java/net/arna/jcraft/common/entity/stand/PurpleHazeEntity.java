@@ -35,6 +35,7 @@ import net.arna.jcraft.common.util.JParticleType;
 import net.arna.jcraft.common.util.JUtils;
 import net.arna.jcraft.common.util.StandAnimationState;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
+import net.arna.jcraft.platform.JPlatformUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -185,8 +186,8 @@ public final class PurpleHazeEntity extends AbstractPurpleHazeEntity<PurpleHazeE
 
         if (user != null) {
             if (toEvolve && (
-                    (user instanceof Player && !StandTypeUtil.isIn(JStandTypeRegistry.PURPLE_HAZE_DISTORTION.get(), JTagRegistry.PLAYER_STAND_BLACKLIST, level().registryAccess())) ||
-                    (!(user instanceof Player) && !StandTypeUtil.isIn(JStandTypeRegistry.PURPLE_HAZE_DISTORTION.get(), JTagRegistry.MOB_STAND_BLACKLIST, level().registryAccess()))
+                    (user instanceof Player && !JPlatformUtils.isStandIn(JStandTypeRegistry.PURPLE_HAZE_DISTORTION.get(), JTagRegistry.PLAYER_STAND_BLACKLIST, level().registryAccess())) ||
+                    (!(user instanceof Player) && !JPlatformUtils.isStandIn(JStandTypeRegistry.PURPLE_HAZE_DISTORTION.get(), JTagRegistry.MOB_STAND_BLACKLIST, level().registryAccess()))
             )) {
                 JComponentPlatformUtils.getStandComponent(user)
                         .setType(JStandTypeRegistry.PURPLE_HAZE_DISTORTION.get());
