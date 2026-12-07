@@ -15,6 +15,7 @@ import net.arna.jcraft.common.argumenttype.StandArgumentType;
 import net.arna.jcraft.common.command.permissions.JPerms;
 import net.arna.jcraft.common.config.JServerConfig;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
+import net.arna.jcraft.platform.JPlatformUtils;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -104,8 +105,8 @@ public class SetStandCommand {
                 }
                 final CommonStandComponent standData = JComponentPlatformUtils.getStandComponent(livingEntity);
                 if (type != null) {
-                    if ((entity instanceof Player && StandTypeUtil.isIn(type, JTagRegistry.PLAYER_STAND_BLACKLIST, ctx.getSource().registryAccess())) ||
-                            (!(entity instanceof Player) && StandTypeUtil.isIn(type, JTagRegistry.MOB_STAND_BLACKLIST, ctx.getSource().registryAccess()))
+                    if ((entity instanceof Player && JPlatformUtils.isStandIn(type, JTagRegistry.PLAYER_STAND_BLACKLIST, ctx.getSource().registryAccess())) ||
+                            (!(entity instanceof Player) && JPlatformUtils.isStandIn(type, JTagRegistry.MOB_STAND_BLACKLIST, ctx.getSource().registryAccess()))
                     ) {
                         continue;
                     }
