@@ -37,7 +37,7 @@ public abstract class ServerPlayerEntityMixin implements IJInputStateManagerHold
     private ItemEntity jcraft$dropItem(final ItemStack droppedItem, final boolean dropAround, final boolean includeThrowerName, final Operation<ItemEntity> original) {
         final ServerPlayer serverPlayer = (ServerPlayer)(Object)this;
         if (JUtils.canAct(serverPlayer) || !serverPlayer.isAlive()) {
-            original.call(droppedItem, dropAround, includeThrowerName);
+            return original.call(droppedItem, dropAround, includeThrowerName);
         }
         return null;
     }
