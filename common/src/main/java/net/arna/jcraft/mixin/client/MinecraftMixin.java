@@ -1,5 +1,6 @@
 package net.arna.jcraft.mixin.client;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -81,6 +82,11 @@ public abstract class MinecraftMixin {
             return false;
         }
         return original.call();
+    }
+
+    @ModifyExpressionValue(method = "continueAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;continueDestroyBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z"))
+    private boolean jcraft$noBlockBreakingAnimationsWithGun(final boolean original) {
+        return original && !(player != null && player.getMainHandItem().getItem() instanceof Peacemaker);
     }
 
     @ModifyReturnValue(method = "shouldEntityAppearGlowing", at = @At("RETURN"))
