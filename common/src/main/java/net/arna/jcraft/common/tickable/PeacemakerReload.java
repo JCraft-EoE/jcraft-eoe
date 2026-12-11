@@ -34,7 +34,7 @@ public class PeacemakerReload {
         toAdd.add(new Reload(user, world.dimension(), hand, stack));
         // The opening stage is entered here rather than on the first tick, so the gate swings and
         // sounds the moment the reload is asked for.
-        Peacemaker.markAnimation(stack, Stage.START.animation);
+        Peacemaker.playAnimation(user, stack, Stage.START.animation);
         playStageSound(Stage.START, world, user);
     }
 
@@ -192,7 +192,7 @@ public class PeacemakerReload {
         private void enter(Stage next, Level world) {
             stage = next;
             timer = next.ticks;
-            Peacemaker.markAnimation(stack, next.animation);
+            Peacemaker.playAnimation(user, stack, next.animation);
             // Sounds fire as the stage opens so they run under its animation rather than after it.
             playStageSound(next, world, user);
         }

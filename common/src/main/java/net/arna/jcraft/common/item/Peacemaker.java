@@ -1,5 +1,6 @@
 package net.arna.jcraft.common.item;
 
+import lombok.NonNull;
 import mod.azure.azurelib.animation.dispatch.command.AzCommand;
 import mod.azure.azurelib.animation.play_behavior.AzPlayBehaviors;
 import net.arna.jcraft.JCraft;
@@ -36,8 +37,6 @@ public class Peacemaker extends Item {
 
     public static final String SHOTS_ID = "Shots";
     public static final String RELOADING_ID = "Reloading";
-    public static final String ANIMATION_ID = "Animation";
-    public static final String ANIMATION_SEQUENCE_ID = "AnimationSequence";
     public static final String COCKED_ID = "Cocked";
 
     public static final int MAX_ROUNDS = 6;
@@ -57,19 +56,14 @@ public class Peacemaker extends Item {
     }
 
     /**
-     * Names the animation the held model should play next.
-     * <p>
-     * The sequence counter is what the client actually watches; bumping it is how a repeat of
-     * the same animation still reads as a new trigger rather than being skipped.
+     * Plays the given animation.
      */
-    public static void markAnimation(ItemStack stack, String animation) {
+    public static void playAnimation(LivingEntity user, ItemStack stack, String animation) {
         if (animation == null || animation.isEmpty()) {
             return;
         }
-
-        CompoundTag data = stack.getOrCreateTag();
-        data.putString(ANIMATION_ID, animation);
-        data.putLong(ANIMATION_SEQUENCE_ID, data.getLong(ANIMATION_SEQUENCE_ID) + 1);
+        AzCommand.create(JCraft.BASE_CONTROLLER, animation, AzPlayBehaviors.HOLD_ON_LAST_FRAME)
+                .sendForItem(user, stack);
     }
 
     public static String getFireKey() {
@@ -88,7 +82,7 @@ public class Peacemaker extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level world, List<Component> tooltip, TooltipFlag context) {
+    public void appendHoverText(final @NonNull ItemStack stack, @Nullable Level world, final @NonNull List<Component> tooltip, final @NonNull TooltipFlag context) {
         CompoundTag itemData = stack.getTag();
 
         int shots = itemData != null && itemData.contains(SHOTS_ID)
@@ -103,18 +97,18 @@ public class Peacemaker extends Item {
     }
 
     @Override
-    public boolean canAttackBlock(BlockState state, Level world, BlockPos pos, Player player) {
+    public boolean canAttackBlock(final @NonNull BlockState state, final @NonNull Level world, final @NonNull BlockPos pos, final @NonNull Player player) {
         return false;
     }
 
     @Override
-    public float getDestroySpeed(ItemStack stack, BlockState state) {
+    public float getDestroySpeed(final @NonNull ItemStack stack, final @NonNull BlockState state) {
         return 0.0f;
     }
 
     // Remove the old hurtEnemy method since we're not using it anymore
     @Override
-    public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+    public boolean hurtEnemy(final @NonNull ItemStack stack, final @NonNull LivingEntity target, final @NonNull LivingEntity attacker) {
         return false; // Don't actually hurt the entity
     }
 
@@ -123,17 +117,15 @@ public class Peacemaker extends Item {
      * jcraft's own input rather than item use, which vanilla gates behind the item's cooldown.
      */
     @Override
-    public InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
+    public @NonNull InteractionResultHolder<ItemStack> use(final @NonNull Level world, final @NonNull Player user, final @NonNull InteractionHand hand) {
         return InteractionResultHolder.fail(user.getItemInHand(hand));
     }
 
     /**
-     * Recovers a gun whose reload never finished. The reloading flag lives in NBT and saves to
-     * disk, but the reload queue does not survive a logout or a server restart, so without this
-     * the gun would come back flagged as reloading forever and never fire again.
+     * Recovers a gun whose reload never finished.
      */
     @Override
-    public void inventoryTick(ItemStack stack, Level world, Entity entity, int slot, boolean selected) {
+    public void inventoryTick(final @NonNull ItemStack stack, final @NonNull Level world, final @NonNull Entity entity, int slot, boolean selected) {
         super.inventoryTick(stack, world, entity, slot, selected);
 
         if (world.isClientSide) {
@@ -146,7 +138,7 @@ public class Peacemaker extends Item {
         }
     }
 
-    private static void startReload(ItemStack itemStack, Level world, Player user, InteractionHand hand) {
+    private static void startReload(final @NonNull ItemStack itemStack, final @NonNull Level world, final @NonNull Player user, final @NonNull InteractionHand hand) {
         final CompoundTag data = itemStack.getOrCreateTag();
         data.putBoolean(RELOADING_ID, true);
         // Opening the gate lowers the hammer, so a gun left cocked does not stay that way.
@@ -215,11 +207,6 @@ public class Peacemaker extends Item {
             player.getCooldowns().removeCooldown(JItemRegistry.PEACEMAKER.get());
             // do NOT unblock the other gun, that seems abusable as hell
         }*/
-    }
-
-    // method to handle left-click firing via PlayerInputPacket
-    public static boolean handleLeftClick(Player player) {
-        return handleLeftClick(player, null);
     }
 
     public static boolean handleLeftClick(Player player, @Nullable Vec3 muzzle) {
@@ -414,7 +401,7 @@ public class Peacemaker extends Item {
     }
 
     @Override
-    public ItemStack getDefaultInstance() {
+    public @NonNull ItemStack getDefaultInstance() {
         ItemStack stack = new ItemStack(this);
         CompoundTag nbt = stack.getOrCreateTag();
         nbt.putInt(SHOTS_ID, MAX_ROUNDS);
