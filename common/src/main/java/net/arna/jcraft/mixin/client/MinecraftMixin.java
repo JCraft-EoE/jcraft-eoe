@@ -18,7 +18,9 @@ import net.arna.jcraft.common.util.JUtils;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -78,15 +80,26 @@ public abstract class MinecraftMixin {
      */
     @WrapMethod(method = "startAttack")
     private boolean jcraft$noMeleeWithGun(final Operation<Boolean> original) {
-        if (player != null && player.getMainHandItem().getItem() instanceof Peacemaker) {
-            return false;
+        if (player != null) {
+            final ItemStack stack = player.getMainHandItem();
+            final CompoundTag tag = stack.getTag();
+            if (stack.getItem() instanceof Peacemaker && tag != null && (tag.getInt(Peacemaker.SHOTS_ID) > 0 || tag.getBoolean(Peacemaker.RELOADING_ID))) {
+                return false;
+            }
         }
         return original.call();
     }
 
-    @ModifyExpressionValue(method = "continueAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;continueDestroyBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z"))
+    @ModifyExpressionValue(method = "continueAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;isAir()Z"))
     private boolean jcraft$noBlockBreakingAnimationsWithGun(final boolean original) {
-        return original && !(player != null && player.getMainHandItem().getItem() instanceof Peacemaker);
+        if (original || player == null) {
+            return original;
+        }
+        final ItemStack stack = player.getMainHandItem();
+        final CompoundTag tag = stack.getTag();
+        // note that this MEV result will be negated
+        // hence this is the condition to show NO block breaking animation and/or sounds
+        return stack.getItem() instanceof Peacemaker && tag != null && (tag.getInt(Peacemaker.SHOTS_ID) > 0 || tag.getBoolean(Peacemaker.RELOADING_ID));
     }
 
     @ModifyReturnValue(method = "shouldEntityAppearGlowing", at = @At("RETURN"))

@@ -12,7 +12,6 @@ import net.arna.jcraft.common.entity.projectile.BulletProjectile;
 import net.arna.jcraft.common.system.GunAiming;
 import net.arna.jcraft.common.tickable.PeacemakerReload;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
@@ -97,13 +96,12 @@ public class Peacemaker extends Item {
     }
 
     @Override
-    public boolean canAttackBlock(final @NonNull BlockState state, final @NonNull Level world, final @NonNull BlockPos pos, final @NonNull Player player) {
-        return false;
-    }
-
-    @Override
     public float getDestroySpeed(final @NonNull ItemStack stack, final @NonNull BlockState state) {
-        return 0.0f;
+        final CompoundTag tag = stack.getTag();
+        if (stack.getItem() instanceof Peacemaker && tag != null && (tag.getInt(SHOTS_ID) > 0 || tag.getBoolean(RELOADING_ID))) {
+            return 0.0f;
+        }
+        return super.getDestroySpeed(stack, state);
     }
 
     // Remove the old hurtEnemy method since we're not using it anymore
