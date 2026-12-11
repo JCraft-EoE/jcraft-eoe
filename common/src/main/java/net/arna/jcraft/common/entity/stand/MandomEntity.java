@@ -54,9 +54,7 @@ public class MandomEntity extends StandEntity<MandomEntity, MandomEntity.State> 
                     .skinName(Component.literal("Aperture"))
                     .skinName(Component.literal("Abstract"))
                     .build())
-            .summonData(SummonData.builder()
-                    .sound(JSoundRegistry.MANDOM_SUMMON)
-                    .build())
+            .summonData(SummonData.of(JSoundRegistry.MANDOM_SUMMON))
             .build();
 
     public static final CountdownMove<MandomEntity> COUNTDOWN = new CountdownMove<MandomEntity>(6, 10, 120, 0f, 64, 600, CountdownMove.ENTITY_STUFF_TO_SAVE, JMarkerExtractorRegistry.ALL.get(), JMarkerInjectorRegistry.ALL.get())
@@ -170,7 +168,7 @@ public class MandomEntity extends StandEntity<MandomEntity, MandomEntity.State> 
     }
 
     public enum State implements StandAnimationState<MandomEntity> {
-        IDLE(AzCommand.create(JCraft.BASE_CONTROLLER, "summon", AzPlayBehaviors.PLAY_ONCE)),
+        IDLE(AzCommand.create(JCraft.BASE_CONTROLLER, "idle", AzPlayBehaviors.LOOP)),
         COUNTDOWN(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "timer", AzPlayBehaviors.PLAY_ONCE)),
         REWIND(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "rewind", AzPlayBehaviors.PLAY_ONCE)),
         BLOCK(AzCommand.create(JCraft.BASE_CONTROLLER, "idle", AzPlayBehaviors.LOOP));
