@@ -90,7 +90,12 @@ public abstract class MinecraftMixin {
         return original.call();
     }
 
-    @ModifyExpressionValue(method = "continueAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;isAir()Z"))
+    // the first at resolves in fabric, the second one in forge...
+    // don't mind the compiler error
+    @ModifyExpressionValue(method = "continueAttack", at = {
+            @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;isAir()Z"),
+            @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;isEmptyBlock(Lnet/minecraft/core/BlockPos;)Z")
+    }, require = 1, allow = 1)
     private boolean jcraft$noBlockBreakingAnimationsWithGun(final boolean original) {
         if (original || player == null) {
             return original;
