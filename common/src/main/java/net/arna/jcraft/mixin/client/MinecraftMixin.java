@@ -83,7 +83,7 @@ public abstract class MinecraftMixin {
         if (player != null) {
             final ItemStack stack = player.getMainHandItem();
             final CompoundTag tag = stack.getTag();
-            if (stack.getItem() instanceof Peacemaker && tag != null && (tag.getInt(Peacemaker.SHOTS_ID) > 0 || tag.getBoolean(Peacemaker.RELOADING_ID))) {
+            if (stack.getItem() instanceof Peacemaker && tag != null && (player.isCreative() || tag.getInt(Peacemaker.SHOTS_ID) > 0 || tag.getBoolean(Peacemaker.RELOADING_ID))) {
                 return false;
             }
         }
@@ -99,7 +99,7 @@ public abstract class MinecraftMixin {
         final CompoundTag tag = stack.getTag();
         // note that this MEV result will be negated
         // hence this is the condition to show NO block breaking animation and/or sounds
-        return stack.getItem() instanceof Peacemaker && tag != null && (tag.getInt(Peacemaker.SHOTS_ID) > 0 || tag.getBoolean(Peacemaker.RELOADING_ID));
+        return stack.getItem() instanceof Peacemaker && tag != null && (player.isCreative() || tag.getInt(Peacemaker.SHOTS_ID) > 0 || tag.getBoolean(Peacemaker.RELOADING_ID));
     }
 
     @ModifyReturnValue(method = "shouldEntityAppearGlowing", at = @At("RETURN"))
