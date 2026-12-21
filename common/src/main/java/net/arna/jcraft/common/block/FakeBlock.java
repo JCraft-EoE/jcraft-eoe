@@ -4,6 +4,7 @@ import lombok.NonNull;
 import net.arna.jcraft.api.registry.JBlockEntityTypeRegistry;
 import net.arna.jcraft.common.block.entity.FakeBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -15,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -50,13 +52,35 @@ public class FakeBlock extends BaseEntityBlock {
         return InteractionResult.PASS;
     }
 
+    /**
+     * Lets the specified fake block fall at the given position.
+     */
+    public static void fall(final @NonNull Level level, final @NonNull BlockPos pos, final @NonNull FakeBlockEntity fakeBlock) {
+        level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        final Entity falling = new FallingBlockEntity(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, fakeBlock.getFakeState());
+        level.addFreshEntity(falling);
+        Direction.Plane.HORIZONTAL.stream().forEach(dir -> {
+                final BlockPos relPos = pos.relative(dir);
+                if (level.getBlockEntity(relPos) instanceof final FakeBlockEntity fb) {
+                    fall(level, relPos, fb);
+                }
+            }
+        );
+    }
+
+    @Override
+    public void neighborChanged(final @NonNull BlockState state, final @NonNull Level level, final @NonNull BlockPos pos, final @NonNull Block neighborBlock, final @NonNull BlockPos neighborPos, final boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
+        if (level.getBestNeighborSignal(pos) > 0 && level.getBlockEntity(pos) instanceof final FakeBlockEntity fakeBlock) {
+            fall(level, pos, fakeBlock);
+        }
+    }
+
     @Override
     public void stepOn(final @NonNull Level level, final @NonNull BlockPos pos, final @NonNull BlockState state, final @NonNull Entity entity) {
         super.stepOn(level, pos, state, entity);
         if (entity instanceof final ServerPlayer player && !player.isCreative() && level.getBlockEntity(pos) instanceof final FakeBlockEntity fakeBlock) {
-            level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
-            final Entity falling = new FallingBlockEntity(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, fakeBlock.getFakeState());
-            level.addFreshEntity(falling);
+            fall(level, pos, fakeBlock);
         }
     }
 
