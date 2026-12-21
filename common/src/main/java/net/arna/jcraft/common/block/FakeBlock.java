@@ -53,7 +53,7 @@ public class FakeBlock extends BaseEntityBlock {
     @Override
     public void stepOn(final @NonNull Level level, final @NonNull BlockPos pos, final @NonNull BlockState state, final @NonNull Entity entity) {
         super.stepOn(level, pos, state, entity);
-        if (entity instanceof final ServerPlayer player && level.getBlockEntity(pos) instanceof final FakeBlockEntity fakeBlock) {
+        if (entity instanceof final ServerPlayer player && !player.isCreative() && level.getBlockEntity(pos) instanceof final FakeBlockEntity fakeBlock) {
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
             final Entity falling = new FallingBlockEntity(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, fakeBlock.getFakeState());
             level.addFreshEntity(falling);
