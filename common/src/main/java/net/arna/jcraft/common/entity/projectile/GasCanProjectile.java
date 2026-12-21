@@ -92,7 +92,7 @@ public class GasCanProjectile extends ThrowableItemProjectile {
 
         if (level().isClientSide()) return;
 
-        if ((lastSplatterPos == null || lastSplatterPos.distanceToSqr(position()) >= 0.5) && tickCount > 5) {
+        if ((lastSplatterPos == null || lastSplatterPos.distanceToSqr(position()) >= 0.5) && (tickCount > 5 || getOwner() == null)) {
             dropSplatter();
             lastSplatterPos = position();
         }

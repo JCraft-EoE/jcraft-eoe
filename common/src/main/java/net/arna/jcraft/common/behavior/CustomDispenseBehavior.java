@@ -37,7 +37,7 @@ public class CustomDispenseBehavior extends DefaultDispenseItemBehavior {
         final Projectile spawned = projectileFactory.apply(level);
 
         spawned.setPos(spawnPos.getCenter());
-        spawned.shoot(direction.getStepX(), direction.getStepY(), direction.getStepZ(), 2f, 1f);
+        spawned.shoot(direction.getStepX(), direction.getStepY(), direction.getStepZ(), 1f, 1f);
         level.addFreshEntity(spawned);
         stack.shrink(1);
         return stack;
