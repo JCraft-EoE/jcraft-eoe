@@ -11,10 +11,10 @@ out vec4 fragColor;
 void main() {
     vec4 color = texture(DiffuseSampler, texCoord);
 
-    vec3 dawnTint  = vec3(1.0, 0.9, 0.3);
-    vec3 dayTint   = vec3(1.0, 0.9, 0.3); // warm yellow
-    vec3 duskTint  = vec3(0.2, 0.2, 1.0);
-    vec3 nightTint = vec3(0.2, 0.2, 1.0); // cold blue
+    vec3 dawnTint  = vec3(0.9, 0.48, 0.18);
+    vec3 dayTint   = vec3(0.97, 0.71, 0.15); // warm orange
+    vec3 duskTint  = vec3(0.9, 0.48, 0.18);
+    vec3 nightTint = vec3(0.2, 0.77, 0.81); // cold blue
 
     vec3 biomeTint = vec3(1.0); // placeholder
     float blendFactor = 0.0; // placeholder
