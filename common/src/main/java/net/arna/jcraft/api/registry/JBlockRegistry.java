@@ -4,6 +4,7 @@ import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.arna.jcraft.JCraft;
 import net.arna.jcraft.common.block.CoffinBlock;
+import net.arna.jcraft.common.block.FakeBlock;
 import net.arna.jcraft.common.block.FoolishSandBlock;
 import net.arna.jcraft.common.block.HotSandBlock;
 import net.arna.jcraft.common.block.SoulBlock;
@@ -63,7 +64,7 @@ public interface JBlockRegistry {
     RegistrySupplier<Block> SOUL_WOOD_BLOCK = BLOCK_REGISTRY.register("soul_wood_block", () -> new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WOOD)
     ));
     RegistrySupplier<Block> COFFIN_BLOCK = BLOCK_REGISTRY.register("coffin", () -> new CoffinBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOD).noOcclusion()));
-
+    RegistrySupplier<Block> FAKE_BLOCK = BLOCK_REGISTRY.register("fake_block", () -> new FakeBlock(BlockBehaviour.Properties.of()));
 
     static void init() {
 

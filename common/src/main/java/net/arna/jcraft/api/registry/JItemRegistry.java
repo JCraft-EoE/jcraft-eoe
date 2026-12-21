@@ -138,6 +138,7 @@ public interface JItemRegistry {
     RegistrySupplier<Item> FOOLISH_SAND_BLOCK = register("foolish_sand_block",
             () -> new BlockItem(JBlockRegistry.FOOLISH_SAND_BLOCK.get(), settings()));
     RegistrySupplier<Item> SOUL_BLOCK = register("soul_block", () -> new BlockItem(JBlockRegistry.SOUL_BLOCK.get(), settings()));
+    RegistrySupplier<Item> FAKE_BLOCK = register("fake_block", () -> new BlockItem(JBlockRegistry.FAKE_BLOCK.get(), settings()));
     RegistrySupplier<Item> METEORITE_BLOCK = register("meteorite_block", () -> new BlockItem(JBlockRegistry.METEORITE_BLOCK.get(), settings()));
     RegistrySupplier<Item> POLISHED_METEORITE_BLOCK = register("polished_meteorite_block", () -> new BlockItem(JBlockRegistry.POLISHED_METEORITE_BLOCK.get(), settings()));
     RegistrySupplier<Item> METEORITE_IRON_ORE_BLOCK = register("meteorite_iron_ore_block",

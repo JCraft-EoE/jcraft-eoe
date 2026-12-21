@@ -8,6 +8,7 @@ import net.arna.jcraft.client.registry.JEntityModelLayerRegistry;
 import net.arna.jcraft.client.registry.JEntityRendererRegister;
 import net.arna.jcraft.client.registry.JItemPropertiesRegistry;
 import net.arna.jcraft.client.renderer.block.CoffinTileRenderer;
+import net.arna.jcraft.client.renderer.block.FakeBlockRenderer;
 import net.arna.jcraft.client.renderer.effects.*;
 import net.arna.jcraft.api.registry.JBlockEntityTypeRegistry;
 import net.arna.jcraft.api.registry.JItemRegistry;
@@ -29,6 +30,7 @@ public final class JCraftFabricClient implements ClientModInitializer {
         JEntityModelLayerRegistry.init(modelLayerDefinition -> EntityModelLayerRegistry.register(modelLayerDefinition.getKey(), modelLayerDefinition.getValue()));
         JEntityRendererRegister.registerEntityRenderers(JEntityRendererRegister.RendererData::registerFabric);
         BlockEntityRenderers.register(JBlockEntityTypeRegistry.COFFIN_TILE.get(), context -> new CoffinTileRenderer());
+        BlockEntityRenderers.register(JBlockEntityTypeRegistry.FAKE_BLOCK.get(), context -> new FakeBlockRenderer());
 
         JCraftClient.registerParticleSpriteSets();
 

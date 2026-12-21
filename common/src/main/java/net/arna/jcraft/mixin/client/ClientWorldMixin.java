@@ -35,7 +35,7 @@ import java.util.function.BooleanSupplier;
 public abstract class ClientWorldMixin implements IJSplatterManagerHolder {
 
     @Unique
-    private static final Vec3 DEVILS_PALM_NIGHT_SKY_COLOR = new Vec3(1.0, 1.0, 1.0);
+    private static final Vec3 DEVILS_PALM_NIGHT_SKY_COLOR = new Vec3(0.15, 0.31, 0.46);
 
     // Clientside timestop handling
     @WrapMethod(method = "tickNonPassenger")

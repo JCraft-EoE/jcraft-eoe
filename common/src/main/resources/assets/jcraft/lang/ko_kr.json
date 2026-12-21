@@ -1279,7 +1279,7 @@
   "move.jcraft.silver_chariot.default.circle_slash.description": "2 방어도.\n최대 0.75초 충전 가능.\n차지할수록 데미지와 발사 높이 증가.",
   "move.jcraft.silver_chariot.default.circle_slash.name": "회전 베기",
   "move.jcraft.silver_chariot.default.circle_slash_hit.followup.name": "회전 베기 (1타)",
-  "move.jcraft.silver_chariot.default.cleave.description": "실버 채리엇이 술사에게서 분리되어, 방어도가 높은 콤보 스타터 베기를 날린다",
+  "move.jcraft.silver_chariot.default.cleave.description": "실버 채리엇이 술사에게서 분리되어, 방어도가 높은 콤보 스타터 베기를 날린다.",
   "move.jcraft.silver_chariot.default.cleave.name": "베기",
   "move.jcraft.silver_chariot.default.divine_blade.followup.description": "빠르고 안정적인 콤보 스타터/연계기, 짧은 스턴.",
   "move.jcraft.silver_chariot.default.divine_blade.followup.name": "신검",
