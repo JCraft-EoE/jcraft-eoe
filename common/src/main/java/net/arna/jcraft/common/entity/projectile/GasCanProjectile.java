@@ -92,7 +92,7 @@ public class GasCanProjectile extends ThrowableItemProjectile {
 
         if (level().isClientSide()) return;
 
-        if ((lastSplatterPos == null || lastSplatterPos.distanceToSqr(position()) >= 0.5) && tickCount > 5) {
+        if ((lastSplatterPos == null || lastSplatterPos.distanceToSqr(position()) >= 0.5) && (tickCount > 5 || getOwner() == null)) {
             dropSplatter();
             lastSplatterPos = position();
         }
@@ -129,10 +129,10 @@ public class GasCanProjectile extends ThrowableItemProjectile {
         JSplatterManager splatterManager = JUtils.getSplatterManager(level());
         float xRange = (random.nextFloat() * 0.5f + 0.5f) * sizeMult;
         float zRange = (random.nextFloat() * 0.5f + 0.5f) * sizeMult;
-        splatterManager.addSplatter(pos, JSplatterTypeRegistry.GASOLINE_SPLATTER_TYPE, xRange, zRange, 300,
-                (LivingEntity) getOwner());
-
-        level().playSound(this, BlockPos.containing(pos), JSoundRegistry.GAS_CAN_SPILL.get(), SoundSource.NEUTRAL,
-                1f, 1f);
+        if (JUtils.mayAlter(level(), getOwner() instanceof final LivingEntity living ? living : null, BlockPos.containing(pos), null)) {
+            splatterManager.addSplatter(pos, JSplatterTypeRegistry.GASOLINE_SPLATTER_TYPE, xRange, zRange, 300, (LivingEntity) getOwner());
+            level().playSound(this, BlockPos.containing(pos), JSoundRegistry.GAS_CAN_SPILL.get(), SoundSource.NEUTRAL,
+                    1f, 1f);
+        }
     }
 }

@@ -29,7 +29,7 @@ public class KnifeBundleDispenseBehavior extends DefaultDispenseItemBehavior {
                     level.random.triangle(-0.5, 0.5),
                     level.random.triangle(-0.5, 0.5)
             ));
-            knife.shoot(direction.getStepX(), direction.getStepY(), direction.getStepZ(), 4, 5f);
+            knife.shoot(direction.getStepX(), direction.getStepY(), direction.getStepZ(), 1.1f, 5f);
             level.addFreshEntity(knife);
         }
         stack.shrink(1);
