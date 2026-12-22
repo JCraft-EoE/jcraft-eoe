@@ -2,11 +2,11 @@ package net.arna.jcraft.api.registry;
 
 import dev.architectury.event.events.common.*;
 import net.arna.jcraft.api.serverconfig.ConfigOption;
-import net.arna.jcraft.common.behavior.CustomDispenseBehavior;
+import net.arna.jcraft.common.behavior.GasCanDispenseBehavior;
 import net.arna.jcraft.common.behavior.KnifeBundleDispenseBehavior;
+import net.arna.jcraft.common.behavior.KnifeDispenseBehavior;
 import net.arna.jcraft.common.behavior.MatchboxDispenseBehavior;
 import net.arna.jcraft.common.config.JServerConfig;
-import net.arna.jcraft.common.entity.projectile.GasCanProjectile;
 import net.arna.jcraft.common.events.JBlockEvents;
 import net.arna.jcraft.common.events.JEntityEvents;
 import net.arna.jcraft.common.events.JServerEvents;
@@ -43,8 +43,9 @@ public interface JEventsRegistry {
         });
 
         LifecycleEvent.SETUP.register(() -> {
+            DispenserBlock.registerBehavior(JItemRegistry.KNIFE.get(), new KnifeDispenseBehavior());
             DispenserBlock.registerBehavior(JItemRegistry.KNIFEBUNDLE.get(), new KnifeBundleDispenseBehavior());
-            DispenserBlock.registerBehavior(JItemRegistry.GAS_CAN.get(), new CustomDispenseBehavior(JItemRegistry.GAS_CAN, GasCanProjectile::new));
+            DispenserBlock.registerBehavior(JItemRegistry.GAS_CAN.get(), new GasCanDispenseBehavior());
             DispenserBlock.registerBehavior(JItemRegistry.MATCHBOX.get(), new MatchboxDispenseBehavior());
         });
         LifecycleEvent.SERVER_BEFORE_START.register(JServerConfig::load);
@@ -55,4 +56,5 @@ public interface JEventsRegistry {
             JServerEvents.saveServerJoins(server);
         });
     }
+
 }
