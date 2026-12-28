@@ -5,6 +5,7 @@
     "jcraft:hamon_spec_user",
     "jcraft:doobie",
     "jcraft:tonpetty",
+    "jcraft:pb_dio",
     "jcraft:vampire_spec_user",
     "jcraft:anubis_spec_user"
   ]

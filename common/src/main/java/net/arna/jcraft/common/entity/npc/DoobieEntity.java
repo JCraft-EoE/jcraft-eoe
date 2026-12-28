@@ -8,9 +8,10 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.Level;
 
-public class DoobieEntity extends VampireSpecUser {
+public class DoobieEntity extends VampireSpecUser implements Enemy {
 
     public DoobieEntity(final Level level) {
         super(JEntityTypeRegistry.DOOBIE.get(), level);

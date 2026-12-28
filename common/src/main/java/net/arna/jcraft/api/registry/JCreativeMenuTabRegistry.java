@@ -264,6 +264,8 @@ public interface JCreativeMenuTabRegistry {
                     entries.accept(JItemRegistry.HAMON_SPAWN_EGG.get());
                     entries.accept(JItemRegistry.DOOBIE_SPAWN_EGG.get());
                     entries.accept(JItemRegistry.TONPETTY_SPAWN_EGG.get());
+                    entries.accept(JItemRegistry.PB_DIO_SPAWN_EGG.get());
+                    // spawn eggs part 2
                     entries.accept(JItemRegistry.VAMPIRE_SPAWN_EGG.get());
                     // spawn eggs part 3
                     entries.accept(JItemRegistry.ANUBIS_USER_SPAWN_EGG.get());
