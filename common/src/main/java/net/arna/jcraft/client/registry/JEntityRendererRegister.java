@@ -138,6 +138,8 @@ public interface JEntityRendererRegister {
             new RendererData<>(JEntityTypeRegistry.DARBY_OLDER, DarbyOlderRenderer::new),
             new RendererData<>(JEntityTypeRegistry.DARBY_YOUNGER, DarbyYoungerRenderer::new),
             new RendererData<>(JEntityTypeRegistry.TONPETTY, TonpettyRenderer::new),
+            new RendererData<>(JEntityTypeRegistry.DOOBIE, DoobieRenderer::new),
+            new RendererData<>(JEntityTypeRegistry.PB_DIO, PbDioRenderer::new),
 
             new RendererData<>(JEntityTypeRegistry.METALLICA, MetallicaRenderer::new),
             new RendererData<>(JEntityTypeRegistry.THE_HAND, TheHandRenderer::new),

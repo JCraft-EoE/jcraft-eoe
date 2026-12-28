@@ -5,6 +5,7 @@
     "minecraft:wither",
     "minecraft:warden",
     "minecraft:elder_guardian",
-    "jcraft:tonpetty"
+    "jcraft:tonpetty",
+    "jcraft:pb_dio"
   ]
 }
