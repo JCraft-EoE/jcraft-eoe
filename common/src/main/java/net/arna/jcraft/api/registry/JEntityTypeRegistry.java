@@ -665,7 +665,7 @@ public interface JEntityTypeRegistry {
             () -> EntityType.Builder.of(
                             (EntityType<DoobieEntity> entityType, Level world) -> new DoobieEntity(world),
                             MobCategory.CREATURE
-                    ).sized(0.6f, 2f)
+                    ).sized(0.6f, 2.2f)
                     .build("doobie")
     );
 
