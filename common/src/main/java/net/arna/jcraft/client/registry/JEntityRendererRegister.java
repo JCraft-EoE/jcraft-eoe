@@ -139,6 +139,7 @@ public interface JEntityRendererRegister {
             new RendererData<>(JEntityTypeRegistry.DARBY_YOUNGER, DarbyYoungerRenderer::new),
             new RendererData<>(JEntityTypeRegistry.PB_JONATHAN, PbJonathanRenderer::new),
             new RendererData<>(JEntityTypeRegistry.PB_SPEEDWAGON, PbSpeedwagonRenderer::new),
+            new RendererData<>(JEntityTypeRegistry.ZEPPELI, ZeppeliRenderer::new),
             new RendererData<>(JEntityTypeRegistry.TONPETTY, TonpettyRenderer::new),
             new RendererData<>(JEntityTypeRegistry.DOOBIE, DoobieRenderer::new),
             new RendererData<>(JEntityTypeRegistry.PB_DIO, PbDioRenderer::new),
