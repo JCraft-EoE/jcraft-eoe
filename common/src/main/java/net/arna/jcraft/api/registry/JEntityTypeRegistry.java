@@ -9,6 +9,7 @@ import net.arna.jcraft.JCraft;
 import net.arna.jcraft.api.spec.SpecUserMob;
 import net.arna.jcraft.common.entity.*;
 import net.arna.jcraft.common.entity.npc.AyaTsujiEntity;
+import net.arna.jcraft.common.entity.npc.BrufordEntity;
 import net.arna.jcraft.common.entity.npc.DarbyOlderEntity;
 import net.arna.jcraft.common.entity.npc.DarbyYoungerEntity;
 import net.arna.jcraft.common.entity.npc.DoobieEntity;
@@ -16,6 +17,7 @@ import net.arna.jcraft.common.entity.npc.PbDioEntity;
 import net.arna.jcraft.common.entity.npc.PbJonathanEntity;
 import net.arna.jcraft.common.entity.npc.PbSpeedwagonEntity;
 import net.arna.jcraft.common.entity.npc.PetshopEntity;
+import net.arna.jcraft.common.entity.npc.TarkusEntity;
 import net.arna.jcraft.common.entity.npc.TonpettyEntity;
 import net.arna.jcraft.common.entity.npc.WangChenEntity;
 import net.arna.jcraft.common.entity.npc.ZeppeliEntity;
@@ -714,6 +716,22 @@ public interface JEntityTypeRegistry {
                     .build("wang_chen")
     );
 
+    RegistrySupplier<EntityType<BrufordEntity>> BRUFORD = ENTITY_TYPE_REGISTRY.register(JCraft.id("bruford"),
+            () -> EntityType.Builder.of(
+                            (EntityType<BrufordEntity> entityType, Level world) -> new BrufordEntity(world),
+                            MobCategory.CREATURE
+                    ).sized(0.6f, 2f)
+                    .build("bruford")
+    );
+
+    RegistrySupplier<EntityType<TarkusEntity>> TARKUS = ENTITY_TYPE_REGISTRY.register(JCraft.id("tarkas"),
+            () -> EntityType.Builder.of(
+                            (EntityType<TarkusEntity> entityType, Level world) -> new TarkusEntity(world),
+                            MobCategory.CREATURE
+                    ).sized(0.8f, 2.5f)
+                    .build("tarkas")
+    );
+
     RegistrySupplier<EntityType<ChariotRequiemEntity>> CHARIOT_REQUIEM = ENTITY_TYPE_REGISTRY.register(JCraft.id("chariot_requiem"),
             () -> EntityType.Builder.of(
                     WorldOnlyEntityFactory.from(ChariotRequiemEntity::new),
@@ -907,6 +925,8 @@ public interface JEntityTypeRegistry {
         EntityAttributeRegistry.register(PB_SPEEDWAGON, PbSpeedwagonEntity::createPbSpeedwagonAttributes);
         EntityAttributeRegistry.register(ZEPPELI, ZeppeliEntity::createZeppiliAttributes);
         EntityAttributeRegistry.register(WANG_CHEN, WangChenEntity::createWangChenAttributes);
+        EntityAttributeRegistry.register(BRUFORD, BrufordEntity::createBrufordAttributes);
+        EntityAttributeRegistry.register(TARKUS, TarkusEntity::createTarkasAttributes);
 
         EntityAttributeRegistry.register(METALLICA, MetallicaEntity::createMobAttributes);
         EntityAttributeRegistry.register(THE_HAND, TheHandEntity::createMobAttributes);

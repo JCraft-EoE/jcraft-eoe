@@ -122,6 +122,10 @@ public interface JItemRegistry {
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.PB_SPEEDWAGON, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> ZEPPELI_SPAWN_EGG = register("zeppeli_spawn_egg",
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.ZEPPELI, BASE_COLOR, PART_1_COLOR, settings()));
+    RegistrySupplier<Item> TARKUS_SPAWN_EGG = register("tarkus_spawn_egg",
+            () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.TARKUS, BASE_COLOR, PART_1_COLOR, settings()));
+    RegistrySupplier<Item> BRUFORD_SPAWN_EGG = register("bruford_spawn_egg",
+            () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.BRUFORD, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> DOOBIE_SPAWN_EGG = register("doobie_spawn_egg",
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.DOOBIE, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> WANG_CHEN_SPAWN_EGG = register("wang_chen_spawn_egg",
