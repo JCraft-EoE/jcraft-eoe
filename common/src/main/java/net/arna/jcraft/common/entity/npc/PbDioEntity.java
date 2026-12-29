@@ -35,7 +35,7 @@ public class PbDioEntity extends VampireSpecUser implements Enemy {
     }
 
     public static AttributeSupplier.Builder createPbDioAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 300.0);
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 300.0).add(Attributes.MOVEMENT_SPEED, 0.25);
     }
 
     @Override
