@@ -116,6 +116,8 @@ public interface JItemRegistry {
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.BRAWLER_SPEC_USER, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> HAMON_SPAWN_EGG = register("hamon_spawn_egg",
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.HAMON_SPEC_USER, BASE_COLOR, PART_1_COLOR, settings()));
+    RegistrySupplier<Item> PB_JONATHAN_SPAWN_EGG = register("pb_jonathan_spawn_egg",
+            () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.PB_JONATHAN, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> DOOBIE_SPAWN_EGG = register("doobie_spawn_egg",
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.DOOBIE, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> TONPETTY_SPAWN_EGG = register("tonpetty_spawn_egg",

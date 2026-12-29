@@ -13,6 +13,7 @@ import net.arna.jcraft.common.entity.npc.DarbyOlderEntity;
 import net.arna.jcraft.common.entity.npc.DarbyYoungerEntity;
 import net.arna.jcraft.common.entity.npc.DoobieEntity;
 import net.arna.jcraft.common.entity.npc.PbDioEntity;
+import net.arna.jcraft.common.entity.npc.PbJonathanEntity;
 import net.arna.jcraft.common.entity.npc.PetshopEntity;
 import net.arna.jcraft.common.entity.npc.TonpettyEntity;
 import net.arna.jcraft.common.entity.projectile.*;
@@ -678,6 +679,14 @@ public interface JEntityTypeRegistry {
                     .build("pb_dio")
     );
 
+    RegistrySupplier<EntityType<PbJonathanEntity>> PB_JONATHAN = ENTITY_TYPE_REGISTRY.register(JCraft.id("pb_jonathan"),
+            () -> EntityType.Builder.of(
+                            (EntityType<PbJonathanEntity> entityType, Level world) -> new PbJonathanEntity(world),
+                            MobCategory.CREATURE
+                    ).sized(0.6f, 2.1f)
+                    .build("pb_jonathan")
+    );
+
     RegistrySupplier<EntityType<ChariotRequiemEntity>> CHARIOT_REQUIEM = ENTITY_TYPE_REGISTRY.register(JCraft.id("chariot_requiem"),
             () -> EntityType.Builder.of(
                     WorldOnlyEntityFactory.from(ChariotRequiemEntity::new),
@@ -867,6 +876,7 @@ public interface JEntityTypeRegistry {
         EntityAttributeRegistry.register(TONPETTY, TonpettyEntity::createTonpettyAttributes);
         EntityAttributeRegistry.register(DOOBIE, DoobieEntity::createDoobieAttributes);
         EntityAttributeRegistry.register(PB_DIO, PbDioEntity::createPbDioAttributes);
+        EntityAttributeRegistry.register(PB_JONATHAN, PbJonathanEntity::createPbJonathanAttributes);
 
         EntityAttributeRegistry.register(METALLICA, MetallicaEntity::createMobAttributes);
         EntityAttributeRegistry.register(THE_HAND, TheHandEntity::createMobAttributes);

@@ -3,6 +3,7 @@
   "values": [
     "jcraft:brawler_spec_user",
     "jcraft:hamon_spec_user",
+    "jcraft:pb_jonathan",
     "jcraft:doobie",
     "jcraft:tonpetty",
     "jcraft:pb_dio",
