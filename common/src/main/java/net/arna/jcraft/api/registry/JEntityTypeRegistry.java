@@ -13,6 +13,7 @@ import net.arna.jcraft.common.entity.npc.BrufordEntity;
 import net.arna.jcraft.common.entity.npc.DarbyOlderEntity;
 import net.arna.jcraft.common.entity.npc.DarbyYoungerEntity;
 import net.arna.jcraft.common.entity.npc.DoobieEntity;
+import net.arna.jcraft.common.entity.npc.JackTheRipperEntity;
 import net.arna.jcraft.common.entity.npc.PbDioEntity;
 import net.arna.jcraft.common.entity.npc.PbJonathanEntity;
 import net.arna.jcraft.common.entity.npc.PbSpeedwagonEntity;
@@ -732,6 +733,14 @@ public interface JEntityTypeRegistry {
                     .build("tarkus")
     );
 
+    RegistrySupplier<EntityType<JackTheRipperEntity>> JACK_THE_RIPPER = ENTITY_TYPE_REGISTRY.register(JCraft.id("jack_the_ripper"),
+            () -> EntityType.Builder.of(
+                            (EntityType<JackTheRipperEntity> entityType, Level world) -> new JackTheRipperEntity(world),
+                            MobCategory.CREATURE
+                    ).sized(0.6f, 2f)
+                    .build("jack_the_ripper")
+    );
+
     RegistrySupplier<EntityType<ChariotRequiemEntity>> CHARIOT_REQUIEM = ENTITY_TYPE_REGISTRY.register(JCraft.id("chariot_requiem"),
             () -> EntityType.Builder.of(
                     WorldOnlyEntityFactory.from(ChariotRequiemEntity::new),
@@ -927,6 +936,7 @@ public interface JEntityTypeRegistry {
         EntityAttributeRegistry.register(WANG_CHEN, WangChenEntity::createWangChenAttributes);
         EntityAttributeRegistry.register(BRUFORD, BrufordEntity::createBrufordAttributes);
         EntityAttributeRegistry.register(TARKUS, TarkusEntity::createTarkasAttributes);
+        EntityAttributeRegistry.register(JACK_THE_RIPPER, JackTheRipperEntity::createJackTheRipperAttributes);
 
         EntityAttributeRegistry.register(METALLICA, MetallicaEntity::createMobAttributes);
         EntityAttributeRegistry.register(THE_HAND, TheHandEntity::createMobAttributes);
