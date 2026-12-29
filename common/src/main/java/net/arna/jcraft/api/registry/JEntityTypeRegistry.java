@@ -17,6 +17,7 @@ import net.arna.jcraft.common.entity.npc.PbJonathanEntity;
 import net.arna.jcraft.common.entity.npc.PbSpeedwagonEntity;
 import net.arna.jcraft.common.entity.npc.PetshopEntity;
 import net.arna.jcraft.common.entity.npc.TonpettyEntity;
+import net.arna.jcraft.common.entity.npc.WangChenEntity;
 import net.arna.jcraft.common.entity.npc.ZeppeliEntity;
 import net.arna.jcraft.common.entity.projectile.*;
 import net.arna.jcraft.common.entity.spec.AnubisSpecUser;
@@ -705,6 +706,14 @@ public interface JEntityTypeRegistry {
                     .build("zeppeli")
     );
 
+    RegistrySupplier<EntityType<WangChenEntity>> WANG_CHEN = ENTITY_TYPE_REGISTRY.register(JCraft.id("wang_chen"),
+            () -> EntityType.Builder.of(
+                            (EntityType<WangChenEntity> entityType, Level world) -> new WangChenEntity(world),
+                            MobCategory.CREATURE
+                    ).sized(0.6f, 2f)
+                    .build("wang_chen")
+    );
+
     RegistrySupplier<EntityType<ChariotRequiemEntity>> CHARIOT_REQUIEM = ENTITY_TYPE_REGISTRY.register(JCraft.id("chariot_requiem"),
             () -> EntityType.Builder.of(
                     WorldOnlyEntityFactory.from(ChariotRequiemEntity::new),
@@ -897,6 +906,7 @@ public interface JEntityTypeRegistry {
         EntityAttributeRegistry.register(PB_JONATHAN, PbJonathanEntity::createPbJonathanAttributes);
         EntityAttributeRegistry.register(PB_SPEEDWAGON, PbSpeedwagonEntity::createPbSpeedwagonAttributes);
         EntityAttributeRegistry.register(ZEPPELI, ZeppeliEntity::createZeppiliAttributes);
+        EntityAttributeRegistry.register(WANG_CHEN, WangChenEntity::createWangChenAttributes);
 
         EntityAttributeRegistry.register(METALLICA, MetallicaEntity::createMobAttributes);
         EntityAttributeRegistry.register(THE_HAND, TheHandEntity::createMobAttributes);

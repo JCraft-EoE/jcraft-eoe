@@ -124,6 +124,8 @@ public interface JItemRegistry {
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.ZEPPELI, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> DOOBIE_SPAWN_EGG = register("doobie_spawn_egg",
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.DOOBIE, BASE_COLOR, PART_1_COLOR, settings()));
+    RegistrySupplier<Item> WANG_CHEN_SPAWN_EGG = register("wang_chen_spawn_egg",
+            () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.WANG_CHEN, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> TONPETTY_SPAWN_EGG = register("tonpetty_spawn_egg",
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.TONPETTY, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> PB_DIO_SPAWN_EGG = register("pb_dio_spawn_egg",
