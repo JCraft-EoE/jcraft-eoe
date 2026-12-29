@@ -14,7 +14,7 @@ public class PbJonathanEntity extends HamonSpecUser {
     }
 
     public static AttributeSupplier.Builder createPbJonathanAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 250.0);
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 250.0).add(Attributes.MOVEMENT_SPEED, 0.25);
     }
 
 }
