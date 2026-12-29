@@ -724,12 +724,12 @@ public interface JEntityTypeRegistry {
                     .build("bruford")
     );
 
-    RegistrySupplier<EntityType<TarkusEntity>> TARKUS = ENTITY_TYPE_REGISTRY.register(JCraft.id("tarkas"),
+    RegistrySupplier<EntityType<TarkusEntity>> TARKUS = ENTITY_TYPE_REGISTRY.register(JCraft.id("tarkus"),
             () -> EntityType.Builder.of(
                             (EntityType<TarkusEntity> entityType, Level world) -> new TarkusEntity(world),
                             MobCategory.CREATURE
                     ).sized(0.8f, 2.5f)
-                    .build("tarkas")
+                    .build("tarkus")
     );
 
     RegistrySupplier<EntityType<ChariotRequiemEntity>> CHARIOT_REQUIEM = ENTITY_TYPE_REGISTRY.register(JCraft.id("chariot_requiem"),
