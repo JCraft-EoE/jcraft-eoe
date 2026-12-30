@@ -61,6 +61,7 @@ public interface JTagRegistry {
     TagKey<EntityType<?>> CANT_HEAR = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("cant_hear"));
     TagKey<EntityType<?>> BOSSES = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("bosses"));
     TagKey<EntityType<?>> IGNORES_DAMAGE_SCALING = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("ignores_damage_scaling"));
+    TagKey<EntityType<?>> IMMUNE_TO_SPIKES = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("immune_to_spikes"));
 
     TagKey<Biome> METEORS_CAN_FALL = TagKey.create(Registries.BIOME, JCraft.id("meteors_can_fall"));
 

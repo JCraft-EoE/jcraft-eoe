@@ -11,8 +11,12 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
+import net.minecraft.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.data.models.blockstates.Variant;
+import net.minecraft.data.models.blockstates.VariantProperties;
 import net.minecraft.data.models.model.ModelTemplate;
 import net.minecraft.data.models.model.ModelTemplates;
+import net.minecraft.data.models.model.TextureMapping;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.Optional;
@@ -35,6 +39,15 @@ public class JModelProvider extends FabricModelProvider {
         generator.createRotatedVariantBlock(JBlockRegistry.HOT_SAND_BLOCK.get());
         generator.createTrivialCube(JBlockRegistry.STELLAR_IRON_BLOCK.get());
         generator.createTrivialCube(JBlockRegistry.CINDERELLA_GREEN_BLOCK.get());
+        generator.skipAutoItemBlock(JBlockRegistry.SPIKE_BLOCK.get());
+        generator.blockStateOutput
+                .accept(
+                        MultiVariantGenerator.multiVariant(
+                                        JBlockRegistry.SPIKE_BLOCK.get(),
+                                        Variant.variant().with(VariantProperties.MODEL, ModelTemplates.CROSS.create(JBlockRegistry.SPIKE_BLOCK.get(), TextureMapping.cross(JBlockRegistry.SPIKE_BLOCK.get()), generator.modelOutput))
+                                )
+                                .with(generator.createColumnWithFacing())
+                );
     }
 
     @Override
@@ -94,6 +107,8 @@ public class JModelProvider extends FabricModelProvider {
         generator.generateFlatItem(JItemRegistry.AYA_TSUJI_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
         generator.generateFlatItem(JItemRegistry.DARBY_OLDER_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
         generator.generateFlatItem(JItemRegistry.DARBY_YOUNGER_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
+
+        generator.generateFlatItem(JItemRegistry.SPIKE_BLOCK.get(), ModelTemplates.FLAT_ITEM);
     }
 
     private void generateSpecDiscModels(final @NonNull ItemModelGenerators generator) {

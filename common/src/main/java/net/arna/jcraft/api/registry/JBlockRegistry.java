@@ -8,6 +8,7 @@ import net.arna.jcraft.common.block.FakeBlock;
 import net.arna.jcraft.common.block.FoolishSandBlock;
 import net.arna.jcraft.common.block.HotSandBlock;
 import net.arna.jcraft.common.block.SoulBlock;
+import net.arna.jcraft.common.block.SpikeBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -65,6 +66,9 @@ public interface JBlockRegistry {
     ));
     RegistrySupplier<Block> COFFIN_BLOCK = BLOCK_REGISTRY.register("coffin", () -> new CoffinBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOD).noOcclusion()));
     RegistrySupplier<Block> FAKE_BLOCK = BLOCK_REGISTRY.register("fake_block", () -> new FakeBlock(BlockBehaviour.Properties.of()));
+    RegistrySupplier<Block> SPIKE_BLOCK = BLOCK_REGISTRY.register("spike_block", () -> new SpikeBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.METAL)
+            .strength(Blocks.IRON_BLOCK.defaultDestroyTime(), Blocks.IRON_BLOCK.getExplosionResistance())));
 
     static void init() {
 

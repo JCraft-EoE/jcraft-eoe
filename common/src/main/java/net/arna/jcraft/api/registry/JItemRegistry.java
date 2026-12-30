@@ -171,6 +171,8 @@ public interface JItemRegistry {
             () -> new BlockItem(JBlockRegistry.SOUL_WOOD_BLOCK.get(), settings()));
     RegistrySupplier<Item> COFFIN_BLOCK = register("coffin",
             () -> new BlockItem(JBlockRegistry.COFFIN_BLOCK.get(), settings()));
+    RegistrySupplier<Item> SPIKE_BLOCK = register("spike_block",
+            () -> new BlockItem(JBlockRegistry.SPIKE_BLOCK.get(), settings()));
 
     static <T extends Item> RegistrySupplier<T> register(String id, Supplier<? extends T> supplier) {
         RegistrySupplier<T> item = ITEM_REGISTRY.register(id, supplier);

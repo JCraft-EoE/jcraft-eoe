@@ -723,6 +723,9 @@ public class JTagProviders {
             ignoresDamageScaling.addTag(JTagRegistry.BOSSES);
             ignoresDamageScaling.add(EntityType.HORSE);
 
+            final var immuneToSpikes = getOrCreateTagBuilder(JTagRegistry.IMMUNE_TO_SPIKES);
+            immuneToSpikes.addTag(JTagRegistry.STANDS);
+
             addTagsForCompatibilities(arg);
         }
 
