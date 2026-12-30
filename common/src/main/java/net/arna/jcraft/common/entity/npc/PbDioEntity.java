@@ -55,7 +55,7 @@ public class PbDioEntity extends VampireSpecUser implements Enemy {
     public void customServerAiStep() {
         bossEvent.setProgress(getHealth() / getMaxHealth());
         if ((this.tickCount + this.getId()) % MINING_FATIGUE_INTERVAL == 0) {
-            MobEffectInstance mobEffectInstance = new MobEffectInstance(MobEffects.DIG_SLOWDOWN, MINING_FATIGUE_DURATION, 2);
+            MobEffectInstance mobEffectInstance = new MobEffectInstance(MobEffects.DIG_SLOWDOWN, MINING_FATIGUE_DURATION, 2, false, false);
             MobEffectUtil.addEffectToPlayersAround((ServerLevel)level(), this, position(), MINING_FATIGUE_RADIUS, mobEffectInstance, MINING_FATIGUE_INTERVAL);
         }
     }

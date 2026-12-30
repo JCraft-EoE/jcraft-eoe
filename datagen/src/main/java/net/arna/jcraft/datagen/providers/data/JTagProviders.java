@@ -37,12 +37,16 @@ public class JTagProviders {
                     .addElement(JBlockRegistry.POLISHED_METEORITE_BLOCK.getId())
                     .addElement(JBlockRegistry.METEORITE_IRON_ORE_BLOCK.getId())
                     .addElement(JBlockRegistry.STELLAR_IRON_BLOCK.getId())
-                    .addElement(JBlockRegistry.CINDERELLA_GREEN_BLOCK.getId());
+                    .addElement(JBlockRegistry.CINDERELLA_GREEN_BLOCK.getId())
+                    .addElement(JBlockRegistry.SPIKE_TRAP_BLOCK.getId());
             getOrCreateRawBuilder(BlockTags.NEEDS_DIAMOND_TOOL)
                     .addElement(JBlockRegistry.METEORITE_BLOCK.getId())
                     .addElement(JBlockRegistry.POLISHED_METEORITE_BLOCK.getId())
                     .addElement(JBlockRegistry.METEORITE_IRON_ORE_BLOCK.getId());
-            getOrCreateRawBuilder(BlockTags.NEEDS_IRON_TOOL).addElement(JBlockRegistry.STELLAR_IRON_BLOCK.getId());
+            getOrCreateRawBuilder(BlockTags.NEEDS_IRON_TOOL)
+                    .addElement(JBlockRegistry.STELLAR_IRON_BLOCK.getId());
+            getOrCreateRawBuilder(BlockTags.NEEDS_STONE_TOOL)
+                    .addElement(JBlockRegistry.SPIKE_TRAP_BLOCK.getId());
             getOrCreateRawBuilder(BlockTags.MINEABLE_WITH_SHOVEL).addElement(JBlockRegistry.HOT_SAND_BLOCK.getId());
             getOrCreateRawBuilder(BlockTags.MINEABLE_WITH_AXE).addElement(JBlockRegistry.SOUL_WOOD_BLOCK.getId());
 
@@ -638,11 +642,12 @@ public class JTagProviders {
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.PB_JONATHAN.get()));
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.PB_SPEEDWAGON.get()));
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.ZEPPELI.get()));
+            getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.TONPETTY.get()));
+            getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.JACK_THE_RIPPER.get()));
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.TARKUS.get()));
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.BRUFORD.get()));
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.DOOBIE.get()));
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.WANG_CHEN.get()));
-            getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.TONPETTY.get()));
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.PB_DIO.get()));
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.VAMPIRE_SPEC_USER.get()));
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.ANUBIS_SPEC_USER.get()));
@@ -721,6 +726,9 @@ public class JTagProviders {
             final var ignoresDamageScaling = getOrCreateTagBuilder(JTagRegistry.IGNORES_DAMAGE_SCALING);
             ignoresDamageScaling.addTag(JTagRegistry.BOSSES);
             ignoresDamageScaling.add(EntityType.HORSE);
+
+            final var immuneToSpikes = getOrCreateTagBuilder(JTagRegistry.IMMUNE_TO_SPIKES);
+            immuneToSpikes.addTag(JTagRegistry.STANDS);
 
             addTagsForCompatibilities(arg);
         }

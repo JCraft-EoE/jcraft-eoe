@@ -122,6 +122,8 @@ public interface JItemRegistry {
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.PB_SPEEDWAGON, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> ZEPPELI_SPAWN_EGG = register("zeppeli_spawn_egg",
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.ZEPPELI, BASE_COLOR, PART_1_COLOR, settings()));
+    RegistrySupplier<Item> JACK_THE_RIPPER_SPAWN_EGG = register("jack_the_ripper_spawn_egg",
+            () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.JACK_THE_RIPPER, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> TARKUS_SPAWN_EGG = register("tarkus_spawn_egg",
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.TARKUS, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> BRUFORD_SPAWN_EGG = register("bruford_spawn_egg",
@@ -169,6 +171,10 @@ public interface JItemRegistry {
             () -> new BlockItem(JBlockRegistry.SOUL_WOOD_BLOCK.get(), settings()));
     RegistrySupplier<Item> COFFIN_BLOCK = register("coffin",
             () -> new BlockItem(JBlockRegistry.COFFIN_BLOCK.get(), settings()));
+    RegistrySupplier<Item> SPIKE_BLOCK = register("spike_block",
+            () -> new BlockItem(JBlockRegistry.SPIKE_BLOCK.get(), settings()));
+    RegistrySupplier<Item> SPIKE_TRAP_BLOCK = register("spike_trap_block",
+            () -> new BlockItem(JBlockRegistry.SPIKE_TRAP_BLOCK.get(), settings()));
 
     static <T extends Item> RegistrySupplier<T> register(String id, Supplier<? extends T> supplier) {
         RegistrySupplier<T> item = ITEM_REGISTRY.register(id, supplier);

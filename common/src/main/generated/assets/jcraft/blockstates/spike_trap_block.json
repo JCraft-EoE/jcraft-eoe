@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "jcraft:block/spike_trap_block"
+    }
+  }
+}
