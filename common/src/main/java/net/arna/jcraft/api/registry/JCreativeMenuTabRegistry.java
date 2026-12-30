@@ -213,6 +213,8 @@ public interface JCreativeMenuTabRegistry {
                     entries.accept(JItemRegistry.SINNERS_SOUL.get());
                     entries.accept(JItemRegistry.SOUL_BLOCK.get());
                     entries.accept(JItemRegistry.FAKE_BLOCK.get());
+                    entries.accept(JItemRegistry.SPIKE_TRAP_BLOCK.get());
+                    entries.accept(JItemRegistry.SPIKE_BLOCK.get());
                     // entries.accept(JItemRegistry.SOUL_WOOD_BLOCK.get());
                     entries.accept(JItemRegistry.KNIFE.get());
                     entries.accept(JItemRegistry.KNIFEBUNDLE.get());

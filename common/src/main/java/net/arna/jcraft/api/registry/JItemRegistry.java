@@ -173,6 +173,8 @@ public interface JItemRegistry {
             () -> new BlockItem(JBlockRegistry.COFFIN_BLOCK.get(), settings()));
     RegistrySupplier<Item> SPIKE_BLOCK = register("spike_block",
             () -> new BlockItem(JBlockRegistry.SPIKE_BLOCK.get(), settings()));
+    RegistrySupplier<Item> SPIKE_TRAP_BLOCK = register("spike_trap_block",
+            () -> new BlockItem(JBlockRegistry.SPIKE_TRAP_BLOCK.get(), settings()));
 
     static <T extends Item> RegistrySupplier<T> register(String id, Supplier<? extends T> supplier) {
         RegistrySupplier<T> item = ITEM_REGISTRY.register(id, supplier);

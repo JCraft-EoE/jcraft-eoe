@@ -57,6 +57,7 @@
   "block.jcraft.soul_block": "Block of Suffering",
   "block.jcraft.soul_wood_block": "Soul Wood",
   "block.jcraft.spike_block": "Spikes",
+  "block.jcraft.spike_trap_block": "Spike Trap",
   "block.jcraft.stellar_iron_block": "Stellar Iron Block",
   "commands.gravity.get.other": "%s's gravity is %s",
   "commands.gravity.get.self": "Your gravity is %s",

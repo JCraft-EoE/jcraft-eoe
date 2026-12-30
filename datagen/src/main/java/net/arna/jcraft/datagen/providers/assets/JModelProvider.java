@@ -39,6 +39,7 @@ public class JModelProvider extends FabricModelProvider {
         generator.createRotatedVariantBlock(JBlockRegistry.HOT_SAND_BLOCK.get());
         generator.createTrivialCube(JBlockRegistry.STELLAR_IRON_BLOCK.get());
         generator.createTrivialCube(JBlockRegistry.CINDERELLA_GREEN_BLOCK.get());
+        generator.createTrivialCube(JBlockRegistry.SPIKE_TRAP_BLOCK.get());
         generator.skipAutoItemBlock(JBlockRegistry.SPIKE_BLOCK.get());
         generator.blockStateOutput
                 .accept(

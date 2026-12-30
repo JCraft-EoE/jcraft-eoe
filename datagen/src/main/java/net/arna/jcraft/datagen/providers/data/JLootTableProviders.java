@@ -40,6 +40,7 @@ public class JLootTableProviders {
             dropSelf(JBlockRegistry.HOT_SAND_BLOCK.get());
             dropSelf(JBlockRegistry.STELLAR_IRON_BLOCK.get());
             dropSelf(JBlockRegistry.CINDERELLA_GREEN_BLOCK.get());
+            dropSelf(JBlockRegistry.SPIKE_TRAP_BLOCK.get());
         }
     }
 

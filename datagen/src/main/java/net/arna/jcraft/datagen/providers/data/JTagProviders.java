@@ -37,12 +37,16 @@ public class JTagProviders {
                     .addElement(JBlockRegistry.POLISHED_METEORITE_BLOCK.getId())
                     .addElement(JBlockRegistry.METEORITE_IRON_ORE_BLOCK.getId())
                     .addElement(JBlockRegistry.STELLAR_IRON_BLOCK.getId())
-                    .addElement(JBlockRegistry.CINDERELLA_GREEN_BLOCK.getId());
+                    .addElement(JBlockRegistry.CINDERELLA_GREEN_BLOCK.getId())
+                    .addElement(JBlockRegistry.SPIKE_TRAP_BLOCK.getId());
             getOrCreateRawBuilder(BlockTags.NEEDS_DIAMOND_TOOL)
                     .addElement(JBlockRegistry.METEORITE_BLOCK.getId())
                     .addElement(JBlockRegistry.POLISHED_METEORITE_BLOCK.getId())
                     .addElement(JBlockRegistry.METEORITE_IRON_ORE_BLOCK.getId());
-            getOrCreateRawBuilder(BlockTags.NEEDS_IRON_TOOL).addElement(JBlockRegistry.STELLAR_IRON_BLOCK.getId());
+            getOrCreateRawBuilder(BlockTags.NEEDS_IRON_TOOL)
+                    .addElement(JBlockRegistry.STELLAR_IRON_BLOCK.getId());
+            getOrCreateRawBuilder(BlockTags.NEEDS_STONE_TOOL)
+                    .addElement(JBlockRegistry.SPIKE_TRAP_BLOCK.getId());
             getOrCreateRawBuilder(BlockTags.MINEABLE_WITH_SHOVEL).addElement(JBlockRegistry.HOT_SAND_BLOCK.getId());
             getOrCreateRawBuilder(BlockTags.MINEABLE_WITH_AXE).addElement(JBlockRegistry.SOUL_WOOD_BLOCK.getId());
 
