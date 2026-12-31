@@ -38,10 +38,12 @@ public class TrackedKeyBinding implements IJKeyBinding {
         return wrap(new KeyMapping(translationKey, type, code, category));
     }
 
+    /**
+     * Gets the tracked binding for the given key mapping, creating it if there is none yet.
+     * Every key mapping has exactly one tracked binding, as only the one in the map receives key events.
+     */
     public static TrackedKeyBinding wrap(final KeyMapping binding) {
-        final TrackedKeyBinding trackingBinding = new TrackedKeyBinding(binding);
-        bindings.put(binding, trackingBinding);
-        return trackingBinding;
+        return bindings.computeIfAbsent(binding, TrackedKeyBinding::new);
     }
 
     public static void onKeyPressSet(final KeyMapping binding, final boolean pressed) {
