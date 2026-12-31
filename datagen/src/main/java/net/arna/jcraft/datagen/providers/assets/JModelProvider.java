@@ -11,8 +11,12 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
+import net.minecraft.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.data.models.blockstates.Variant;
+import net.minecraft.data.models.blockstates.VariantProperties;
 import net.minecraft.data.models.model.ModelTemplate;
 import net.minecraft.data.models.model.ModelTemplates;
+import net.minecraft.data.models.model.TextureMapping;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.Optional;
@@ -35,6 +39,16 @@ public class JModelProvider extends FabricModelProvider {
         generator.createRotatedVariantBlock(JBlockRegistry.HOT_SAND_BLOCK.get());
         generator.createTrivialCube(JBlockRegistry.STELLAR_IRON_BLOCK.get());
         generator.createTrivialCube(JBlockRegistry.CINDERELLA_GREEN_BLOCK.get());
+        generator.createTrivialCube(JBlockRegistry.SPIKE_TRAP_BLOCK.get());
+        generator.skipAutoItemBlock(JBlockRegistry.SPIKE_BLOCK.get());
+        generator.blockStateOutput
+                .accept(
+                        MultiVariantGenerator.multiVariant(
+                                        JBlockRegistry.SPIKE_BLOCK.get(),
+                                        Variant.variant().with(VariantProperties.MODEL, ModelTemplates.CROSS.create(JBlockRegistry.SPIKE_BLOCK.get(), TextureMapping.cross(JBlockRegistry.SPIKE_BLOCK.get()), generator.modelOutput))
+                                )
+                                .with(generator.createColumnWithFacing())
+                );
     }
 
     @Override
@@ -45,6 +59,7 @@ public class JModelProvider extends FabricModelProvider {
         generator.generateFlatItem(JItemRegistry.DIARY_PAGE.get(), ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(JItemRegistry.DIOS_DIARY.get(), ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(JItemRegistry.GREEN_BABY.get(), ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(JItemRegistry.HOLSTER.get(), ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(JItemRegistry.KNIFE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(JItemRegistry.SCALPEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(JItemRegistry.KQ_COIN.get(), ModelTemplates.FLAT_ITEM);
@@ -60,6 +75,12 @@ public class JModelProvider extends FabricModelProvider {
         generator.generateFlatItem(JItemRegistry.DISC.get(), ModelTemplates.FLAT_ITEM);
         generateSpecDiscModels(generator);
         generateStandDiscModels(generator);
+        generator.generateFlatItem(JItemRegistry.DISC_CASE.get(), ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(JItemRegistry.DISC_CASE_COPPER.get(), ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(JItemRegistry.DISC_CASE_IRON.get(), ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(JItemRegistry.DISC_CASE_GOLD.get(), ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(JItemRegistry.DISC_CASE_EMERALD.get(), ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(JItemRegistry.DISC_CASE_DIAMOND.get(), ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(JItemRegistry.STELLAR_IRON_INGOT.get(), ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(JItemRegistry.STONE_MASK.get(), ModelTemplates.FLAT_ITEM);
@@ -71,13 +92,24 @@ public class JModelProvider extends FabricModelProvider {
 
         generator.generateFlatItem(JItemRegistry.BRAWLER_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
         generator.generateFlatItem(JItemRegistry.HAMON_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
+        generator.generateFlatItem(JItemRegistry.PB_JONATHAN_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
+        generator.generateFlatItem(JItemRegistry.PB_SPEEDWAGON_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
+        generator.generateFlatItem(JItemRegistry.ZEPPELI_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
         generator.generateFlatItem(JItemRegistry.TONPETTY_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
+        generator.generateFlatItem(JItemRegistry.JACK_THE_RIPPER_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
+        generator.generateFlatItem(JItemRegistry.TARKUS_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
+        generator.generateFlatItem(JItemRegistry.BRUFORD_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
+        generator.generateFlatItem(JItemRegistry.DOOBIE_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
+        generator.generateFlatItem(JItemRegistry.WANG_CHEN_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
+        generator.generateFlatItem(JItemRegistry.PB_DIO_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
         generator.generateFlatItem(JItemRegistry.VAMPIRE_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
         generator.generateFlatItem(JItemRegistry.ANUBIS_USER_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
         generator.generateFlatItem(JItemRegistry.PETSHOP_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
         generator.generateFlatItem(JItemRegistry.AYA_TSUJI_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
         generator.generateFlatItem(JItemRegistry.DARBY_OLDER_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
         generator.generateFlatItem(JItemRegistry.DARBY_YOUNGER_SPAWN_EGG.get(), SPAWN_EGG_MODEL);
+
+        generator.generateFlatItem(JItemRegistry.SPIKE_BLOCK.get(), ModelTemplates.FLAT_ITEM);
     }
 
     private void generateSpecDiscModels(final @NonNull ItemModelGenerators generator) {

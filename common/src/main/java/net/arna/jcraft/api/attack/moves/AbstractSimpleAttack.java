@@ -35,6 +35,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
@@ -79,6 +80,7 @@ public abstract class AbstractSimpleAttack<T extends AbstractSimpleAttack<T, A>,
     private int blockStun = -1;
     private boolean staticY;
     private boolean doShockwaves = false;
+    private int ipsId = 0; // 0 is none and thus ignored
     private @Nullable CommonHitPropertyComponent.HitAnimation hitAnimation = CommonHitPropertyComponent.HitAnimation.MID;
     private @NonNull BlockableType blockableType = BlockableType.BLOCKABLE;
     protected @Nullable JParticleType hitSpark = JParticleType.HIT_SPARK_1;
@@ -323,6 +325,11 @@ public abstract class AbstractSimpleAttack<T extends AbstractSimpleAttack<T, A>,
 
     public T withShockwaves(final boolean shockwaves) {
         this.doShockwaves = shockwaves;
+        return getThis();
+    }
+
+    public T withIpsId(int id) {
+        this.ipsId = id;
         return getThis();
     }
 
@@ -612,6 +619,11 @@ public abstract class AbstractSimpleAttack<T extends AbstractSimpleAttack<T, A>,
         return targets;
     }
 
+    @Override
+    protected boolean shouldPlayWhiffSound(final A attacker) {
+        return hitboxSize > 0 || !extraHitBoxes.isEmpty();
+    }
+
     private void breakBlocks(final A attacker, final Set<AABB> boxes) {
         Level level = attacker.getEntityWorld();
 
@@ -636,6 +648,17 @@ public abstract class AbstractSimpleAttack<T extends AbstractSimpleAttack<T, A>,
         mult *= mult;
 
         float strength = getBlockDestructionMultiplier(attacker) * JServerConfig.BLOCK_BREAKAGE_MULTIPLIER.getValue();
+        if (attacker.hasUser()) {
+            final LivingEntity user = attacker.getUserOrThrow();
+            if (user.hasEffect(MobEffects.DIG_SLOWDOWN)) {
+                strength *= switch (user.getEffect(MobEffects.DIG_SLOWDOWN).getAmplifier()) {
+                    case 0 -> 0.3F;
+                    case 1 -> 0.09F;
+                    case 2 -> 0.0027F;
+                    default -> 8.1E-4F;
+                };
+            }
+        }
         return (float) (JBlockBreaker.calcBreakage(level, pos, strength) * mult);
     }
 
@@ -677,6 +700,7 @@ public abstract class AbstractSimpleAttack<T extends AbstractSimpleAttack<T, A>,
         cast.lift = lift;
         cast.canBackstab = canBackstab;
         cast.doShockwaves = doShockwaves;
+        cast.ipsId = ipsId;
         cast.blockStun = blockStun;
         cast.staticY = staticY;
         cast.blockableType = blockableType;

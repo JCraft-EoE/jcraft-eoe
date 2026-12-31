@@ -20,7 +20,7 @@ import java.util.List;
 
 
 public interface JCreativeMenuTabRegistry {
-    @SuppressWarnings("UnstableApiUsage") // we do not care :)
+
     static void init() {
         JCraft.CREATIVE_TAB_REGISTRY.register("general", JCreativeMenuTabRegistry::createJcraftItemGroup);
         JCraft.CREATIVE_TAB_REGISTRY.register("stand_discs", JCreativeMenuTabRegistry::createStandDiscItemGroup);
@@ -212,6 +212,9 @@ public interface JCreativeMenuTabRegistry {
                     entries.accept(JItemRegistry.CINDERELLA_GREEN_BLOCK.get());
                     entries.accept(JItemRegistry.SINNERS_SOUL.get());
                     entries.accept(JItemRegistry.SOUL_BLOCK.get());
+                    entries.accept(JItemRegistry.FAKE_BLOCK.get());
+                    entries.accept(JItemRegistry.SPIKE_TRAP_BLOCK.get());
+                    entries.accept(JItemRegistry.SPIKE_BLOCK.get());
                     // entries.accept(JItemRegistry.SOUL_WOOD_BLOCK.get());
                     entries.accept(JItemRegistry.KNIFE.get());
                     entries.accept(JItemRegistry.KNIFEBUNDLE.get());
@@ -228,6 +231,7 @@ public interface JCreativeMenuTabRegistry {
                     entries.accept(JItemRegistry.STONE_MASK.get());
                     entries.accept(JItemRegistry.RED_HAT.get());
                     entries.accept(JItemRegistry.COFFIN_BLOCK.get());
+                    entries.accept(JItemRegistry.HOLSTER.get());
                     entries.accept(JItemRegistry.PEACEMAKER.get());
 
                     // vehicles
@@ -260,7 +264,17 @@ public interface JCreativeMenuTabRegistry {
                     // spawn eggs part 1
                     entries.accept(JItemRegistry.BRAWLER_SPAWN_EGG.get());
                     entries.accept(JItemRegistry.HAMON_SPAWN_EGG.get());
+                    entries.accept(JItemRegistry.PB_JONATHAN_SPAWN_EGG.get());
+                    entries.accept(JItemRegistry.PB_SPEEDWAGON_SPAWN_EGG.get());
+                    entries.accept(JItemRegistry.ZEPPELI_SPAWN_EGG.get());
                     entries.accept(JItemRegistry.TONPETTY_SPAWN_EGG.get());
+                    entries.accept(JItemRegistry.JACK_THE_RIPPER_SPAWN_EGG.get());
+                    entries.accept(JItemRegistry.TARKUS_SPAWN_EGG.get());
+                    entries.accept(JItemRegistry.BRUFORD_SPAWN_EGG.get());
+                    entries.accept(JItemRegistry.DOOBIE_SPAWN_EGG.get());
+                    entries.accept(JItemRegistry.WANG_CHEN_SPAWN_EGG.get());
+                    entries.accept(JItemRegistry.PB_DIO_SPAWN_EGG.get());
+                    // spawn eggs part 2
                     entries.accept(JItemRegistry.VAMPIRE_SPAWN_EGG.get());
                     // spawn eggs part 3
                     entries.accept(JItemRegistry.ANUBIS_USER_SPAWN_EGG.get());
@@ -285,6 +299,12 @@ public interface JCreativeMenuTabRegistry {
                 // order of the creative tab
                 .displayItems((displayContext, entries) -> {
                     entries.accept(JItemRegistry.DISC.get());
+                    entries.accept(JItemRegistry.DISC_CASE.get());
+                    entries.accept(JItemRegistry.DISC_CASE_COPPER.get());
+                    entries.accept(JItemRegistry.DISC_CASE_IRON.get());
+                    entries.accept(JItemRegistry.DISC_CASE_GOLD.get());
+                    entries.accept(JItemRegistry.DISC_CASE_EMERALD.get());
+                    entries.accept(JItemRegistry.DISC_CASE_DIAMOND.get());
 
                     entries.accept(JItemRegistry.SPEC_DISC.get());
                     final List<SpecType> specList = new ArrayList<>(SpecTypeUtil.streamAllRegular().toList());

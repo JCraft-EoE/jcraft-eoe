@@ -1,6 +1,7 @@
 package net.arna.jcraft.datagen.providers.data;
 
 import net.arna.jcraft.JCraft;
+import net.arna.jcraft.api.JRegistries;
 import net.arna.jcraft.api.registry.*;
 import net.arna.jcraft.api.stand.StandType;
 import net.arna.jcraft.api.stand.StandTypeUtil;
@@ -36,12 +37,16 @@ public class JTagProviders {
                     .addElement(JBlockRegistry.POLISHED_METEORITE_BLOCK.getId())
                     .addElement(JBlockRegistry.METEORITE_IRON_ORE_BLOCK.getId())
                     .addElement(JBlockRegistry.STELLAR_IRON_BLOCK.getId())
-                    .addElement(JBlockRegistry.CINDERELLA_GREEN_BLOCK.getId());
+                    .addElement(JBlockRegistry.CINDERELLA_GREEN_BLOCK.getId())
+                    .addElement(JBlockRegistry.SPIKE_TRAP_BLOCK.getId());
             getOrCreateRawBuilder(BlockTags.NEEDS_DIAMOND_TOOL)
                     .addElement(JBlockRegistry.METEORITE_BLOCK.getId())
                     .addElement(JBlockRegistry.POLISHED_METEORITE_BLOCK.getId())
                     .addElement(JBlockRegistry.METEORITE_IRON_ORE_BLOCK.getId());
-            getOrCreateRawBuilder(BlockTags.NEEDS_IRON_TOOL).addElement(JBlockRegistry.STELLAR_IRON_BLOCK.getId());
+            getOrCreateRawBuilder(BlockTags.NEEDS_IRON_TOOL)
+                    .addElement(JBlockRegistry.STELLAR_IRON_BLOCK.getId());
+            getOrCreateRawBuilder(BlockTags.NEEDS_STONE_TOOL)
+                    .addElement(JBlockRegistry.SPIKE_TRAP_BLOCK.getId());
             getOrCreateRawBuilder(BlockTags.MINEABLE_WITH_SHOVEL).addElement(JBlockRegistry.HOT_SAND_BLOCK.getId());
             getOrCreateRawBuilder(BlockTags.MINEABLE_WITH_AXE).addElement(JBlockRegistry.SOUL_WOOD_BLOCK.getId());
 
@@ -68,7 +73,9 @@ public class JTagProviders {
                     .addElement(BuiltInRegistries.BLOCK.getKey(Blocks.RAW_IRON_BLOCK))
                     .addElement(BuiltInRegistries.BLOCK.getKey(Blocks.ANVIL))
                     .addElement(BuiltInRegistries.BLOCK.getKey(Blocks.CHIPPED_ANVIL))
-                    .addElement(BuiltInRegistries.BLOCK.getKey(Blocks.DAMAGED_ANVIL));
+                    .addElement(BuiltInRegistries.BLOCK.getKey(Blocks.DAMAGED_ANVIL))
+                    .addElement(JBlockRegistry.SPIKE_BLOCK.getId())
+                    .addElement(JBlockRegistry.SPIKE_TRAP_BLOCK.getId());
 
             getOrCreateRawBuilder(JTagRegistry.DUMMY_KNOCKBACK_BLOCKING)
                     .addElement(BuiltInRegistries.BLOCK.getKey(Blocks.CUT_RED_SANDSTONE_SLAB));
@@ -634,7 +641,16 @@ public class JTagProviders {
             // spec users
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.BRAWLER_SPEC_USER.get()));
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.HAMON_SPEC_USER.get()));
+            getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.PB_JONATHAN.get()));
+            getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.PB_SPEEDWAGON.get()));
+            getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.ZEPPELI.get()));
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.TONPETTY.get()));
+            getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.JACK_THE_RIPPER.get()));
+            getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.TARKUS.get()));
+            getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.BRUFORD.get()));
+            getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.DOOBIE.get()));
+            getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.WANG_CHEN.get()));
+            getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.PB_DIO.get()));
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.VAMPIRE_SPEC_USER.get()));
             getOrCreateRawBuilder(JTagRegistry.SPEC_USER).addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.ANUBIS_SPEC_USER.get()));
 
@@ -661,6 +677,7 @@ public class JTagProviders {
             neverStands.add(JEntityTypeRegistry.SAND_TORNADO.getId());
             neverStands.add(JEntityTypeRegistry.STAND_METEOR.getId());
             neverStands.add(JEntityTypeRegistry.ROAD_ROLLER.getId());
+            neverStands.add(JEntityTypeRegistry.HAMON_WAVE.getId());
 
             final var noAIStandUsers = getOrCreateTagBuilder(JTagRegistry.NO_STAND_USER_AI);
             noAIStandUsers.add(JEntityTypeRegistry.TRAINING_DUMMY.getId());
@@ -706,10 +723,14 @@ public class JTagProviders {
             bosses.add(EntityType.WARDEN);
             bosses.add(EntityType.ELDER_GUARDIAN);
             bosses.add(JEntityTypeRegistry.TONPETTY.getId());
+            bosses.add(JEntityTypeRegistry.PB_DIO.getId());
 
             final var ignoresDamageScaling = getOrCreateTagBuilder(JTagRegistry.IGNORES_DAMAGE_SCALING);
             ignoresDamageScaling.addTag(JTagRegistry.BOSSES);
             ignoresDamageScaling.add(EntityType.HORSE);
+
+            final var immuneToSpikes = getOrCreateTagBuilder(JTagRegistry.IMMUNE_TO_SPIKES);
+            immuneToSpikes.addTag(JTagRegistry.STANDS);
 
             addTagsForCompatibilities(arg);
         }
@@ -768,7 +789,23 @@ public class JTagProviders {
                     .add(DamageTypes.LAVA)
                     .add(DamageTypes.FALLING_BLOCK)
                     .add(DamageTypes.DROWN)
-                    .add(DamageTypes.IN_WALL);
+                    .add(DamageTypes.IN_WALL)
+                    .add(DamageTypes.CACTUS);
         }
     }
+
+    public static class JStandTypeTags extends FabricTagProvider<StandType> {
+
+        public JStandTypeTags(final FabricDataOutput output, final CompletableFuture<HolderLookup.Provider> registriesFuture) {
+            super(output, JRegistries.STAND_TYPE_REGISTRY_KEY, registriesFuture);
+        }
+
+        @Override
+        protected void addTags(final HolderLookup.Provider provider) {
+            getOrCreateTagBuilder(JTagRegistry.PLAYER_STAND_BLACKLIST);
+            getOrCreateTagBuilder(JTagRegistry.MOB_STAND_BLACKLIST);
+        }
+
+    }
+
 }

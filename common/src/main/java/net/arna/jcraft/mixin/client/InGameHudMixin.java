@@ -1,9 +1,11 @@
 package net.arna.jcraft.mixin.client;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.arna.jcraft.JCraft;
 import net.arna.jcraft.client.JClientConfig;
+import net.arna.jcraft.client.aim.GunAimHandler;
 import net.arna.jcraft.client.gui.hud.EpitaphOverlay;
 import net.arna.jcraft.client.gui.hud.JCraftHudOverlay;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
@@ -23,6 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Gui.class)
 public abstract class InGameHudMixin {
+
     @Shadow
     @Final
     private Minecraft minecraft;
@@ -147,4 +150,12 @@ public abstract class InGameHudMixin {
     private void renderHud(GuiGraphics context, float tickDelta, CallbackInfo ci) {
         JCraftHudOverlay.render(context);
     }
+
+    @WrapMethod(method = "renderCrosshair")
+    private void jcraft$hideCrosshairWhileAiming(final GuiGraphics guiGraphics, final Operation<Void> original) {
+        if (!GunAimHandler.HIDE_CROSSHAIR || !GunAimHandler.isAiming()) {
+            original.call(guiGraphics);
+        }
+    }
+    
 }

@@ -4,9 +4,12 @@ import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.arna.jcraft.JCraft;
 import net.arna.jcraft.common.block.CoffinBlock;
+import net.arna.jcraft.common.block.FakeBlock;
 import net.arna.jcraft.common.block.FoolishSandBlock;
 import net.arna.jcraft.common.block.HotSandBlock;
 import net.arna.jcraft.common.block.SoulBlock;
+import net.arna.jcraft.common.block.SpikeBlock;
+import net.arna.jcraft.common.block.SpikeTrapBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -63,7 +66,14 @@ public interface JBlockRegistry {
     RegistrySupplier<Block> SOUL_WOOD_BLOCK = BLOCK_REGISTRY.register("soul_wood_block", () -> new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WOOD)
     ));
     RegistrySupplier<Block> COFFIN_BLOCK = BLOCK_REGISTRY.register("coffin", () -> new CoffinBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOD).noOcclusion()));
-
+    RegistrySupplier<Block> FAKE_BLOCK = BLOCK_REGISTRY.register("fake_block", () -> new FakeBlock(BlockBehaviour.Properties.of()));
+    RegistrySupplier<Block> SPIKE_BLOCK = BLOCK_REGISTRY.register("spike_block", () -> new SpikeBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.METAL)
+            .strength(Blocks.IRON_BLOCK.defaultDestroyTime(), Blocks.IRON_BLOCK.getExplosionResistance())));
+    RegistrySupplier<Block> SPIKE_TRAP_BLOCK = BLOCK_REGISTRY.register("spike_trap_block", () -> new SpikeTrapBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.METAL)
+            .requiresCorrectToolForDrops()
+            .strength(Blocks.IRON_BLOCK.defaultDestroyTime(), Blocks.IRON_BLOCK.getExplosionResistance())));
 
     static void init() {
 

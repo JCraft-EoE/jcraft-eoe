@@ -7,6 +7,7 @@ import net.arna.jcraft.JCraft;
 import net.arna.jcraft.api.registry.JEntityTypeRegistry;
 import net.arna.jcraft.api.registry.JStandTypeRegistry;
 import net.arna.jcraft.client.renderer.entity.*;
+import net.arna.jcraft.client.renderer.entity.ge.*;
 import net.arna.jcraft.client.renderer.entity.npc.*;
 import net.arna.jcraft.client.renderer.entity.projectiles.*;
 import net.arna.jcraft.client.renderer.entity.stands.*;
@@ -63,6 +64,7 @@ public interface JEntityRendererRegister {
 
             new RendererData<>(JEntityTypeRegistry.GOLD_EXPERIENCE, GoldExperienceRenderer::new),
             new RendererData<>(JEntityTypeRegistry.GE_TREE, GETreeRenderer::new),
+            new RendererData<>(JEntityTypeRegistry.GE_VINES, GEVinesRenderer::new),
             new RendererData<>(JEntityTypeRegistry.GE_FROG, GEFrogRenderer::new),
             new RendererData<>(JEntityTypeRegistry.GE_SNAKE, GESnakeRenderer::new),
             new RendererData<>(JEntityTypeRegistry.GE_BUTTERFLY, GEButterflyRenderer::new),
@@ -135,7 +137,16 @@ public interface JEntityRendererRegister {
             new RendererData<>(JEntityTypeRegistry.AYA_TSUJI, AyaTsujiRenderer::new),
             new RendererData<>(JEntityTypeRegistry.DARBY_OLDER, DarbyOlderRenderer::new),
             new RendererData<>(JEntityTypeRegistry.DARBY_YOUNGER, DarbyYoungerRenderer::new),
+            new RendererData<>(JEntityTypeRegistry.PB_JONATHAN, PbJonathanRenderer::new),
+            new RendererData<>(JEntityTypeRegistry.PB_SPEEDWAGON, PbSpeedwagonRenderer::new),
+            new RendererData<>(JEntityTypeRegistry.ZEPPELI, ZeppeliRenderer::new),
             new RendererData<>(JEntityTypeRegistry.TONPETTY, TonpettyRenderer::new),
+            new RendererData<>(JEntityTypeRegistry.JACK_THE_RIPPER, JackTheRipperRenderer::new),
+            new RendererData<>(JEntityTypeRegistry.DOOBIE, DoobieRenderer::new),
+            new RendererData<>(JEntityTypeRegistry.TARKUS, TarkusRenderer::new),
+            new RendererData<>(JEntityTypeRegistry.BRUFORD, BrufordRenderer::new),
+            new RendererData<>(JEntityTypeRegistry.WANG_CHEN, WangChenRenderer::new),
+            new RendererData<>(JEntityTypeRegistry.PB_DIO, PbDioRenderer::new),
 
             new RendererData<>(JEntityTypeRegistry.METALLICA, MetallicaRenderer::new),
             new RendererData<>(JEntityTypeRegistry.THE_HAND, TheHandRenderer::new),

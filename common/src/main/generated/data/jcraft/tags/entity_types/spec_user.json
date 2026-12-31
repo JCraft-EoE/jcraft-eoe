@@ -3,7 +3,16 @@
   "values": [
     "jcraft:brawler_spec_user",
     "jcraft:hamon_spec_user",
+    "jcraft:pb_jonathan",
+    "jcraft:pb_speedwagon",
+    "jcraft:zeppeli",
     "jcraft:tonpetty",
+    "jcraft:jack_the_ripper",
+    "jcraft:tarkus",
+    "jcraft:bruford",
+    "jcraft:doobie",
+    "jcraft:wang_chen",
+    "jcraft:pb_dio",
     "jcraft:vampire_spec_user",
     "jcraft:anubis_spec_user"
   ]

@@ -1,9 +1,13 @@
 package net.arna.jcraft.api.stand;
 
+import lombok.NonNull;
 import lombok.experimental.UtilityClass;
 import net.arna.jcraft.api.JRegistries;
 import net.arna.jcraft.api.registry.JStandTypeRegistry;
+import net.arna.jcraft.api.registry.JTagRegistry;
 import net.arna.jcraft.common.data.AttackerDataLoader;
+import net.arna.jcraft.platform.JPlatformUtils;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
@@ -13,6 +17,7 @@ import net.minecraft.world.level.GameRules;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
@@ -22,6 +27,7 @@ import static net.arna.jcraft.JCraft.ALLOW_MOB_EVOLVED_STANDS;
 
 @UtilityClass
 public class StandTypeUtil {
+
     /**
      * Checks whether the given stand type is {@code null} or the {@code NONE} stand type.
      * @param type The type to check for
@@ -73,21 +79,52 @@ public class StandTypeUtil {
 
     /**
      * Gets a random regular (so no evolutions) stand type.
+     * @param random the random source
      * @return a random regular stand type.
      */
     public static StandType getRandomRegular(final RandomSource random) {
-        final List<StandType> types = streamAllObtainable()
-                .filter(type -> !type.getData().isEvolution())
-                .toList();
-        return types.get(random.nextInt(types.size()));
+        return getRandomRegular(random, null, false, false);
+    }
+
+    /**
+     * Gets a random regular (so no evolutions) stand type.
+     * @param random the random source
+     * @param registryAccess needed if any of the boolean parameters are <code>true</code>
+     * @param filterPlayerBlacklist if player-blacklisted stands should be filtered out
+     * @param filterMobBlacklist if mob-blacklisted stands should be filtered out
+     * @return a random regular stand type.
+     */
+    public static StandType getRandomRegular(final @NonNull RandomSource random, final RegistryAccess registryAccess, final boolean filterPlayerBlacklist, final boolean filterMobBlacklist) {
+        return getRandom(random, false, registryAccess, filterPlayerBlacklist, filterMobBlacklist);
     }
 
     /**
      * Gets a random obtainable stand type, may return an evolution type.
+     * @param random the random source
      * @return a random stand type.
      */
     public static StandType getRandom(final RandomSource random) {
-        final List<StandType> types = streamAllObtainable().toList();
+        return getRandom(random, true, null, false, false);
+    }
+
+    /**
+     * Gets a random obtainable stand type, may return an evolution type.
+     * @param random the random source
+     * @param includeEvolutions if evolutions should be included
+     * @param registryAccess needed if any of the blacklist parameters are <code>true</code>
+     * @param filterPlayerBlacklist if player-blacklisted stands should be filtered out
+     * @param filterMobBlacklist if mob-blacklisted stands should be filtered out
+     * @return a random stand type.
+     */
+    public static StandType getRandom(final @NonNull RandomSource random, final boolean includeEvolutions, final RegistryAccess registryAccess, final boolean filterPlayerBlacklist, final boolean filterMobBlacklist) {
+        if (filterPlayerBlacklist || filterMobBlacklist) {
+            Objects.requireNonNull(registryAccess, "registryAccess must be specified to filter blacklists!");
+        }
+        final List<StandType> types = streamAllObtainable()
+                .filter(type -> (includeEvolutions || !type.getData().isEvolution()) &&
+                        (!filterPlayerBlacklist || !JPlatformUtils.isStandIn(type, JTagRegistry.PLAYER_STAND_BLACKLIST, registryAccess)) &&
+                        (!filterMobBlacklist || !JPlatformUtils.isStandIn(type, JTagRegistry.MOB_STAND_BLACKLIST, registryAccess)))
+                .toList();
         return types.get(random.nextInt(types.size()));
     }
 
@@ -125,11 +162,14 @@ public class StandTypeUtil {
         return AttackerDataLoader.getStandData(id);
     }
 
-    public static StandType generateStandTypeForMob(GameRules gameRules) {
-        final RandomSource random = RandomSource.create();
-
-        return gameRules.getBoolean(ALLOW_MOB_EVOLVED_STANDS)
-                ? getRandom(random)
-                : getRandomRegular(random);
+    @Deprecated
+    public static StandType generateStandTypeForMob(final GameRules gameRules) {
+        return generateStandTypeForMob(gameRules, null);
     }
+
+    public static StandType generateStandTypeForMob(final GameRules gameRules, final RegistryAccess registryAccess) {
+        final RandomSource random = RandomSource.create();
+        return getRandom(random, gameRules.getBoolean(ALLOW_MOB_EVOLVED_STANDS), registryAccess, false, registryAccess != null);
+    }
+
 }

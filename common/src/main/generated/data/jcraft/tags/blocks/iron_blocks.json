@@ -10,6 +10,8 @@
     "minecraft:raw_iron_block",
     "minecraft:anvil",
     "minecraft:chipped_anvil",
-    "minecraft:damaged_anvil"
+    "minecraft:damaged_anvil",
+    "jcraft:spike_block",
+    "jcraft:spike_trap_block"
   ]
 }

@@ -2,17 +2,25 @@ package net.arna.jcraft.common.loot;
 
 import com.google.common.collect.Multimap;
 import com.google.common.collect.MultimapBuilder;
+import com.jcraft_eoe.jjbacosplay.JCItemRegistry;
+import dev.architectury.platform.Platform;
+import net.arna.jcraft.JCraft;
 import net.arna.jcraft.common.enchantments.CinderellasKissEnchantment;
 import net.arna.jcraft.api.registry.JItemRegistry;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetEnchantmentsFunction;
+import net.minecraft.world.level.storage.loot.functions.SetItemDamageFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.BinomialDistributionGenerator;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+
 import java.util.function.Consumer;
 
 public class JLootTableHelper {
@@ -29,6 +37,8 @@ public class JLootTableHelper {
                 new ResourceLocation("chests/stronghold_library"),
                 new ResourceLocation("chests/woodland_mansion")
         );
+        registerModification(JLootTableHelper::addDioCosplayPool, JCraft.id("entities/pb_dio"));
+        registerModification(JLootTableHelper::addJonathanCosplayPool, JCraft.id("entities/pb_jonathan"));
     }
 
     public static void registerModification(Consumer<LootTable.Builder> modifier, ResourceLocation... lootTables) {
@@ -62,4 +72,63 @@ public class JLootTableHelper {
                 .add(LootItem.lootTableItem(JItemRegistry.STONE_MASK.get()))
                 .when(LootItemRandomChanceCondition.randomChance(0.04f)));
     }
+
+    private static void addDioCosplayPool(LootTable.Builder builder) {
+        if (Platform.isModLoaded("jjbacosplay")) {
+            builder.withPool(LootPool.lootPool()
+                    .when(LootItemKilledByPlayerCondition.killedByPlayer())
+                    .add(LootItem.lootTableItem(JCItemRegistry.DIO_P1_WIG.get(ArmorMaterials.DIAMOND).get())
+                            .apply(SetItemDamageFunction.setDamage(UniformGenerator.between(0f, 1f)))
+                    )
+            );
+            builder.withPool(LootPool.lootPool()
+                    .when(LootItemKilledByPlayerCondition.killedByPlayer())
+                    .add(LootItem.lootTableItem(JCItemRegistry.DIO_P1_JACKET.get(ArmorMaterials.DIAMOND).get())
+                            .apply(SetItemDamageFunction.setDamage(UniformGenerator.between(0f, 1f)))
+                    )
+            );
+            builder.withPool(LootPool.lootPool()
+                    .when(LootItemKilledByPlayerCondition.killedByPlayer())
+                    .add(LootItem.lootTableItem(JCItemRegistry.DIO_P1_PANTS.get(ArmorMaterials.DIAMOND).get())
+                            .apply(SetItemDamageFunction.setDamage(UniformGenerator.between(0f, 1f)))
+                    )
+            );
+            builder.withPool(LootPool.lootPool()
+                    .when(LootItemKilledByPlayerCondition.killedByPlayer())
+                    .add(LootItem.lootTableItem(JCItemRegistry.DIO_P1_BOOTS.get(ArmorMaterials.DIAMOND).get())
+                            .apply(SetItemDamageFunction.setDamage(UniformGenerator.between(0f, 1f)))
+                    )
+            );
+        }
+    }
+
+    private static void addJonathanCosplayPool(LootTable.Builder builder) {
+        if (Platform.isModLoaded("jjbacosplay")) {
+            builder.withPool(LootPool.lootPool()
+                    .when(LootItemKilledByPlayerCondition.killedByPlayer())
+                    .add(LootItem.lootTableItem(JCItemRegistry.JONATHAN_WIG.get(ArmorMaterials.DIAMOND).get())
+                            .apply(SetItemDamageFunction.setDamage(UniformGenerator.between(0f, 1f)))
+                    )
+            );
+            builder.withPool(LootPool.lootPool()
+                    .when(LootItemKilledByPlayerCondition.killedByPlayer())
+                    .add(LootItem.lootTableItem(JCItemRegistry.JONATHAN_GEAR.get(ArmorMaterials.DIAMOND).get())
+                            .apply(SetItemDamageFunction.setDamage(UniformGenerator.between(0f, 1f)))
+                    )
+            );
+            builder.withPool(LootPool.lootPool()
+                    .when(LootItemKilledByPlayerCondition.killedByPlayer())
+                    .add(LootItem.lootTableItem(JCItemRegistry.JONATHAN_PANTS.get(ArmorMaterials.DIAMOND).get())
+                            .apply(SetItemDamageFunction.setDamage(UniformGenerator.between(0f, 1f)))
+                    )
+            );
+            builder.withPool(LootPool.lootPool()
+                    .when(LootItemKilledByPlayerCondition.killedByPlayer())
+                    .add(LootItem.lootTableItem(JCItemRegistry.JONATHAN_BOOTS.get(ArmorMaterials.DIAMOND).get())
+                            .apply(SetItemDamageFunction.setDamage(UniformGenerator.between(0f, 1f)))
+                    )
+            );
+        }
+    }
+
 }

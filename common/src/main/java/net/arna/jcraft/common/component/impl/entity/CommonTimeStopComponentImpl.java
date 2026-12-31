@@ -8,19 +8,18 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import static net.arna.jcraft.common.util.JUtils.addVelocity;
 import static net.arna.jcraft.common.util.JUtils.stopTick;
 
 @Getter
-public class CommonTimeStopComponentImpl implements CommonTimeStopComponent {
+public abstract class CommonTimeStopComponentImpl implements CommonTimeStopComponent {
     private final Entity entity;
     private int ticks;
     // Launch buildup implementation, because players are special snowflakes and don't build it in timestop like enemies do
     private Vec3 totalVelocity = Vec3.ZERO;
 
-    public CommonTimeStopComponentImpl(final Entity entity) {
+    protected CommonTimeStopComponentImpl(final Entity entity) {
         this.entity = entity;
     }
 
@@ -43,9 +42,9 @@ public class CommonTimeStopComponentImpl implements CommonTimeStopComponent {
     }
 
     @Override
-    public void tick(final CallbackInfo ci) {
+    public boolean tick() {
         if (ticks <= 0) {
-            return;
+            return false;
         }
 
         stopTick(entity);
@@ -66,7 +65,7 @@ public class CommonTimeStopComponentImpl implements CommonTimeStopComponent {
             addVelocity(entity, totalVelocity.x, totalVelocity.y, totalVelocity.z);
         }
 
-        ci.cancel();
+        return true;
     }
 
     public void readFromNbt(final @NonNull CompoundTag tag) {
