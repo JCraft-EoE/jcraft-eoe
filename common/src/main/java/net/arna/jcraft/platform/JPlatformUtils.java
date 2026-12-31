@@ -10,15 +10,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 
 public class JPlatformUtils {
-    @ExpectPlatform
-    public static ShaderInstance getTest() {
-        throw new AssertionError("This shouldn't happen");
-    }
-
-    @ExpectPlatform
-    public static ShaderInstance getRred() {
-        throw new AssertionError("This shouldn't happen");
-    }
 
     @ExpectPlatform
     public static void callDiscCaseMenu(final ServerPlayer player) {
@@ -37,4 +28,5 @@ public class JPlatformUtils {
     public static boolean isStandIn(final StandType type, final TagKey<StandType> tag, final @NonNull RegistryAccess registryAccess) {
         throw new AssertionError("This shouldn't happen");
     }
+
 }
