@@ -84,6 +84,12 @@ public class JTagProviders {
             auReplacedWithAir.add(Blocks.NETHER_PORTAL);
             auReplacedWithAir.add(Blocks.END_PORTAL);
             auReplacedWithAir.add(Blocks.END_GATEWAY);
+
+            final var replacedBySpikesFromTrap = getOrCreateTagBuilder(JTagRegistry.REPLACED_BY_SPIKES_FROM_TRAP);
+            replacedBySpikesFromTrap.forceAddTag(BlockTags.PRESSURE_PLATES);
+            replacedBySpikesFromTrap.forceAddTag(BlockTags.WOOL_CARPETS);
+            replacedBySpikesFromTrap.add(Blocks.VINE);
+            replacedBySpikesFromTrap.add(Blocks.MOSS_CARPET);
         }
     }
 
