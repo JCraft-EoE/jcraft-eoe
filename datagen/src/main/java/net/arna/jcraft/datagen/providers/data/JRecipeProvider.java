@@ -71,7 +71,8 @@ public class JRecipeProvider extends FabricRecipeProvider {
                 .define('D', JItemRegistry.DISC.get())
                 .define('F', Items.FLINT)
                 .define('W', ItemTags.WOOL)
-                .unlockedBy("has_disc", InventoryChangeTrigger.TriggerInstance.hasItems(JItemRegistry.DISC.get()));
+                .unlockedBy("has_disc", InventoryChangeTrigger.TriggerInstance.hasItems(JItemRegistry.DISC.get()))
+                .save(exporter, JCraft.id("disc_case"));
         // stellar iron block from ingot
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, JBlockRegistry.STELLAR_IRON_BLOCK.get())
                 .requires(JItemRegistry.STELLAR_IRON_INGOT.get())

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "jcraft:disc"
+    },
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "FDF",
+    "WWW"
+  ],
+  "result": {
+    "item": "jcraft:disc_case"
+  },
+  "show_notification": true
+}
