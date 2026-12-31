@@ -106,6 +106,7 @@
     "StructureTemplatePoolAccessor",
     "TimestopBlockEntityMixin",
     "VillagerEntityMixin",
+    "WalkNodeEvaluatorMixin",
     "WorldMixin",
     "gravity.AbstractSkeletonEntityMixin",
     "gravity.AreaEffectCloudEntityMixin",
