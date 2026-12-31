@@ -73,7 +73,9 @@ public class JTagProviders {
                     .addElement(BuiltInRegistries.BLOCK.getKey(Blocks.RAW_IRON_BLOCK))
                     .addElement(BuiltInRegistries.BLOCK.getKey(Blocks.ANVIL))
                     .addElement(BuiltInRegistries.BLOCK.getKey(Blocks.CHIPPED_ANVIL))
-                    .addElement(BuiltInRegistries.BLOCK.getKey(Blocks.DAMAGED_ANVIL));
+                    .addElement(BuiltInRegistries.BLOCK.getKey(Blocks.DAMAGED_ANVIL))
+                    .addElement(JBlockRegistry.SPIKE_BLOCK.getId())
+                    .addElement(JBlockRegistry.SPIKE_TRAP_BLOCK.getId());
 
             getOrCreateRawBuilder(JTagRegistry.DUMMY_KNOCKBACK_BLOCKING)
                     .addElement(BuiltInRegistries.BLOCK.getKey(Blocks.CUT_RED_SANDSTONE_SLAB));
