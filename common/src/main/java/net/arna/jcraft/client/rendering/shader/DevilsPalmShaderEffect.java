@@ -1,34 +1,54 @@
-package net.arna.jcraft.client.rendering.handler;
+package net.arna.jcraft.client.rendering.shader;
 
 import net.arna.jcraft.JCraft;
 import net.arna.jcraft.api.registry.JBiomeRegistry;
 import net.arna.jcraft.client.rendering.api.PostEffect;
 import net.arna.jcraft.client.rendering.api.callbacks.PostShaderRenderCallback;
+import net.arna.jcraft.client.rendering.shader.api.BakedProgram;
+import net.arna.jcraft.client.rendering.shader.api.ShaderEffect;
+import net.arna.jcraft.client.rendering.shader.texture.api.ShaderSampler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 
-public class DevilsPalmShaderHandler implements PostShaderRenderCallback {
+public class DevilsPalmShaderEffect extends ShaderEffect implements PostShaderRenderCallback {
 
-    public static final DevilsPalmShaderHandler INSTANCE = new DevilsPalmShaderHandler();
     public static final int SAMPLE_RADIUS = 2;
     private static final PostEffect EFFECT = new PostEffect(JCraft.id("shaders/post/devils_palm.json"));
 
+    private ShaderSampler colorSampler;
     private float currentWeight = 0.0f;
 
-    private DevilsPalmShaderHandler() {
-        // single instance
-    }
+    public DevilsPalmShaderEffect() {
+        super(new LinkData(
+                JCraft.id("shaders/program/blit.vsh"),
+                JCraft.id("shaders/program/devils_palm.fsh")
+        ));
 
-    public void init() {
+        linkData.addSampler("DiffuseSampler");
+
+        linkData.freeze();
+
         PostShaderRenderCallback.EVENT.register(this);
     }
 
     @Override
+    public void link(final BakedProgram program) {
+        super.link(program);
+        this.colorSampler = getSampler("DiffuseSampler");
+    }
+
+    @Override
+    public void update(final float tickProgress) {
+        // left empty on purpose
+    }
+
+    @Override
     public void renderEffect(final float tickDelta) {
-        final ClientLevel level = Minecraft.getInstance().level;
-        final LocalPlayer player = Minecraft.getInstance().player;
+        final Minecraft instance = Minecraft.getInstance();
+        final ClientLevel level = instance.level;
+        final LocalPlayer player = instance.player;
         if (level != null && player != null) {
             final BlockPos playerPos = player.blockPosition();
             final int totalSamples = (SAMPLE_RADIUS * 2 + 1) * (SAMPLE_RADIUS * 2 + 1);

@@ -32,15 +32,12 @@ import net.arna.jcraft.client.input.TrackedKeyBinding;
 import net.arna.jcraft.client.net.ClientPacketHandler;
 import net.arna.jcraft.client.particle.*;
 import net.arna.jcraft.client.registry.JClientEventsRegistry;
-import net.arna.jcraft.client.registry.JRenderLayerRegistry;
 import net.arna.jcraft.client.renderer.armor.ArmorRenderer;
 import net.arna.jcraft.client.renderer.effects.AttackHitboxEffectRenderer;
 import net.arna.jcraft.client.renderer.effects.TimeErasePredictionEffectRenderer;
 import net.arna.jcraft.client.renderer.item.GasCanItemRenderer;
 import net.arna.jcraft.client.renderer.item.PeacemakerItemRenderer;
 import net.arna.jcraft.client.rendering.RenderHandler;
-import net.arna.jcraft.client.rendering.handler.DevilsPalmShaderHandler;
-import net.arna.jcraft.client.rendering.handler.RangerFocusShaderHandler;
 import net.arna.jcraft.client.rendering.shader.JShaderRegistry;
 import net.arna.jcraft.client.rendering.StandUserPoseLoader;
 import net.arna.jcraft.client.sound.BoundSoundClient;
@@ -142,7 +139,6 @@ public class JCraftClient {
 
         // Rendering
         RenderTypeRegistry.register(RenderType.cutout(), JBlockRegistry.SPIKE_BLOCK.get());
-        JRenderLayerRegistry.init();
         RenderHandler.init();
         JClientEventsRegistry.registerClientEvents();
         JCraftAbilityHud.init();
@@ -154,11 +150,6 @@ public class JCraftClient {
 
         AzItemRendererRegistry.register(JItemRegistry.GAS_CAN.get(), GasCanItemRenderer::new);
         AzItemRendererRegistry.register(JItemRegistry.PEACEMAKER.get(), PeacemakerItemRenderer::new);
-
-        // Renderer registration
-        RangerFocusShaderHandler.INSTANCE.init();
-        DevilsPalmShaderHandler.INSTANCE.init();
-
 
         ClientPacketHandler.init();
 

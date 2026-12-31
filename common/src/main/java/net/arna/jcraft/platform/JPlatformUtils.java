@@ -3,7 +3,6 @@ package net.arna.jcraft.platform;
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import lombok.NonNull;
 import net.arna.jcraft.api.stand.StandType;
-import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;

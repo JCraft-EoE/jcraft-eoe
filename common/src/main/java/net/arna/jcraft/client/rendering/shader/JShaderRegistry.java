@@ -27,6 +27,8 @@ public class JShaderRegistry {
     public static @Nullable EpitaphVignetteShaderEffect EPITAPH_VIGNETTE = null;
     public static @Nullable SpecialParticleShaderEffect INVERSION = null;
     public static @Nullable SpecialParticleShaderEffect OVERLAP = null;
+    public static @Nullable RangerFocusShaderEffect RANGER_FOCUS = null;
+    public static @Nullable DevilsPalmShaderEffect DEVILS_PALM = null;
 
     public static void init()
     {
@@ -38,6 +40,8 @@ public class JShaderRegistry {
         EPITAPH_VIGNETTE = register("Epitaph Vignette", new EpitaphVignetteShaderEffect());
         INVERSION        = register("Inversion", new SpecialParticleShaderEffect(JCraft.id("shaders/program/invert.fsh"), true));
         OVERLAP          = register("Overlap", new SpecialParticleShaderEffect(JCraft.id("shaders/program/overlap.fsh"), false));
+        RANGER_FOCUS     = register("Ranger Focus", new RangerFocusShaderEffect());
+        DEVILS_PALM      = register("Devil's Palm", new DevilsPalmShaderEffect());
 
         freezeRegistry();
 
