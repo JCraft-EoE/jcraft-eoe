@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
@@ -115,8 +116,11 @@ public class SpikeBlock extends Block implements SimpleWaterloggedBlock {
     @Override
     public void entityInside(final @NonNull BlockState state, final @NonNull Level level, final @NonNull BlockPos pos, final @NonNull Entity entity) {
         super.entityInside(state, level, pos, entity);
-        if (!level.isClientSide() && entity instanceof final LivingEntity living && !living.getType().is(JTagRegistry.IMMUNE_TO_SPIKES)) {
-            entity.hurt(JDamageSources.spikes(level), 2f);
+        if (entity instanceof final LivingEntity living && !living.getType().is(JTagRegistry.IMMUNE_TO_SPIKES)) {
+            entity.makeStuckInBlock(state, new Vec3(0.8F, 0.75, 0.8F));
+            if (!level.isClientSide()) {
+                entity.hurt(JDamageSources.spikes(level), 2f);
+            }
         }
     }
 
