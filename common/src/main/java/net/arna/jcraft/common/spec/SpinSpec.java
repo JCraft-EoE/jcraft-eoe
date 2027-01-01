@@ -10,14 +10,18 @@ import net.arna.jcraft.api.registry.JSoundRegistry;
 import net.arna.jcraft.api.registry.JSpecTypeRegistry;
 import net.arna.jcraft.api.spec.JSpec;
 import net.arna.jcraft.api.spec.SpecData;
+import net.arna.jcraft.common.advancements.ObservedNatureTrigger;
 import net.arna.jcraft.common.attack.conditions.ObservedNatureCondition;
 import net.arna.jcraft.common.attack.moves.spin.GoldenRatioMove;
 import net.arna.jcraft.common.attack.moves.shared.SimpleAttack;
 import net.arna.jcraft.common.attack.moves.spin.ObserveNatureMove;
 import net.arna.jcraft.common.attack.moves.spin.SpinChargeMove;
 import net.arna.jcraft.common.attack.moves.spin.SpinMove;
+import net.arna.jcraft.common.util.JUtils;
 import net.arna.jcraft.common.util.SpecAnimationState;
+import net.arna.jcraft.platform.JComponentPlatformUtils;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 
 public class SpinSpec extends JSpec<SpinSpec, SpinSpec.State> {
@@ -73,6 +77,22 @@ public class SpinSpec extends JSpec<SpinSpec, SpinSpec.State> {
     @Override
     public SpinSpec getThis() {
         return this;
+    }
+
+    @Override
+    public void reset() {
+        var spin = JComponentPlatformUtils.getSpin(user);
+        spin.resetNatureObservations();
+        if (user instanceof final ServerPlayer player) {
+            JUtils.revokeAdvancement(player, ObservedNatureTrigger.ID);
+        }
+    }
+
+    @Override
+    public void unlock() {
+        if (user instanceof ServerPlayer player) {
+            JUtils.awardAdvancement(player, ObservedNatureTrigger.ID);
+        }
     }
 
     @Override

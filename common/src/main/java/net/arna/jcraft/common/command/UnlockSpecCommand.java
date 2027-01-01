@@ -46,12 +46,6 @@ public class UnlockSpecCommand {
                     if (spec != null) {
                         spec.unlock();
                     }
-                    // TODO put into spin's unlock()
-                    else if (specType == JSpecTypeRegistry.SPIN.get()) {
-                        if (living instanceof ServerPlayer player) {
-                            JUtils.awardAdvancement(player, ObservedNatureTrigger.ID);
-                        }
-                    }
                 }
             }
         } catch (final Exception ex) {

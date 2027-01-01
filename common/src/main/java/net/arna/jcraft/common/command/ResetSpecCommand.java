@@ -42,14 +42,6 @@ public class ResetSpecCommand {
                     if (spec != null) {
                         spec.reset();
                     }
-                    // TODO into spin's Spec reset!
-                    else if (specType == JSpecTypeRegistry.SPIN.get()) {
-                        var spin = JComponentPlatformUtils.getSpin(living);
-                        spin.resetNatureObservations();
-                        if (living instanceof final ServerPlayer player) {
-                            revoke(player, ObservedNatureTrigger.ID);
-                        }
-                    }
                 }
             }
         } catch (final Exception ex) {
