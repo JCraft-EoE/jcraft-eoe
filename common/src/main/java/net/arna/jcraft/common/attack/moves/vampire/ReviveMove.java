@@ -6,6 +6,7 @@ import lombok.NonNull;
 import net.arna.jcraft.api.attack.IAttacker;
 import net.arna.jcraft.api.attack.MoveType;
 import net.arna.jcraft.api.attack.moves.AbstractMove;
+import net.arna.jcraft.api.registry.JTagRegistry;
 import net.arna.jcraft.common.tickable.Revivables;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
 import net.arna.jcraft.api.registry.JStatRegistry;
@@ -51,13 +52,13 @@ public final class ReviveMove<A extends IAttacker<? extends A, ?>> extends Abstr
             if (entityType.equals(EntityType.PLAYER)) {
                 entityType = EntityType.ZOMBIE;
             }
+            if (entityType.is(JTagRegistry.CANNOT_BE_REVIVED)) {
+                continue;
+            }
 
             Entity entity = entityType.create(serverWorld);
             if (entity instanceof final LivingEntity living) {
                 living.skipDropExperience();
-                if (isBoss(living)) {
-                    continue;
-                }
                 if (living.isInvertedHealAndHarm()) {
                     entity.setPos(revivable.getPos());
                     entity.tickCount = 1;
@@ -71,11 +72,6 @@ public final class ReviveMove<A extends IAttacker<? extends A, ?>> extends Abstr
             }
         }
         return Set.of();
-    }
-
-    public static boolean isBoss(final LivingEntity living) {
-        //todo: find a better way to check if smth is a boss (possibly using ServerBossEvent)
-        return living.getMaxHealth() >= 80.0f;
     }
 
     @Override

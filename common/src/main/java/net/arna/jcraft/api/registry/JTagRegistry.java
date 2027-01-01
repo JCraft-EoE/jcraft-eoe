@@ -47,6 +47,7 @@ public interface JTagRegistry {
 
     TagKey<EntityType<?>> FERROUS_ENTITIES = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("ferrous_entities"));
     TagKey<EntityType<?>> BLOODLESS_ENTITIES = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("bloodless_entities"));
+    TagKey<EntityType<?>> CANNOT_BE_REVIVED = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("cannot_be_revived"));
     TagKey<EntityType<?>> IRONLESS_ENTITIES = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("ironless_entities"));
     TagKey<EntityType<?>> CAN_HAVE_STAND = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("can_have_stand"));
     TagKey<EntityType<?>> CANNOT_BE_STUNNED = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("cannot_be_stunned"));
@@ -61,6 +62,7 @@ public interface JTagRegistry {
     TagKey<EntityType<?>> CANT_BREAK_BLOCKS = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("cant_break_blocks"));
     TagKey<EntityType<?>> CANT_HEAR = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("cant_hear"));
     TagKey<EntityType<?>> BOSSES = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("bosses"));
+    TagKey<EntityType<?>> MINIBOSSES = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("minibosses"));
     TagKey<EntityType<?>> IGNORES_DAMAGE_SCALING = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("ignores_damage_scaling"));
     TagKey<EntityType<?>> IMMUNE_TO_SPIKES = TagKey.create(Registries.ENTITY_TYPE, JCraft.id("immune_to_spikes"));
 
