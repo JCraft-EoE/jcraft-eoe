@@ -108,6 +108,7 @@
     "TimestopBlockEntityMixin",
     "VillagerEntityMixin",
     "WalkNodeEvaluatorMixin",
+    "WardenMixin",
     "WorldMixin",
     "gravity.AbstractSkeletonEntityMixin",
     "gravity.AreaEffectCloudEntityMixin",

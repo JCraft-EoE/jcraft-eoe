@@ -559,6 +559,11 @@ public final class JUtils {
         return ((IJSplatterManagerHolder) world).jcraft$getSplatterManager();
     }
 
+    /**
+     * Return the stand of this entity, if it has one. Stands return themselves.
+     * @param entity the entity to get the stand of
+     * @return <code>null</code> if no stand was found for the given entity
+     */
     @Nullable
     public static StandEntity<?, ?> getStand(LivingEntity entity) {
         return entity == null ? null : entity instanceof StandEntity<?, ?> stand ? stand : JComponentPlatformUtils.getStandComponent(entity).getStand();
