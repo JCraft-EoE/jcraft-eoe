@@ -130,7 +130,7 @@ public final class CoffinBlock extends BedBlock {
     @SuppressWarnings("deprecation")
     @Override
     public @NonNull List<ItemStack> getDrops(@NonNull final BlockState state, @NonNull final LootParams.Builder params) {
-        return state.getValue(PART) == BedPart.FOOT ? DROP_LIST : Collections.emptyList();
+        return state.getValue(PART) == BedPart.HEAD ? DROP_LIST : Collections.emptyList();
     }
 
     @Override
