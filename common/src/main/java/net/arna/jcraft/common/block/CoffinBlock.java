@@ -8,6 +8,7 @@ import net.arna.jcraft.common.block.tile.CoffinTileEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Unit;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -42,6 +43,8 @@ import java.util.List;
  * @see net.arna.jcraft.common.events.JServerEvents#modifySleepingDirection(Entity, BlockPos, Direction)
  */
 public final class CoffinBlock extends BedBlock {
+
+    private static final MutableComponent CANT_SLEEP_NOW = Component.translatable("block.jcraft.coffin.no_sleep");
 
     private static final VoxelShape NORTH_SHAPE, SOUTH_SHAPE, WEST_SHAPE, EAST_SHAPE;
     public CoffinBlock(final Properties settings) {
@@ -95,7 +98,12 @@ public final class CoffinBlock extends BedBlock {
 
             sleep.ifLeft(problem -> {
                 if (problem.getMessage() != null) {
-                    player.displayClientMessage(problem.getMessage(), true);
+                    if (problem == Player.BedSleepingProblem.NOT_POSSIBLE_NOW) {
+                        player.displayClientMessage(CANT_SLEEP_NOW, true);
+                    }
+                    else {
+                        player.displayClientMessage(problem.getMessage(), true);
+                    }
                 }
             });
         }
