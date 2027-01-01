@@ -100,7 +100,7 @@
     "ServerPlayerEntityMixin",
     "ServerPlayerGameModeMixin",
     "ServerPlayNetworkHandlerMixin",
-    "ServerWorldMixin",
+    "ServerLevelMixin",
     "SlotMixin",
     "StructureMixin",
     "StructureTemplatePoolAccessor",

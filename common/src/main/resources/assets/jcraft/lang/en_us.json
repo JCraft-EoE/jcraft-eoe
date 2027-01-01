@@ -1560,6 +1560,7 @@
   "move.jcraft.white_snake.remote.take_memory_disk.name": "Take Memory Disk",
   "move.jcraft.white_snake.remote.uppercut.cr.description": "Good stun, launches up.",
   "move.jcraft.white_snake.remote.uppercut.cr.name": "Uppercut",
+  "sleep.jcraft.skipping_day": "Sleeping through this day",
   "spec.jcraft.anubis": "Anubis",
   "spec.jcraft.anubis.info.desc": "Accelerating offense",
   "spec.jcraft.anubis.info.details": "PASSIVE: Bloodlust\nLanding blows on opponents speeds up Anubis' attacks up to 2x, with +0.2x per hit.\nNot hitting opponents reduces Bloodlust by one stack every 4 seconds.",
