@@ -78,6 +78,7 @@ public final class CloneSpawnMove<A extends IAttacker<? extends A, ?>> extends A
             }
 
             newMob.tickCount = mob.tickCount;
+            JComponentPlatformUtils.getMiscData(newMob).setSlavedTo(mob.getUUID());
 
             baseEntity.level().addFreshEntity(newMob);
             newMob.setItemSlot(EquipmentSlot.MAINHAND, weapon);

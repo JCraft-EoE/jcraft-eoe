@@ -3,9 +3,13 @@ package net.arna.jcraft.mixin_logic;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import lombok.NonNull;
 import net.arna.jcraft.api.registry.JStatusRegistry;
+import net.arna.jcraft.api.registry.JTagRegistry;
 import net.arna.jcraft.common.effects.AbstractFluidWalkingEffect;
+import net.arna.jcraft.common.entity.stand.KingCrimsonEntity;
 import net.arna.jcraft.common.gravity.api.GravityChangerAPI;
 import net.arna.jcraft.common.gravity.util.RotationUtil;
+import net.arna.jcraft.common.util.JUtils;
+import net.arna.jcraft.platform.JComponentPlatformUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
@@ -72,6 +76,27 @@ public class LivingEntityMixinLogic {
             }
         }
         return false;
+    }
+
+    /**
+     * Checks if the attacker can target the other entity for attacks
+     * @return <code>true</code> if the potential target can be attacked by the attacker
+     */
+    public static boolean checkPotentialTarget(Entity potentialTarget, LivingEntity attacker) {
+        if (
+                ((attacker.hasEffect(JStatusRegistry.DAZED.get()) && !JUtils.isBlocking(attacker))
+                        || attacker.hasEffect(JStatusRegistry.KNOCKDOWN.get()))
+                        && (!attacker.getType().is(JTagRegistry.CANNOT_BE_STUNNED))
+        ) {
+            return false;
+        }
+        if (potentialTarget.getFirstPassenger() instanceof KingCrimsonEntity kingCrimson && kingCrimson.getTETime() > 0) {
+            return false;
+        }
+        if (JComponentPlatformUtils.getMiscData(attacker).getMaster() == potentialTarget) {
+            return false;
+        }
+        return true;
     }
 
 }

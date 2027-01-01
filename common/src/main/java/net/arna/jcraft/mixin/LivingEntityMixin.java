@@ -9,10 +9,8 @@ import net.arna.jcraft.api.MoveUsage;
 import net.arna.jcraft.api.attack.moves.AbstractCounterAttack;
 import net.arna.jcraft.api.attack.moves.AbstractMove;
 import net.arna.jcraft.api.registry.JStatusRegistry;
-import net.arna.jcraft.api.registry.JTagRegistry;
 import net.arna.jcraft.common.config.JServerConfig;
 import net.arna.jcraft.common.effects.FlammableEffect;
-import net.arna.jcraft.common.entity.stand.KingCrimsonEntity;
 import net.arna.jcraft.common.gravity.api.GravityChangerAPI;
 import net.arna.jcraft.common.gravity.util.Gravity;
 import net.arna.jcraft.common.network.s2c.IPSTriggeredPacket;
@@ -44,8 +42,6 @@ import java.util.Map;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin implements IJCraftComboTracker {
 
-    @Shadow protected int lastHurtByPlayerTime;
-    @Shadow @Nullable protected Player lastHurtByPlayer;
     // Damage scaling
     @Unique
     private float jcraft$damageScaling = 1.00f;
@@ -197,7 +193,7 @@ public abstract class LivingEntityMixin implements IJCraftComboTracker {
     // Living entities can't attack while stunned/enslaved/time erased thanks to this and an attack attribute nullifier
     @WrapMethod(method = "hasLineOfSight")
     public boolean jcraft$canSee(final Entity entity, final Operation<Boolean> original) {
-        if (!jcraft$doChecks(entity, (LivingEntity)(Object)this)) {
+        if (LivingEntityMixinLogic.checkPotentialTarget(entity, (LivingEntity) (Object) this)) {
             return original.call(entity);
         }
         return false;
@@ -205,7 +201,7 @@ public abstract class LivingEntityMixin implements IJCraftComboTracker {
 
     @WrapMethod(method = "canAttack(Lnet/minecraft/world/entity/LivingEntity;)Z")
     public boolean jcraft$canTarget(final LivingEntity target, final Operation<Boolean> original) {
-        if (!jcraft$doChecks(target, (LivingEntity)(Object)this)) {
+        if (LivingEntityMixinLogic.checkPotentialTarget(target, (LivingEntity) (Object) this)) {
             return original.call(target);
         }
         return false;
@@ -220,27 +216,6 @@ public abstract class LivingEntityMixin implements IJCraftComboTracker {
         ) {
             original.call();
         }
-    }
-
-    /**
-     * @return <code>true</code> if the checks succeeded
-     */
-    private static @Unique boolean jcraft$doChecks(Entity entity, LivingEntity livingEntity) {
-        if (
-                ((livingEntity.hasEffect(JStatusRegistry.DAZED.get()) && !JUtils.isBlocking(livingEntity))
-                        || livingEntity.hasEffect(JStatusRegistry.KNOCKDOWN.get()))
-                        && (!livingEntity.getType().is(JTagRegistry.CANNOT_BE_STUNNED))
-        ) {
-            return true;
-        }
-        if (entity.getFirstPassenger() instanceof KingCrimsonEntity kingCrimson && kingCrimson.getTETime() > 0) {
-            return true;
-        }
-        if (JComponentPlatformUtils.getMiscData(livingEntity).getMaster() == entity) {
-            return true;
-        }
-
-        return false;
     }
 
     @WrapMethod(method = "dropFromLootTable(Lnet/minecraft/world/damagesource/DamageSource;Z)V")
