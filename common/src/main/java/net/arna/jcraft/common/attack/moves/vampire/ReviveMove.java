@@ -44,14 +44,27 @@ public final class ReviveMove<A extends IAttacker<? extends A, ?>> extends Abstr
         for (Revivables.ReviveData revivable : Revivables.getAround(user.position(), getMoveDistance())) {
             EntityType<?> entityType = revivable.getType();
 
+            // blacklist before conversion
+            if (entityType.is(JTagRegistry.CANNOT_BE_REVIVED)) {
+                continue;
+            }
             // Convert Testificates to zombie Testificates
             if (entityType.is(EntityTypeTags.RAIDERS) || entityType.equals(EntityType.VILLAGER)) {
                 entityType = EntityType.ZOMBIE_VILLAGER;
             }
             // Humans to zombies
-            if (entityType.equals(EntityType.PLAYER)) {
+            else if (entityType.equals(EntityType.PLAYER)) {
                 entityType = EntityType.ZOMBIE;
             }
+            // piglins to zombified piglins
+            else if (entityType.equals(EntityType.PIGLIN) || entityType.equals(EntityType.PIGLIN_BRUTE)) {
+                entityType = EntityType.ZOMBIFIED_PIGLIN;
+            }
+            // hoglins to zoglins
+            else if (entityType.equals(EntityType.HOGLIN)) {
+                entityType = EntityType.ZOGLIN;
+            }
+            // blacklist after conversion
             if (entityType.is(JTagRegistry.CANNOT_BE_REVIVED)) {
                 continue;
             }
@@ -59,6 +72,7 @@ public final class ReviveMove<A extends IAttacker<? extends A, ?>> extends Abstr
             Entity entity = entityType.create(serverWorld);
             if (entity instanceof final LivingEntity living) {
                 living.skipDropExperience();
+                // only undead can be revived
                 if (living.isInvertedHealAndHarm()) {
                     entity.setPos(revivable.getPos());
                     entity.tickCount = 1;
