@@ -1,7 +1,9 @@
 package net.arna.jcraft.common.attack.moves.killerqueen;
 
 import com.mojang.datafixers.kinds.App;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import lombok.Getter;
 import lombok.NonNull;
 import net.arna.jcraft.JCraft;
 import net.arna.jcraft.api.MoveSelectionResult;
@@ -29,8 +31,13 @@ import java.util.Set;
 import static net.arna.jcraft.api.Attacks.damageLogic;
 
 public final class KQDetonateAttack<A extends StandEntity<? extends A, ?>> extends AbstractMove<KQDetonateAttack<A>, A> {
-    public KQDetonateAttack(final int cooldown, final int windup, final int duration, final float moveDistance) {
+
+    @Getter
+    private final float explosionDamage;
+
+    public KQDetonateAttack(final int cooldown, final int windup, final int duration, final float moveDistance, final float explosionDamage) {
         super(cooldown, windup, duration, moveDistance);
+        this.explosionDamage = explosionDamage;
     }
 
     @Override
@@ -49,7 +56,7 @@ public final class KQDetonateAttack<A extends StandEntity<? extends A, ?>> exten
             if (bombEntity != null && !(bombEntity instanceof LivingEntity)) {
                 bombEntity.discard();
             }
-            explode(attacker, user, bombPos);
+            explode(attacker, user, bombPos, explosionDamage, 4.4);
         }
 
         bombData.reset();
@@ -74,7 +81,7 @@ public final class KQDetonateAttack<A extends StandEntity<? extends A, ?>> exten
 
     @Override
     public @NonNull KQDetonateAttack<A> copy() {
-        return copyExtras(new KQDetonateAttack<>(getCooldown(), getWindup(), getDuration(), getMoveDistance()));
+        return copyExtras(new KQDetonateAttack<>(getCooldown(), getWindup(), getDuration(), getMoveDistance(), getExplosionDamage()));
     }
 
     public static void explode(final StandEntity<?, ?> stand, final Entity user, final Vec3 pos) {
@@ -102,7 +109,9 @@ public final class KQDetonateAttack<A extends StandEntity<? extends A, ?>> exten
 
         @Override
         protected @NonNull App<RecordCodecBuilder.Mu<KQDetonateAttack<?>>, KQDetonateAttack<?>> buildCodec(RecordCodecBuilder.Instance<KQDetonateAttack<?>> instance) {
-            return baseDefault(instance, KQDetonateAttack::new);
+            return instance.group(extras(), cooldown(), windup(), duration(), moveDistance(),
+                            Codec.FLOAT.fieldOf("explosionDamage").forGetter(KQDetonateAttack::getExplosionDamage))
+                    .apply(instance, applyExtras(KQDetonateAttack::new));
         }
     }
 }

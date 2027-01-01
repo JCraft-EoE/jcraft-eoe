@@ -70,7 +70,7 @@ public abstract sealed class AbstractKillerQueenEntity<E extends AbstractKillerQ
                     Component.literal("Second Punch"),
                     Component.literal("frametrap tool")
             );
-    public static final KQDetonateAttack<AbstractKillerQueenEntity<?, ?>> DETONATE = new KQDetonateAttack<AbstractKillerQueenEntity<?, ?>>(20, 5, 6, 1f)
+    public static final KQDetonateAttack<AbstractKillerQueenEntity<?, ?>> DETONATE = new KQDetonateAttack<AbstractKillerQueenEntity<?, ?>>(20, 5, 6, 1f, 11f)
             .withInfo(
                     Component.literal("Detonate"),
                     Component.literal("tiny windup, move queueing is disabled while Detonate is active")
