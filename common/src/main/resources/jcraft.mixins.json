@@ -107,6 +107,7 @@
     "TargetGoalMixin",
     "TimestopBlockEntityMixin",
     "VillagerEntityMixin",
+    "VindicatorJohnnyAttackGoalMixin",
     "WalkNodeEvaluatorMixin",
     "WardenMixin",
     "WorldMixin",

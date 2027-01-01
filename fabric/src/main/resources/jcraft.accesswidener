@@ -77,3 +77,5 @@ mutable field net/minecraft/world/level/levelgen/structure/pools/StructureTempla
 
 accessible class net/minecraft/world/entity/npc/VillagerTrades$TreasureMapForEmeralds
 mutable field net/minecraft/world/entity/npc/VillagerTrades TRADES Ljava/util/Map;
+
+accessible class net/minecraft/world/entity/monster/Vindicator$VindicatorJohnnyAttackGoal
