@@ -338,7 +338,7 @@ public class JServerEvents {
 
         List<LivingEntity> toDamage = serverWorld.getEntitiesOfClass(LivingEntity.class,
                 new AABB(midPos.add(1.5, 1.5, 1.5), midPos.subtract(1.5, 1.5, 1.5)),
-                EntitySelector.ENTITY_STILL_ALIVE);
+                EntitySelector.NO_CREATIVE_OR_SPECTATOR.and(EntitySelector.ENTITY_STILL_ALIVE));
 
         for (LivingEntity ent : toDamage) {
             ent.hurt(explosion.getDamageSource(), 7);
