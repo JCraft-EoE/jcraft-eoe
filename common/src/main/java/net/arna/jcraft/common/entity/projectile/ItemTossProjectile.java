@@ -297,11 +297,11 @@ public class ItemTossProjectile extends AbstractArrow {
                     canEat = player.getFoodData().needsFood();
 
                 if (canEat) {
+                    boolean wasBowlFood = getItem().getItem() instanceof BowlFoodItem;
                     livingEntity.eat(level(), getItem());
-
-                    if (getItem().getItem() instanceof BowlFoodItem) {
+                    if (wasBowlFood) {
                         setItem(Items.BOWL.getDefaultInstance());
-                        dropItem(result.getLocation()); // FIXME doesn't work?
+                        dropItem(result.getLocation());
                     }
 
                     effectActivated = true;
@@ -376,7 +376,12 @@ public class ItemTossProjectile extends AbstractArrow {
                 /*|| !(getItem().getItem() instanceof final TieredItem tieredItem)*/) {
             return damage;
         }
-        damage = (float)owner.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        try {
+            damage = (float) owner.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        }
+        catch (final IllegalArgumentException ex) {
+            JCraft.LOGGER.warn(ex);
+        }
         damage += EnchantmentHelper.getDamageBonus(getItem(), livingTarget.getMobType());
         return damage;
     }

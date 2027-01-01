@@ -1,6 +1,7 @@
 package net.arna.jcraft.common.ai;
 
 import net.arna.jcraft.api.attack.enums.StunType;
+import net.arna.jcraft.platform.JComponentPlatformUtils;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -51,6 +52,22 @@ public interface IJAttackerBrain {
         LivingEntity target = mob.getTarget();
         if (target == null) {
             target = mob.getLastAttacker();
+        }
+        // note that target CAN be null, IDE is wrong
+        if (target != null && target.getUUID().equals(JComponentPlatformUtils.getMiscData(mob).getSlavedTo())) {
+            final LivingEntity master = JComponentPlatformUtils.getMiscData(mob).getMaster();
+            if (master != null) {
+                final LivingEntity lastAttacker = master.getLastAttacker();
+                if (lastAttacker != mob && lastAttacker != master) {
+                    target = lastAttacker;
+                }
+                else {
+                    target = null;
+                }
+            }
+            else {
+                target = null;
+            }
         }
         if (target == null || (target instanceof ServerPlayer player && (player.isCreative() || player.isSpectator()))) {
             return null;

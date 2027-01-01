@@ -9,6 +9,7 @@
       "type": "jcraft:killerqueen_detonate_attack",
       "cooldown": 20,
       "duration": 6,
+      "explosionDamage": 11.0,
       "extras": {
         "description": {
           "translate": "move.jcraft.killer_queen_bites_the_dust.default.detonate.cr.description"

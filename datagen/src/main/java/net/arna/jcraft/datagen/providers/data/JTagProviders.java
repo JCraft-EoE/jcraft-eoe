@@ -84,6 +84,12 @@ public class JTagProviders {
             auReplacedWithAir.add(Blocks.NETHER_PORTAL);
             auReplacedWithAir.add(Blocks.END_PORTAL);
             auReplacedWithAir.add(Blocks.END_GATEWAY);
+
+            final var replacedBySpikesFromTrap = getOrCreateTagBuilder(JTagRegistry.REPLACED_BY_SPIKES_FROM_TRAP);
+            replacedBySpikesFromTrap.forceAddTag(BlockTags.PRESSURE_PLATES);
+            replacedBySpikesFromTrap.forceAddTag(BlockTags.WOOL_CARPETS);
+            replacedBySpikesFromTrap.add(Blocks.VINE);
+            replacedBySpikesFromTrap.add(Blocks.MOSS_CARPET);
         }
     }
 
@@ -622,6 +628,11 @@ public class JTagProviders {
             bloodlessEntitiesBuilder.addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.SAND_TORNADO.get()));
             bloodlessEntitiesBuilder.addElement(BuiltInRegistries.ENTITY_TYPE.getKey(JEntityTypeRegistry.SHEER_HEART_ATTACK.get()));
 
+            // unrevivable entities
+            TagBuilder cannotBeRevived = getOrCreateRawBuilder(JTagRegistry.CANNOT_BE_REVIVED);
+            cannotBeRevived.addTag(JTagRegistry.BOSSES.location());
+            cannotBeRevived.addTag(JTagRegistry.MINIBOSSES.location());
+
             // ironless entities
             TagBuilder ironlessEntitiesBuilder = getOrCreateRawBuilder(JTagRegistry.IRONLESS_ENTITIES);
             ironlessEntitiesBuilder.addTag(JTagRegistry.STANDS.location());
@@ -724,6 +735,17 @@ public class JTagProviders {
             bosses.add(EntityType.ELDER_GUARDIAN);
             bosses.add(JEntityTypeRegistry.TONPETTY.getId());
             bosses.add(JEntityTypeRegistry.PB_DIO.getId());
+
+            final var minibosses = getOrCreateTagBuilder(JTagRegistry.MINIBOSSES);
+            minibosses.add(EntityType.GIANT);
+            minibosses.add(JEntityTypeRegistry.PB_JONATHAN.getId());
+            minibosses.add(JEntityTypeRegistry.PB_SPEEDWAGON.getId());
+            minibosses.add(JEntityTypeRegistry.ZEPPELI.getId());
+            minibosses.add(JEntityTypeRegistry.JACK_THE_RIPPER.getId());
+            minibosses.add(JEntityTypeRegistry.TARKUS.getId());
+            minibosses.add(JEntityTypeRegistry.BRUFORD.getId());
+            minibosses.add(JEntityTypeRegistry.DOOBIE.getId());
+            minibosses.add(JEntityTypeRegistry.WANG_CHEN.getId());
 
             final var ignoresDamageScaling = getOrCreateTagBuilder(JTagRegistry.IGNORES_DAMAGE_SCALING);
             ignoresDamageScaling.addTag(JTagRegistry.BOSSES);

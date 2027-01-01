@@ -215,7 +215,7 @@ public final class KQBTDEntity extends AbstractKillerQueenEntity<KQBTDEntity, KQ
         BTD_PLANT(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "animation.kqbtd.btdplant", AzPlayBehaviors.PLAY_ONCE)),
         GRAB(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "animation.kqbtd.grab", AzPlayBehaviors.PLAY_ONCE)),
         GRAB_HIT(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "animation.kqbtd.grab_hit", AzPlayBehaviors.PLAY_ONCE)),
-        ITEM_TOSS_CHARGE(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "itemthrow_charge", AzPlayBehaviors.PLAY_ONCE)),
+        ITEM_TOSS_CHARGE(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "itemthrow_charge", AzPlayBehaviors.HOLD_ON_LAST_FRAME)),
         ITEM_TOSS(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "itemthrow", AzPlayBehaviors.PLAY_ONCE));
 
         private final AzCommand animator;
