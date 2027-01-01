@@ -376,7 +376,12 @@ public class ItemTossProjectile extends AbstractArrow {
                 /*|| !(getItem().getItem() instanceof final TieredItem tieredItem)*/) {
             return damage;
         }
-        damage = (float)owner.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        try {
+            damage = (float) owner.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        }
+        catch (final IllegalArgumentException ex) {
+            JCraft.LOGGER.warn(ex);
+        }
         damage += EnchantmentHelper.getDamageBonus(getItem(), livingTarget.getMobType());
         return damage;
     }
