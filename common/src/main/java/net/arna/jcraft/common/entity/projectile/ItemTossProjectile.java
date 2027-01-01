@@ -297,9 +297,9 @@ public class ItemTossProjectile extends AbstractArrow {
                     canEat = player.getFoodData().needsFood();
 
                 if (canEat) {
+                    boolean wasBowlFood = getItem().getItem() instanceof BowlFoodItem;
                     livingEntity.eat(level(), getItem());
-
-                    if (getItem().getItem() instanceof BowlFoodItem) {
+                    if (wasBowlFood) {
                         setItem(Items.BOWL.getDefaultInstance());
                         dropItem(result.getLocation()); // FIXME doesn't work?
                     }
