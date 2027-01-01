@@ -39,7 +39,6 @@ import net.arna.jcraft.client.renderer.item.GasCanItemRenderer;
 import net.arna.jcraft.client.renderer.item.PeacemakerItemRenderer;
 import net.arna.jcraft.client.rendering.RenderHandler;
 import net.arna.jcraft.client.rendering.shader.JShaderRegistry;
-import net.arna.jcraft.client.rendering.StandUserPoseLoader;
 import net.arna.jcraft.client.sound.BoundSoundClient;
 import net.arna.jcraft.client.util.BlockBreakerClient;
 import net.arna.jcraft.client.util.ClientEntityHandlerImpl;
@@ -128,8 +127,6 @@ public class JCraftClient {
         JClientConfig.load();
 
         ReloadListenerRegistry.register(PackType.CLIENT_RESOURCES, new DecimalFormatUpdater());
-        ReloadListenerRegistry.register(PackType.CLIENT_RESOURCES, StandUserPoseLoader::onReload);
-        ReloadListenerRegistry.register(PackType.CLIENT_RESOURCES, JShaderRegistry::onReload);
 
         GravityChannelClient.init();
 

@@ -1,6 +1,9 @@
 package net.arna.jcraft.fabric;
 
+import dev.architectury.registry.ReloadListenerRegistry;
 import net.arna.jcraft.JCraft;
+import net.arna.jcraft.client.rendering.StandUserPoseLoader;
+import net.arna.jcraft.client.rendering.shader.JShaderRegistry;
 import net.arna.jcraft.common.argumenttype.AttackArgumentType;
 import net.arna.jcraft.common.argumenttype.SpecArgumentType;
 import net.arna.jcraft.common.argumenttype.StandArgumentType;
@@ -13,6 +16,7 @@ import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.fabricmc.fabric.api.loot.v2.LootTableEvents;
 import net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry;
 import net.minecraft.commands.synchronization.SingletonArgumentInfo;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.storage.loot.LootTable;
 
@@ -24,6 +28,8 @@ public final class JCraftFabric implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ReloadListenerRegistry.register(PackType.CLIENT_RESOURCES, StandUserPoseLoader::onReload);
+        ReloadListenerRegistry.register(PackType.CLIENT_RESOURCES, JShaderRegistry::onReload);
         JCraft.init();
         JTerraFabric.onModInitialized();
 
