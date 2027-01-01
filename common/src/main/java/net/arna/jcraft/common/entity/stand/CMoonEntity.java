@@ -416,7 +416,7 @@ public class CMoonEntity extends StandEntity<CMoonEntity, CMoonEntity.State> {
         DIVEKICK(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "animation.cmoon.divekick", AzPlayBehaviors.PLAY_ONCE)),
         DIVEKICK_HIT(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "animation.cmoon.divekick_hit", AzPlayBehaviors.PLAY_ONCE)),
 
-        ITEM_TOSS_CHARGE(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "itemthrow_charge", AzPlayBehaviors.PLAY_ONCE)),
+        ITEM_TOSS_CHARGE(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "itemthrow_charge", AzPlayBehaviors.HOLD_ON_LAST_FRAME)),
         ITEM_TOSS(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "itemthrow", AzPlayBehaviors.PLAY_ONCE));
 
         private final AzCommand animator;

@@ -549,7 +549,7 @@ public class SilverChariotEntity extends StandEntity<SilverChariotEntity, Silver
         POSSESSED_IDLE(AzCommand.create(JCraft.BASE_CONTROLLER, "animation.silverchariot.idle_possessed", AzPlayBehaviors.LOOP)),
         ARMORLESS_IDLE(AzCommand.create(JCraft.BASE_CONTROLLER, "animation.silverchariot.idle_armorless", AzPlayBehaviors.LOOP)),
 
-        ITEM_TOSS_CHARGE(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "itemthrow_charge", AzPlayBehaviors.PLAY_ONCE)),
+        ITEM_TOSS_CHARGE(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "itemthrow_charge", AzPlayBehaviors.HOLD_ON_LAST_FRAME)),
         ITEM_TOSS(Attacks.createAnimationCommand(JCraft.BASE_CONTROLLER, "itemthrow", AzPlayBehaviors.PLAY_ONCE))
         ;
 
