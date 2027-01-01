@@ -3,6 +3,7 @@ package net.arna.jcraft.mixin;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import lombok.NonNull;
 import net.arna.jcraft.api.Attacks;
 import net.arna.jcraft.api.MoveUsage;
@@ -11,6 +12,7 @@ import net.arna.jcraft.api.attack.moves.AbstractMove;
 import net.arna.jcraft.api.registry.JStatusRegistry;
 import net.arna.jcraft.common.config.JServerConfig;
 import net.arna.jcraft.common.effects.FlammableEffect;
+import net.arna.jcraft.common.entity.stand.MetallicaEntity;
 import net.arna.jcraft.common.gravity.api.GravityChangerAPI;
 import net.arna.jcraft.common.gravity.util.Gravity;
 import net.arna.jcraft.common.network.s2c.IPSTriggeredPacket;
@@ -20,16 +22,15 @@ import net.arna.jcraft.mixin_logic.LivingEntityMixinLogic;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -215,6 +216,17 @@ public abstract class LivingEntityMixin implements IJCraftComboTracker {
                 JComponentPlatformUtils.getTimeStopData(entity).get().getTicks() <= 0
         ) {
             original.call();
+        }
+    }
+
+    /**
+     * Don't show effect particles on invisible metallica user.
+     */
+    @WrapOperation(method = "tickEffects", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"))
+    protected void jcraft$hideEffectParticles(final Level instance, final ParticleOptions particleData, final double x, final double y, final double z, final double xSpeed, final double ySpeed, final double zSpeed, final Operation<Void> original) {
+        final LivingEntity living = (LivingEntity)(Object)this;
+        if (!(JUtils.getStand(living) instanceof final MetallicaEntity metallica && metallica.isInvisible())) {
+            original.call(instance, particleData, x, y, z, xSpeed, ySpeed, zSpeed);
         }
     }
 
