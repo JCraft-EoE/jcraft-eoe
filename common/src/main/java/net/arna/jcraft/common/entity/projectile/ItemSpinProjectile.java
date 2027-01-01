@@ -17,6 +17,7 @@ import net.arna.jcraft.common.entity.stand.WhiteSnakeEntity;
 import net.arna.jcraft.common.util.JUtils;
 import net.arna.jcraft.mixin.BucketItemAccessor;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
+import net.arna.jcraft.platform.JPlatformUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
@@ -285,8 +286,8 @@ public class ItemSpinProjectile extends AbstractArrow {
             }
             // apply stand
             if (itemStand != null && !JCraft.getExclusiveStandsData().isStandUsed(itemStand) && (
-                    (livingEntity instanceof Player && !StandTypeUtil.isIn(itemStand, JTagRegistry.PLAYER_STAND_BLACKLIST, level().registryAccess())) ||
-                    (!(livingEntity instanceof Player) && !StandTypeUtil.isIn(itemStand, JTagRegistry.MOB_STAND_BLACKLIST, level().registryAccess())))
+                    (livingEntity instanceof Player && !JPlatformUtils.isStandIn(itemStand, JTagRegistry.PLAYER_STAND_BLACKLIST, level().registryAccess())) ||
+                    (!(livingEntity instanceof Player) && !JPlatformUtils.isStandIn(itemStand, JTagRegistry.MOB_STAND_BLACKLIST, level().registryAccess())))
             ) {
                 final CommonStandComponent standData = JComponentPlatformUtils.getStandComponent(livingEntity);
                 if (standData.getType() == null) { // don't override current stand
