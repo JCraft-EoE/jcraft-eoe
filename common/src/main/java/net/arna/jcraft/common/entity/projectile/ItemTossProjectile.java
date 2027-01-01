@@ -17,6 +17,7 @@ import net.arna.jcraft.platform.JComponentPlatformUtils;
 import net.arna.jcraft.api.registry.JEntityTypeRegistry;
 import net.arna.jcraft.api.registry.JItemRegistry;
 import net.arna.jcraft.api.registry.JTagRegistry;
+import net.arna.jcraft.platform.JPlatformUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
@@ -268,8 +269,8 @@ public class ItemTossProjectile extends AbstractArrow {
             }
             // apply stand
             if (itemStand != null && !JCraft.getExclusiveStandsData().isStandUsed(itemStand) && (
-                    (livingEntity instanceof Player && !StandTypeUtil.isIn(itemStand, JTagRegistry.PLAYER_STAND_BLACKLIST, level().registryAccess())) ||
-                    (!(livingEntity instanceof Player) && !StandTypeUtil.isIn(itemStand, JTagRegistry.MOB_STAND_BLACKLIST, level().registryAccess())))
+                    (livingEntity instanceof Player && !JPlatformUtils.isStandIn(itemStand, JTagRegistry.PLAYER_STAND_BLACKLIST, level().registryAccess())) ||
+                    (!(livingEntity instanceof Player) && !JPlatformUtils.isStandIn(itemStand, JTagRegistry.MOB_STAND_BLACKLIST, level().registryAccess())))
             ) {
                 final CommonStandComponent standData = JComponentPlatformUtils.getStandComponent(livingEntity);
                 if (standData.getType() == null) { // don't override current stand
@@ -296,11 +297,11 @@ public class ItemTossProjectile extends AbstractArrow {
                     canEat = player.getFoodData().needsFood();
 
                 if (canEat) {
+                    boolean wasBowlFood = getItem().getItem() instanceof BowlFoodItem;
                     livingEntity.eat(level(), getItem());
-
-                    if (getItem().getItem() instanceof BowlFoodItem) {
+                    if (wasBowlFood) {
                         setItem(Items.BOWL.getDefaultInstance());
-                        dropItem(result.getLocation()); // FIXME doesn't work?
+                        dropItem(result.getLocation());
                     }
 
                     effectActivated = true;
@@ -375,7 +376,12 @@ public class ItemTossProjectile extends AbstractArrow {
                 /*|| !(getItem().getItem() instanceof final TieredItem tieredItem)*/) {
             return damage;
         }
-        damage = (float)owner.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        try {
+            damage = (float) owner.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        }
+        catch (final IllegalArgumentException ex) {
+            JCraft.LOGGER.warn(ex);
+        }
         damage += EnchantmentHelper.getDamageBonus(getItem(), livingTarget.getMobType());
         return damage;
     }

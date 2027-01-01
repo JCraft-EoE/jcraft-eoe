@@ -18,10 +18,10 @@ import net.arna.jcraft.api.registry.JTagRegistry;
 import net.arna.jcraft.api.stand.StandType;
 import net.arna.jcraft.api.component.living.CommonStandComponent;
 import net.arna.jcraft.api.stand.StandEntity;
-import net.arna.jcraft.api.stand.StandTypeUtil;
 import net.arna.jcraft.common.saveddata.ExclusiveStandsData;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
 import net.arna.jcraft.api.registry.JStatRegistry;
+import net.arna.jcraft.platform.JPlatformUtils;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -83,7 +83,7 @@ public class EvolutionItemHandler {
                 .findFirst()
                 .orElse(fallback);
 
-        if (evolution == null || StandTypeUtil.isIn(evolution.target(), JTagRegistry.PLAYER_STAND_BLACKLIST, player.level().registryAccess())) {
+        if (evolution == null || JPlatformUtils.isStandIn(evolution.target(), JTagRegistry.PLAYER_STAND_BLACKLIST, player.level().registryAccess())) {
             return CompoundEventResult.pass();
         }
 

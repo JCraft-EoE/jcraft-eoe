@@ -145,19 +145,21 @@ public abstract class CommonMiscComponentImpl implements CommonMiscComponent {
         if (slavedTo != null) {
             if (master == null) {
                 if (entity.tickCount % 20 == 0) {
-                    //TODO: make SlavedTo properly load from NBT for non-players
-                    master = entity.level().getPlayerByUUID(slavedTo);
+                    if (entity.level().getEntities().get(slavedTo) instanceof final LivingEntity living) {
+                        master = living;
+                    }
                 }
             } else {
                 if (entity instanceof Mob mob) { // Targeting and movement for mobs
-                    if (mob.getTarget() == master) {
+                    final LivingEntity oldTarget = mob.getTarget();
+                    if (oldTarget == master || (oldTarget != null && oldTarget.isDeadOrDying())) {
                         mob.setTarget(null);
                     }
 
                     LivingEntity victim = master.getLastHurtMob();
                     if (victim == null) {
                         LivingEntity adv = master.getKillCredit();
-                        if (adv != null && adv.isAlive()) {
+                        if (adv != null && adv.isAlive() && adv != mob) {
                             mob.setTarget(adv);
                         }
                     } else if (victim.isAlive()) {

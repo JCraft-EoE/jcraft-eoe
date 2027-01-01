@@ -25,6 +25,7 @@ public class JDamageSources {
     public static final ResourceKey<DamageType> BLEEDING = createDamageType("jbleeding");
     public static final ResourceKey<DamageType> PHPOISON = createDamageType("phpoison");
     public static final ResourceKey<DamageType> AP_BULLET = createDamageType("armor_piercing_bullet");
+    public static final ResourceKey<DamageType> SPIKES = createDamageType("spikes");
 
     public static DamageSource create(final Level world, final ResourceKey<DamageType> key, final @Nullable Entity source, final @Nullable Entity attacker) {
         return new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(key), source, attacker);
@@ -47,23 +48,28 @@ public class JDamageSources {
     }
 
     @Contract(value = "_ -> new", pure = true)
-    public static @NonNull DamageSource whitesnakePoison(Entity user) {
+    public static @NonNull DamageSource whitesnakePoison(final Entity user) {
         return create(user.level(), WHITE_SNAKE_POISON, user);
     }
 
-    public static @NonNull DamageSource bleeding(Level world) {
-        return create(world, BLEEDING);
+    public static @NonNull DamageSource bleeding(final Level level) {
+        return create(level, BLEEDING);
     }
 
-    public static @NonNull DamageSource phpoison(Level world) {
-        return create(world, PHPOISON);
+    public static @NonNull DamageSource phpoison(final Level level) {
+        return create(level, PHPOISON);
     }
 
-    public static @NonNull DamageSource apBullet(Level world, Entity attacker) {
-        return create(world, AP_BULLET, attacker);
+    public static @NonNull DamageSource apBullet(final Level level, final Entity attacker) {
+        return create(level, AP_BULLET, attacker);
     }
 
-    public static @NonNull DamageSource phpoison(Level world, Entity attacker) {
-        return create(world, PHPOISON, attacker);
+    public static @NonNull DamageSource phpoison(final Level level, final Entity attacker) {
+        return create(level, PHPOISON, attacker);
     }
+
+    public static @NonNull DamageSource spikes(final Level level) {
+        return create(level, SPIKES);
+    }
+
 }

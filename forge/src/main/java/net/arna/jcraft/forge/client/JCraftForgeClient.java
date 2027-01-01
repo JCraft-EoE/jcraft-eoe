@@ -13,6 +13,7 @@ import net.arna.jcraft.client.JCraftClient;
 import net.arna.jcraft.client.gui.hud.EpitaphOverlay;
 import net.arna.jcraft.client.particle.*;
 import net.arna.jcraft.client.renderer.block.CoffinTileRenderer;
+import net.arna.jcraft.client.renderer.block.FakeBlockRenderer;
 import net.arna.jcraft.forge.JCraftForge;
 import net.arna.jcraft.forge.capability.impl.entity.GrabCapability;
 import net.arna.jcraft.forge.capability.impl.entity.GravityCapability;
@@ -64,6 +65,7 @@ public class JCraftForgeClient {
                 (minecraft, screen) -> AutoConfig.getConfigScreen(JClientConfig.class, screen).get()));
 
         BlockEntityRenderers.register(JBlockEntityTypeRegistry.COFFIN_TILE.get(), context -> new CoffinTileRenderer());
+        BlockEntityRenderers.register(JBlockEntityTypeRegistry.FAKE_BLOCK.get(), context -> new FakeBlockRenderer());
 
         registerClientCapabilityReceivers();
 

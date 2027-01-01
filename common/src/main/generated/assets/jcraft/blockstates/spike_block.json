@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "jcraft:block/spike_block",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "jcraft:block/spike_block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "jcraft:block/spike_block",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "jcraft:block/spike_block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "jcraft:block/spike_block"
+    },
+    "facing=west": {
+      "model": "jcraft:block/spike_block",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

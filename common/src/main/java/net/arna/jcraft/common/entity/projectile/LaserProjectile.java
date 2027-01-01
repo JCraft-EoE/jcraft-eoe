@@ -4,6 +4,7 @@ import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import lombok.NonNull;
 import lombok.Setter;
 import net.arna.jcraft.api.component.living.CommonHitPropertyComponent;
+import net.arna.jcraft.common.entity.npc.PbDioEntity;
 import net.arna.jcraft.common.util.JUtils;
 import net.arna.jcraft.api.registry.JEntityTypeRegistry;
 import net.arna.jcraft.api.registry.JStatRegistry;
@@ -42,7 +43,11 @@ public class LaserProjectile extends AbstractArrow {
 
     @Override
     public void tick() {
+        if (getOwner() instanceof PbDioEntity) {
+            noPhysics = true;
+        }
         super.tick();
+        noPhysics = false;
         if (level().isClientSide()) {
             final double x = getX(), y = getY(), z = getZ();
             final Vec3 vel = getDeltaMovement();

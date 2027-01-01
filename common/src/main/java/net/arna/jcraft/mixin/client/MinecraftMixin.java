@@ -1,6 +1,8 @@
 package net.arna.jcraft.mixin.client;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -16,7 +18,9 @@ import net.arna.jcraft.common.util.JUtils;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,10 +28,10 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Minecraft.class)
-public class MinecraftMixin {
+public abstract class MinecraftMixin {
+
     @Shadow @Final private Window window;
 
     @Shadow
@@ -42,20 +46,16 @@ public class MinecraftMixin {
     /**
      * Makes Aerosmith appear glowing (outline visible through blocks) only to its user's client,
      * and only while it is flying remotely without a direct line of sight to the user.
+     *
+     * @return
      */
-    @Inject(method = "shouldEntityAppearGlowing", at = @At("RETURN"), cancellable = true)
-    private void jcraft$aerosmithUserGlow(Entity entity, CallbackInfoReturnable<Boolean> cir) {
-        if (cir.getReturnValue()) return; // already glowing for another reason
-
-        if (!(entity instanceof AerosmithEntity aerosmith)) return;
-        if (!aerosmith.isRemote()) return;
-
-        final LocalPlayer player = ((Minecraft) (Object) this).player;
-        if (player == null) return;
-        if (JUtils.getStand(player) != aerosmith) return;
-        if (player.hasLineOfSight(aerosmith)) return;
-
-        cir.setReturnValue(true);
+    @ModifyReturnValue(method = "shouldEntityAppearGlowing", at = @At("RETURN"))
+    private boolean jcraft$aerosmithUserGlow(final boolean original, final Entity entity) {
+        final LocalPlayer player = ((Minecraft)(Object)this).player;
+        return original || (entity instanceof final AerosmithEntity aerosmith &&
+            aerosmith.isRemote() && player != null &&
+            JUtils.getStand(player) == aerosmith &&
+            !player.hasLineOfSight(aerosmith));
     }
 
     @WrapOperation(method = "handleKeybinds", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;pickBlock()V"))
@@ -75,12 +75,36 @@ public class MinecraftMixin {
     /**
      * Left click works the gun through jcraft's own input map, so vanilla's attack must not also
      * run: without this the shooter punches, swings and burns melee cooldown while cocking.
+     *
+     * @return
      */
-    @Inject(method = "startAttack", at = @At("HEAD"), cancellable = true)
-    private void jcraft$noMeleeWithGun(CallbackInfoReturnable<Boolean> cir) {
-        if (player != null && player.getMainHandItem().getItem() instanceof Peacemaker) {
-            cir.setReturnValue(false);
+    @WrapMethod(method = "startAttack")
+    private boolean jcraft$noMeleeWithGun(final Operation<Boolean> original) {
+        if (player != null) {
+            final ItemStack stack = player.getMainHandItem();
+            final CompoundTag tag = stack.getTag();
+            if (stack.getItem() instanceof Peacemaker && tag != null && (player.isCreative() || tag.getInt(Peacemaker.SHOTS_ID) > 0 || tag.getBoolean(Peacemaker.RELOADING_ID))) {
+                return false;
+            }
         }
+        return original.call();
+    }
+
+    // the first at resolves in fabric, the second one in forge...
+    // don't mind the compiler error
+    @ModifyExpressionValue(method = "continueAttack", at = {
+            @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;isAir()Z"),
+            @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;isEmptyBlock(Lnet/minecraft/core/BlockPos;)Z")
+    }, require = 1, allow = 1)
+    private boolean jcraft$noBlockBreakingAnimationsWithGun(final boolean original) {
+        if (original || player == null) {
+            return original;
+        }
+        final ItemStack stack = player.getMainHandItem();
+        final CompoundTag tag = stack.getTag();
+        // note that this MEV result will be negated
+        // hence this is the condition to show NO block breaking animation and/or sounds
+        return stack.getItem() instanceof Peacemaker && tag != null && (player.isCreative() || tag.getInt(Peacemaker.SHOTS_ID) > 0 || tag.getBoolean(Peacemaker.RELOADING_ID));
     }
 
     @ModifyReturnValue(method = "shouldEntityAppearGlowing", at = @At("RETURN"))
@@ -89,6 +113,7 @@ public class MinecraftMixin {
     }
 
     // Highlights targets of the ranger's Focus, only on the focusing player's client
+    @SuppressWarnings("ConstantValue")
     @ModifyReturnValue(method = "shouldEntityAppearGlowing", at = @At("RETURN"))
     private boolean jcraft$rangerFocusGlow(boolean original, @Local(argsOnly = true) Entity entity) {
         if (original || player == null) return original;
@@ -96,4 +121,5 @@ public class MinecraftMixin {
                 JComponentPlatformUtils.getGunslinger(player).isFocusActive() &&
                 RangerFocusMove.selectOutlineTarget(player) == entity;
     }
+
 }

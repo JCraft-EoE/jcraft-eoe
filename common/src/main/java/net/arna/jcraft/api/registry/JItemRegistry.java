@@ -116,8 +116,26 @@ public interface JItemRegistry {
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.BRAWLER_SPEC_USER, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> HAMON_SPAWN_EGG = register("hamon_spawn_egg",
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.HAMON_SPEC_USER, BASE_COLOR, PART_1_COLOR, settings()));
+    RegistrySupplier<Item> PB_JONATHAN_SPAWN_EGG = register("pb_jonathan_spawn_egg",
+            () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.PB_JONATHAN, BASE_COLOR, PART_1_COLOR, settings()));
+    RegistrySupplier<Item> PB_SPEEDWAGON_SPAWN_EGG = register("pb_speedwagon_spawn_egg",
+            () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.PB_SPEEDWAGON, BASE_COLOR, PART_1_COLOR, settings()));
+    RegistrySupplier<Item> ZEPPELI_SPAWN_EGG = register("zeppeli_spawn_egg",
+            () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.ZEPPELI, BASE_COLOR, PART_1_COLOR, settings()));
+    RegistrySupplier<Item> JACK_THE_RIPPER_SPAWN_EGG = register("jack_the_ripper_spawn_egg",
+            () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.JACK_THE_RIPPER, BASE_COLOR, PART_1_COLOR, settings()));
+    RegistrySupplier<Item> TARKUS_SPAWN_EGG = register("tarkus_spawn_egg",
+            () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.TARKUS, BASE_COLOR, PART_1_COLOR, settings()));
+    RegistrySupplier<Item> BRUFORD_SPAWN_EGG = register("bruford_spawn_egg",
+            () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.BRUFORD, BASE_COLOR, PART_1_COLOR, settings()));
+    RegistrySupplier<Item> DOOBIE_SPAWN_EGG = register("doobie_spawn_egg",
+            () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.DOOBIE, BASE_COLOR, PART_1_COLOR, settings()));
+    RegistrySupplier<Item> WANG_CHEN_SPAWN_EGG = register("wang_chen_spawn_egg",
+            () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.WANG_CHEN, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> TONPETTY_SPAWN_EGG = register("tonpetty_spawn_egg",
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.TONPETTY, BASE_COLOR, PART_1_COLOR, settings()));
+    RegistrySupplier<Item> PB_DIO_SPAWN_EGG = register("pb_dio_spawn_egg",
+            () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.PB_DIO, BASE_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> VAMPIRE_SPAWN_EGG = register("vampire_spawn_egg",
             () -> new ArchitecturySpawnEggItem(JEntityTypeRegistry.VAMPIRE_SPEC_USER, PART_2_COLOR, PART_1_COLOR, settings()));
     RegistrySupplier<Item> ANUBIS_USER_SPAWN_EGG = register("anubis_user_spawn_egg",
@@ -138,6 +156,7 @@ public interface JItemRegistry {
     RegistrySupplier<Item> FOOLISH_SAND_BLOCK = register("foolish_sand_block",
             () -> new BlockItem(JBlockRegistry.FOOLISH_SAND_BLOCK.get(), settings()));
     RegistrySupplier<Item> SOUL_BLOCK = register("soul_block", () -> new BlockItem(JBlockRegistry.SOUL_BLOCK.get(), settings()));
+    RegistrySupplier<Item> FAKE_BLOCK = register("fake_block", () -> new BlockItem(JBlockRegistry.FAKE_BLOCK.get(), settings()));
     RegistrySupplier<Item> METEORITE_BLOCK = register("meteorite_block", () -> new BlockItem(JBlockRegistry.METEORITE_BLOCK.get(), settings()));
     RegistrySupplier<Item> POLISHED_METEORITE_BLOCK = register("polished_meteorite_block", () -> new BlockItem(JBlockRegistry.POLISHED_METEORITE_BLOCK.get(), settings()));
     RegistrySupplier<Item> METEORITE_IRON_ORE_BLOCK = register("meteorite_iron_ore_block",
@@ -152,6 +171,10 @@ public interface JItemRegistry {
             () -> new BlockItem(JBlockRegistry.SOUL_WOOD_BLOCK.get(), settings()));
     RegistrySupplier<Item> COFFIN_BLOCK = register("coffin",
             () -> new BlockItem(JBlockRegistry.COFFIN_BLOCK.get(), settings()));
+    RegistrySupplier<Item> SPIKE_BLOCK = register("spike_block",
+            () -> new BlockItem(JBlockRegistry.SPIKE_BLOCK.get(), settings()));
+    RegistrySupplier<Item> SPIKE_TRAP_BLOCK = register("spike_trap_block",
+            () -> new BlockItem(JBlockRegistry.SPIKE_TRAP_BLOCK.get(), settings()));
 
     static <T extends Item> RegistrySupplier<T> register(String id, Supplier<? extends T> supplier) {
         RegistrySupplier<T> item = ITEM_REGISTRY.register(id, supplier);

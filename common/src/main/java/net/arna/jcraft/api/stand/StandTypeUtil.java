@@ -6,15 +6,14 @@ import net.arna.jcraft.api.JRegistries;
 import net.arna.jcraft.api.registry.JStandTypeRegistry;
 import net.arna.jcraft.api.registry.JTagRegistry;
 import net.arna.jcraft.common.data.AttackerDataLoader;
+import net.arna.jcraft.platform.JPlatformUtils;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.GameRules;
-import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -36,26 +35,6 @@ public class StandTypeUtil {
      */
     public static boolean isNone(final StandType type) {
         return type == null || type == JStandTypeRegistry.NONE.get();
-    }
-
-    /**
-     * Checks if the given stand type is in the specified tag.
-     * @param type the type to check
-     * @param tag the tag to check against
-     * @param registryAccess not <code>null</code>, needed for lookups, can be gotten via {@link Level#registryAccess()} for example
-     * @return <code>true</code> if the type is in the tag, <code>false</code> otherwise. If <code>type</code> or <code>tag</code>
-     * is <code>null</code>, will return <code>false</code>.
-     */
-    public static boolean isIn(final StandType type, final TagKey<StandType> tag, final @NonNull RegistryAccess registryAccess) {
-        if (type == null || tag == null) {
-            return false;
-        }
-        final var keyOptional = registryAccess.registryOrThrow(JRegistries.STAND_TYPE_REGISTRY_KEY).getResourceKey(type);
-        if (keyOptional.isEmpty()) {
-            return false;
-        }
-        final var holderOptional = registryAccess.lookupOrThrow(JRegistries.STAND_TYPE_REGISTRY_KEY).get(keyOptional.get());
-        return holderOptional.isPresent() && holderOptional.get().is(tag);
     }
 
     /**
@@ -143,8 +122,8 @@ public class StandTypeUtil {
         }
         final List<StandType> types = streamAllObtainable()
                 .filter(type -> (includeEvolutions || !type.getData().isEvolution()) &&
-                        (!filterPlayerBlacklist || !isIn(type, JTagRegistry.PLAYER_STAND_BLACKLIST, registryAccess)) &&
-                        (!filterMobBlacklist || !isIn(type, JTagRegistry.MOB_STAND_BLACKLIST, registryAccess)))
+                        (!filterPlayerBlacklist || !JPlatformUtils.isStandIn(type, JTagRegistry.PLAYER_STAND_BLACKLIST, registryAccess)) &&
+                        (!filterMobBlacklist || !JPlatformUtils.isStandIn(type, JTagRegistry.MOB_STAND_BLACKLIST, registryAccess)))
                 .toList();
         return types.get(random.nextInt(types.size()));
     }

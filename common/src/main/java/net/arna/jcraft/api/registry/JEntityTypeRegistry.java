@@ -9,10 +9,19 @@ import net.arna.jcraft.JCraft;
 import net.arna.jcraft.api.spec.SpecUserMob;
 import net.arna.jcraft.common.entity.*;
 import net.arna.jcraft.common.entity.npc.AyaTsujiEntity;
+import net.arna.jcraft.common.entity.npc.BrufordEntity;
 import net.arna.jcraft.common.entity.npc.DarbyOlderEntity;
 import net.arna.jcraft.common.entity.npc.DarbyYoungerEntity;
+import net.arna.jcraft.common.entity.npc.DoobieEntity;
+import net.arna.jcraft.common.entity.npc.JackTheRipperEntity;
+import net.arna.jcraft.common.entity.npc.PbDioEntity;
+import net.arna.jcraft.common.entity.npc.PbJonathanEntity;
+import net.arna.jcraft.common.entity.npc.PbSpeedwagonEntity;
 import net.arna.jcraft.common.entity.npc.PetshopEntity;
+import net.arna.jcraft.common.entity.npc.TarkusEntity;
 import net.arna.jcraft.common.entity.npc.TonpettyEntity;
+import net.arna.jcraft.common.entity.npc.WangChenEntity;
+import net.arna.jcraft.common.entity.npc.ZeppeliEntity;
 import net.arna.jcraft.common.entity.projectile.*;
 import net.arna.jcraft.common.entity.spec.AnubisSpecUser;
 import net.arna.jcraft.common.entity.spec.BrawlerSpecUser;
@@ -670,6 +679,78 @@ public interface JEntityTypeRegistry {
                     .build("tonpetty")
     );
 
+    RegistrySupplier<EntityType<DoobieEntity>> DOOBIE = ENTITY_TYPE_REGISTRY.register(JCraft.id("doobie"),
+            () -> EntityType.Builder.of(
+                            (EntityType<DoobieEntity> entityType, Level world) -> new DoobieEntity(world),
+                            MobCategory.CREATURE
+                    ).sized(0.6f, 2.2f)
+                    .build("doobie")
+    );
+
+    RegistrySupplier<EntityType<PbDioEntity>> PB_DIO = ENTITY_TYPE_REGISTRY.register(JCraft.id("pb_dio"),
+            () -> EntityType.Builder.of(
+                            (EntityType<PbDioEntity> entityType, Level world) -> new PbDioEntity(world),
+                            MobCategory.CREATURE
+                    ).sized(0.6f, 2f)
+                    .build("pb_dio")
+    );
+
+    RegistrySupplier<EntityType<PbJonathanEntity>> PB_JONATHAN = ENTITY_TYPE_REGISTRY.register(JCraft.id("pb_jonathan"),
+            () -> EntityType.Builder.of(
+                            (EntityType<PbJonathanEntity> entityType, Level world) -> new PbJonathanEntity(world),
+                            MobCategory.CREATURE
+                    ).sized(0.6f, 2.1f)
+                    .build("pb_jonathan")
+    );
+
+    RegistrySupplier<EntityType<PbSpeedwagonEntity>> PB_SPEEDWAGON = ENTITY_TYPE_REGISTRY.register(JCraft.id("pb_speedwagon"),
+            () -> EntityType.Builder.of(
+                            (EntityType<PbSpeedwagonEntity> entityType, Level world) -> new PbSpeedwagonEntity(world),
+                            MobCategory.CREATURE
+                    ).sized(0.6f, 2.1f)
+                    .build("pb_speedwagon")
+    );
+
+    RegistrySupplier<EntityType<ZeppeliEntity>> ZEPPELI = ENTITY_TYPE_REGISTRY.register(JCraft.id("zeppeli"),
+            () -> EntityType.Builder.of(
+                            (EntityType<ZeppeliEntity> entityType, Level world) -> new ZeppeliEntity(world),
+                            MobCategory.CREATURE
+                    ).sized(0.6f, 2.1f)
+                    .build("zeppeli")
+    );
+
+    RegistrySupplier<EntityType<WangChenEntity>> WANG_CHEN = ENTITY_TYPE_REGISTRY.register(JCraft.id("wang_chen"),
+            () -> EntityType.Builder.of(
+                            (EntityType<WangChenEntity> entityType, Level world) -> new WangChenEntity(world),
+                            MobCategory.CREATURE
+                    ).sized(0.6f, 2f)
+                    .build("wang_chen")
+    );
+
+    RegistrySupplier<EntityType<BrufordEntity>> BRUFORD = ENTITY_TYPE_REGISTRY.register(JCraft.id("bruford"),
+            () -> EntityType.Builder.of(
+                            (EntityType<BrufordEntity> entityType, Level world) -> new BrufordEntity(world),
+                            MobCategory.CREATURE
+                    ).sized(0.6f, 2f)
+                    .build("bruford")
+    );
+
+    RegistrySupplier<EntityType<TarkusEntity>> TARKUS = ENTITY_TYPE_REGISTRY.register(JCraft.id("tarkus"),
+            () -> EntityType.Builder.of(
+                            (EntityType<TarkusEntity> entityType, Level world) -> new TarkusEntity(world),
+                            MobCategory.CREATURE
+                    ).sized(0.8f, 2.5f)
+                    .build("tarkus")
+    );
+
+    RegistrySupplier<EntityType<JackTheRipperEntity>> JACK_THE_RIPPER = ENTITY_TYPE_REGISTRY.register(JCraft.id("jack_the_ripper"),
+            () -> EntityType.Builder.of(
+                            (EntityType<JackTheRipperEntity> entityType, Level world) -> new JackTheRipperEntity(world),
+                            MobCategory.CREATURE
+                    ).sized(0.6f, 2f)
+                    .build("jack_the_ripper")
+    );
+
     RegistrySupplier<EntityType<ChariotRequiemEntity>> CHARIOT_REQUIEM = ENTITY_TYPE_REGISTRY.register(JCraft.id("chariot_requiem"),
             () -> EntityType.Builder.of(
                     WorldOnlyEntityFactory.from(ChariotRequiemEntity::new),
@@ -857,6 +938,15 @@ public interface JEntityTypeRegistry {
         EntityAttributeRegistry.register(DARBY_OLDER, DarbyOlderEntity::createDarbyOlderAttributes);
         EntityAttributeRegistry.register(DARBY_YOUNGER, DarbyYoungerEntity::createDarbyYoungerAttributes);
         EntityAttributeRegistry.register(TONPETTY, TonpettyEntity::createTonpettyAttributes);
+        EntityAttributeRegistry.register(DOOBIE, DoobieEntity::createDoobieAttributes);
+        EntityAttributeRegistry.register(PB_DIO, PbDioEntity::createPbDioAttributes);
+        EntityAttributeRegistry.register(PB_JONATHAN, PbJonathanEntity::createPbJonathanAttributes);
+        EntityAttributeRegistry.register(PB_SPEEDWAGON, PbSpeedwagonEntity::createPbSpeedwagonAttributes);
+        EntityAttributeRegistry.register(ZEPPELI, ZeppeliEntity::createZeppiliAttributes);
+        EntityAttributeRegistry.register(WANG_CHEN, WangChenEntity::createWangChenAttributes);
+        EntityAttributeRegistry.register(BRUFORD, BrufordEntity::createBrufordAttributes);
+        EntityAttributeRegistry.register(TARKUS, TarkusEntity::createTarkasAttributes);
+        EntityAttributeRegistry.register(JACK_THE_RIPPER, JackTheRipperEntity::createJackTheRipperAttributes);
 
         EntityAttributeRegistry.register(METALLICA, MetallicaEntity::createMobAttributes);
         EntityAttributeRegistry.register(THE_HAND, TheHandEntity::createMobAttributes);

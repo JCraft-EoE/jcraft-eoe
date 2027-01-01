@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:pressure_plates",
+    "#minecraft:wool_carpets",
+    "minecraft:vine",
+    "minecraft:moss_carpet"
+  ]
+}

@@ -1,70 +1,78 @@
 # Changelog
 ## General
-* **new Ranger Spec**, use `/spec about`
-* Counters no longer trigger on projectiles, poisons and very weak non-stand attacks
+* added Stand blacklists via tags (see below)
+* added Disc Cases (see below)
+* added a shader for the Devil's Palm (which is currently only accessible via Single Biome world generation or changing biomes in your world)
+* added trap blocks (see below)
+* added a bunch of new NPCs (see below)
+* updated AzureLib
+* technical changes that are supposed to increase mod compatibility but might bring undiscovered bugs
 ### Stands & Specs
-* Ranger Spec:
-  * Can roll and slide
-  * Has a free item space (holster)
-  * Use Holster item to unlock Spec
-  * Focus move make all projectiles owned by the user homed in on the highlighted entity
-* Introduced Spec damage type
-* Nerfed HG heavy
-* Aerosmith:
-  * Bomb inertia improved
-  * Overheat is harsher now
-* Poison UI for PHD:
-  * Purple indicates normal virus status effect
-  * White indicates virus cleanse, removing the affected entity's virus effect
-  * Black indicates blindness, weakness, and slowness
-* C-Moon:
-  * Updated skins and animations
-  * Buffed cr.H
-* GE:
-  * New cr.S2 and cr.Hvy
-  * Updated Tree and Vine models
-  * Made Vine setups easier
-* Nerfed TW Donut
-* Nerfed MiH Speed
-* Buffed STW Special 3
-* Minor SC rework
-* Rebalanced the Sun
-* Vampire:
-  * Nerfed Bloodsuck
-  * Added cooldown to blood bottles
-* Buffed Hamon Wave
-* Nerfed Anubis damage
-* Colour corrections for SPTW Skin 1
-* New Mandom sounds
-* Force-feeding via Throwing now requires hunger on the target
-* Nerfed ts damage scaling
-* Increase starting gauge amount
-* Stands are now immune to cacti
-* Stand Disc image updates
+* Mandom now has a gauge visually indicating how much time is left for rewind
+* Magician's Red
+  * Ankhs are now stackable on furnaces (if you didn't know, MR can light furnaces)
+  * Crossfire Hurricane and Flamethrower can smelt items in-world (campfire recipes only)
+* Killer Queen's Detonate damage is now configurable via datapacks
+* Mining Fatigue now also affects Stand block breaking
+* Vampire Spec Users can now revive Piglins and Hoglins as their zombified versions
+### NPCs
+These can NOT be encountered in Survival, only via their Spawn Eggs in the Creative Menu or via `/summon`!
+* added Jonathan Joestar
+* added Speedwagon (from Part 1)
+* added Zeppeli
+* added Jack the Ripper
+* added Tarkas
+* added Bruford
+* added Doobie
+* added Wang Chen
+* added Dio Brando (from Part 1 and as a Boss), gives Mining Fatigue like an Elder Guardian
 ### Blocks & Items
-* Fragile Discs introduced: Spec and Stand discs that can only be used once
-* Added recipe for Bullet item
-* Added Peacemaker item: it's a gun that needs Bullets
-* Added Holster item: use to get Ranger Spec
-* Guns share a cooldown now
-* Bullet projectiles are now armor-piercing
-* Added aiming to gun, reducing its spread
-### Effects
-* Out-of-Body effect knocks camera out
-### Languages
-* Added Italian and Chilean-Spanish translation
+* improved the sleeping messages for coffins
+* Disc Case
+  * can contain any item tagged with `jcraft:discs`, which includes stand and spec discs
+  * tiers are Flint, Copper, Iron, Gold, Emerald, Diamond
+  * base tier starts with 2 slots and each tier upgrade adds 2 slots
+  * the base tier can be crafted with 6 Wool and in the middle an empty Disc between 2 Flints
+  * the advanced ones can be crafted with the respective ingots/gems in the anvil
+* Fake Block
+  * looks like bedrock in the Creative Menu
+  * after being placed, right-click with another block to make the fake block become that block visibly
+  * on redstone signal, Fake Block falls down like Gravel/Sand and becomes the blocks they faked
+  * doesn't drop when mined, cannot be crafted, unobtainable in Survival
+* Spike Block: 
+  * spikes that slows down and does ouchie, except when a tag applies to the Entity (see below)
+  * doesn't drop when mined, cannot be crafted, unobtainable in Survival
+* Spike Trap Block:
+  * emits spikes on redstone signal in empty or specially designated spaces around it
+  * retracts those spikes when redstone signal is gone
+  * broken spikes might re-emerge if you aren't careful
+  * breaking the Spike Trap Block destroys its emitted spikes
+  * need stone pickaxe or better to break and drop
+  * cannot be crafted
+* Peacemaker now has tooltips
+* Dispenser can now fire Knife Bundle, Gas Can and Matchbox items
+### Server Configs
+* added server config `jcraft:start_with_spec`, which will give players a spec on first world join if they don't have one already, off by default
+* added server config `jcraft:start_with_stand`, which will give players a stand on first world join if they don't have one already, off by default
+* added server config `jcraft:cream_void_visible`, which when disabled will make Cream's void invisible like in the series, on by default
+### Tags
+* new tag `jcraft:mob_stand_blacklist` contains stands that non-players can never have (won't change already assigned stands), empty by default
+* new tag `jcraft:stand_blacklist` contains stands that players cannot obtain (won't change already obtained stands), empty be default
+* new tag `jcraft:replaced_by_spikes_from_trap` contains blocks that can be replaced by spikes coming out of a Spike Trap, default only includes carpets, pressure plates and vines
+* added `jcraft:spike_block` and `jcraft:spike_trap_block` to `jcraft:iron_blocks`, i.e. they can be used to harvest iron for Metallica
+* new tag `jcraft:immune_to_spikes` contains entities that are not hurt by spikes, only contains stands by default
+* new tag `jcraft:minibosses` contains entities that are not quite bosses, but not quite average mobs either, only contains the MC Giant and the new NPCs sans Dio by default
+* added `jcraft:pb_dio` to `jcraft:bosses`
+* new tag `jcraft:cannot_be_revived` contains entities that Vampire Spec Users can never revive, only contains bosses and minibosses by default
 ### Bug Fixes
-* Fixed Anubis infinite Combo
-* Fixed SHA dealing double damage
-* PH poison doesn't knock back
-* Fixed PH chasing Hamon Wave
-* Fixed Pointed Dripstone crash when dropped by AS
-* Fixed time-stopping remote stands
-* Fixed The Fool Ult erasing blocks
-* Fixed old particle velocity bug for BlockProjectile
-* Fixed Stand placement in north/south gravity
-* Play correct block break noise for BlockProjectile
-* Fixed some animation issues
+* fixed Mock Items (from Mandom) not being stackable and sometimes not being correctly resolvable
+* Peacemaker use no longer starts breaking blocks when the gun is loaded
+* force-feeding bowl food now leaves behind a bowl, closes [#297](https://github.com/JCraft-EoE/jcraft-eoe/issues/297)
+* Combo Breaker no longer pushes Creative and Spectator players back, closes [#315](https://github.com/JCraft-EoE/jcraft-eoe/issues/315)
+* explosions from AU attracted items no longer affect Creative or Spectator players
+* fixed the attitude of enslaved mobs (they can no longer attack their masters), this also closes [#64](https://github.com/JCraft-EoE/jcraft-eoe/issues/64)
+* fixed Coffin Block dropping when destroyed in Creative, closes [#57](https://github.com/JCraft-EoE/jcraft-eoe/issues/57)
+* fixed invisible Metallica users being exposed by effect particles, closes [#138](https://github.com/JCraft-EoE/jcraft-eoe/issues/138)
 
 ## Known Bugs
 * see https://github.com/JCraft-EoE/jcraft-eoe/issues?q=is%3Aissue%20state%3Aopen%20type%3ABug

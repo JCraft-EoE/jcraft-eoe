@@ -35,6 +35,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
@@ -647,6 +648,17 @@ public abstract class AbstractSimpleAttack<T extends AbstractSimpleAttack<T, A>,
         mult *= mult;
 
         float strength = getBlockDestructionMultiplier(attacker) * JServerConfig.BLOCK_BREAKAGE_MULTIPLIER.getValue();
+        if (attacker.hasUser()) {
+            final LivingEntity user = attacker.getUserOrThrow();
+            if (user.hasEffect(MobEffects.DIG_SLOWDOWN)) {
+                strength *= switch (user.getEffect(MobEffects.DIG_SLOWDOWN).getAmplifier()) {
+                    case 0 -> 0.3F;
+                    case 1 -> 0.09F;
+                    case 2 -> 0.0027F;
+                    default -> 8.1E-4F;
+                };
+            }
+        }
         return (float) (JBlockBreaker.calcBreakage(level, pos, strength) * mult);
     }
 

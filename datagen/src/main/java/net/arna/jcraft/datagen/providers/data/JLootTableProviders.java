@@ -40,6 +40,7 @@ public class JLootTableProviders {
             dropSelf(JBlockRegistry.HOT_SAND_BLOCK.get());
             dropSelf(JBlockRegistry.STELLAR_IRON_BLOCK.get());
             dropSelf(JBlockRegistry.CINDERELLA_GREEN_BLOCK.get());
+            dropSelf(JBlockRegistry.SPIKE_TRAP_BLOCK.get());
         }
     }
 
@@ -58,6 +59,12 @@ public class JLootTableProviders {
             addDrop(JEntityTypeRegistry.DARBY_OLDER.get(), this::darbyOlderLoot);
             addDrop(JEntityTypeRegistry.ANUBIS_SPEC_USER.get(), this::anubisSpecUserLoot);
             addDrop(JEntityTypeRegistry.BRAWLER_SPEC_USER.get(), this::brawlerSpecUserLoot);
+            addDrop(JEntityTypeRegistry.PB_DIO.get(), this::emptyLoot);
+            addDrop(JEntityTypeRegistry.PB_JONATHAN.get(), this::emptyLoot);
+        }
+
+        private LootTable.Builder emptyLoot(EntityType<?> type) {
+            return LootTable.lootTable();
         }
 
         // loot builder for Petshop
