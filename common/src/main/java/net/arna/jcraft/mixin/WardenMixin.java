@@ -8,7 +8,7 @@ import net.minecraft.world.entity.monster.warden.Warden;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Warden.class)
-public class WardenMixin {
+public abstract class WardenMixin {
 
     @WrapMethod(method = "canTargetEntity")
     public boolean jcraft$dontAttackOwnStand(final Entity entity, final Operation<Boolean> original) {

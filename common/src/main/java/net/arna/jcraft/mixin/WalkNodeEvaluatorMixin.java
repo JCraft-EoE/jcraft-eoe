@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(WalkNodeEvaluator.class)
-public class WalkNodeEvaluatorMixin {
+public abstract class WalkNodeEvaluatorMixin {
 
     @WrapOperation(method = "checkNeighbourBlocks", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/world/level/block/Block;)Z", ordinal = 0))
     private static boolean jcraft$recognizeSpikesAsDangerous(final BlockState instance, final Block block, final Operation<Boolean> original) {
