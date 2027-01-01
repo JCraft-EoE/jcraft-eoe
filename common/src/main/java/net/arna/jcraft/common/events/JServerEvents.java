@@ -184,7 +184,7 @@ public class JServerEvents {
 
             AABB burstHitbox = createBurstHitbox(pPos);
             List<? extends Entity> toPush = player.level().getEntitiesOfClass(Entity.class, burstHitbox,
-                    EntitySelector.LIVING_ENTITY_STILL_ALIVE.and(e -> !filter.contains(e)));
+                    EntitySelector.NO_CREATIVE_OR_SPECTATOR.and(EntitySelector.LIVING_ENTITY_STILL_ALIVE.and(e -> !filter.contains(e))));
             JUtils.displayHitbox(player.level(), burstHitbox);
 
             for (Entity ent : toPush) {
