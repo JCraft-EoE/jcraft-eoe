@@ -8,7 +8,8 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import it.unimi.dsi.fastutil.objects.ObjectSet;
 import net.arna.jcraft.client.rendering.api.callbacks.PostWorldRenderCallback;
-import net.arna.jcraft.client.rendering.skybox.SkyBoxManager;
+import net.arna.jcraft.client.rendering.shader.JShaderRegistry;
+import net.arna.jcraft.client.rendering.shader.TimestopShaderEffect;
 import net.arna.jcraft.client.util.BlockBreakerClient;
 import net.arna.jcraft.client.util.JClientUtils;
 import net.arna.jcraft.mixin_logic.StillDepthHolder;
@@ -53,6 +54,9 @@ public abstract class LevelRendererMixin {
     private void jcraft$hookPostWorldRender(PoseStack matrices, float tickDelta, long nanoTime, boolean renderBlockOutline,
                                             Camera camera, GameRenderer renderer, LightTexture lmTexManager, Matrix4f matrix4f, CallbackInfo ci) {
         ((StillDepthHolder) Minecraft.getInstance().getMainRenderTarget()).jcraft$freezeDepth();
+
+        TimestopShaderEffect.freezeInvTransformMat();
+        if (JShaderRegistry.TIMESTOP_EFFECT != null) JShaderRegistry.TIMESTOP_EFFECT.update(tickDelta);
         PostWorldRenderCallback.EVENT.invoker().onWorldRendered(matrices, camera, tickDelta, nanoTime);
     }
 
@@ -81,17 +85,6 @@ public abstract class LevelRendererMixin {
         if (!JClientUtils.isInTSRange(Minecraft.getInstance().cameraEntity)) {
             original.call();
         }
-    }
-
-    @WrapMethod(method = "renderSky")
-    private void jcraft$renderSky(final PoseStack poseStack, final Matrix4f projectionMatrix, final float partialTick, final Camera camera, final boolean isFoggy, final Runnable skyFogSetup, final Operation<Void> original) {
-        SkyBoxManager skyboxManager = SkyBoxManager.getInstance();
-        if (skyboxManager.isEnabled() && skyboxManager.getCurrentSkybox() != null) {
-            skyFogSetup.run();
-            skyboxManager.renderSkyBox(poseStack, projectionMatrix, partialTick, camera, isFoggy);
-            return;
-        }
-        original.call(poseStack, projectionMatrix, partialTick, camera, isFoggy, skyFogSetup);
     }
 
     @ModifyArg(method = "renderEntity",

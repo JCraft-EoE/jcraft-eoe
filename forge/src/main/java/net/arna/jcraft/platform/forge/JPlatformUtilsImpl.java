@@ -3,11 +3,7 @@ package net.arna.jcraft.platform.forge;
 import lombok.NonNull;
 import net.arna.jcraft.api.JRegistries;
 import net.arna.jcraft.api.stand.StandType;
-import net.arna.jcraft.client.rendering.api.MultiInstancePostProcessor;
-import net.arna.jcraft.client.rendering.post.TimestopShaderFX;
 import net.arna.jcraft.common.menu.DiscCaseMenu;
-import net.arna.jcraft.forge.client.JShaderRegistry;
-import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,18 +16,6 @@ import net.minecraftforge.registries.IForgeRegistry;
 import net.minecraftforge.registries.RegistryManager;
 
 public class JPlatformUtilsImpl {
-
-    public static MultiInstancePostProcessor<TimestopShaderFX> getZaWarudo(){
-        return JShaderRegistry.ZA_WARUDO;
-    }
-
-    public static ShaderInstance getTest() {
-        return JShaderRegistry.TEST.getInstance().get();
-    }
-
-    public static ShaderInstance getRred() {
-        return JShaderRegistry.RREDE.getInstance().get();
-    }
 
     public static void callDiscCaseMenu(final ServerPlayer player) {
         player.openMenu(new MenuProvider() {

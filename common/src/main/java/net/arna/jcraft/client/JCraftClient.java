@@ -32,15 +32,13 @@ import net.arna.jcraft.client.input.TrackedKeyBinding;
 import net.arna.jcraft.client.net.ClientPacketHandler;
 import net.arna.jcraft.client.particle.*;
 import net.arna.jcraft.client.registry.JClientEventsRegistry;
-import net.arna.jcraft.client.registry.JRenderLayerRegistry;
 import net.arna.jcraft.client.renderer.armor.ArmorRenderer;
 import net.arna.jcraft.client.renderer.effects.AttackHitboxEffectRenderer;
 import net.arna.jcraft.client.renderer.effects.TimeErasePredictionEffectRenderer;
 import net.arna.jcraft.client.renderer.item.GasCanItemRenderer;
 import net.arna.jcraft.client.renderer.item.PeacemakerItemRenderer;
 import net.arna.jcraft.client.rendering.RenderHandler;
-import net.arna.jcraft.client.rendering.StandUserPoseLoader;
-import net.arna.jcraft.client.rendering.handler.*;
+import net.arna.jcraft.client.rendering.shader.JShaderRegistry;
 import net.arna.jcraft.client.sound.BoundSoundClient;
 import net.arna.jcraft.client.util.BlockBreakerClient;
 import net.arna.jcraft.client.util.ClientEntityHandlerImpl;
@@ -129,7 +127,6 @@ public class JCraftClient {
         JClientConfig.load();
 
         ReloadListenerRegistry.register(PackType.CLIENT_RESOURCES, new DecimalFormatUpdater());
-        ReloadListenerRegistry.register(PackType.CLIENT_RESOURCES, StandUserPoseLoader::onReload);
 
         GravityChannelClient.init();
 
@@ -139,11 +136,11 @@ public class JCraftClient {
 
         // Rendering
         RenderTypeRegistry.register(RenderType.cutout(), JBlockRegistry.SPIKE_BLOCK.get());
-        JRenderLayerRegistry.init();
         RenderHandler.init();
         JClientEventsRegistry.registerClientEvents();
         JCraftAbilityHud.init();
         PoseModifiers.register();
+        JShaderRegistry.init();
 
         AzArmorRendererRegistry.register(ArmorRenderer.simple("stone_mask"), JItemRegistry.STONE_MASK.get());
         AzArmorRendererRegistry.register(ArmorRenderer.simple("red_hat"), JItemRegistry.RED_HAT.get());
@@ -151,22 +148,12 @@ public class JCraftClient {
         AzItemRendererRegistry.register(JItemRegistry.GAS_CAN.get(), GasCanItemRenderer::new);
         AzItemRendererRegistry.register(JItemRegistry.PEACEMAKER.get(), PeacemakerItemRenderer::new);
 
-        SpecialParticleShaderHandler.INSTANCE.init();
-        ZaWarudoShaderHandler.INSTANCE.init();
-        CrimsonShaderHandler.INSTANCE.init();
-        EpitaphVignetteShaderHandler.INSTANCE.init();
-        MandomRewindShaderHandler.INSTANCE.init();
-        RangerFocusShaderHandler.INSTANCE.init();
-        DevilsPalmShaderHandler.INSTANCE.init();
-
-        // Renderer registration
-
         ClientPacketHandler.init();
 
         AttackHitboxEffectRenderer.init();
         TimeErasePredictionEffectRenderer.init();
     }
-    
+
     public static void registerKeyBindings(@Nullable Consumer<KeyMapping> register) {
         Consumer<KeyMapping> consumer = MoreObjects.firstNonNull(register, KeyMappingRegistry::register);
 
@@ -285,13 +272,11 @@ public class JCraftClient {
         ParticleProviderRegistry.register(JParticleTypeRegistry.INVERSION, InversionParticle.Factory::new);
         ParticleProviderRegistry.register(JParticleTypeRegistry.BREATH, BreathParticle.Factory::new);
         ParticleProviderRegistry.register(JParticleTypeRegistry.SUN_LOCK_ON, BackstabParticle.Factory::new); // 9 frames, reusing
-        ParticleProviderRegistry.register(JParticleTypeRegistry.LOCK_ON, LockOnParticle.Factory::new);
         ParticleProviderRegistry.register(JParticleTypeRegistry.PURPLE_HAZE_CLOUD, PurpleHazeCloudParticle.Factory::new);
         ParticleProviderRegistry.register(JParticleTypeRegistry.PURPLE_HAZE_PARTICLE, PurpleHazeErraticParticle.Factory::new);
         ParticleProviderRegistry.register(JParticleTypeRegistry.DAMAGE_NUMBER, DamageNumberParticle.Factory::new);
         ParticleProviderRegistry.register(JParticleTypeRegistry.HAMON_SPARK, provider -> new HitsparkParticle.Factory(provider, 0.2f, 6));
         ParticleProviderRegistry.register(JParticleTypeRegistry.LEMON, LemonParticle.Factory::new);
-        ParticleProviderRegistry.register(JParticleTypeRegistry.METALLICA_MOSH, MoshParticle.Factory::new);
     }
 
     @Getter

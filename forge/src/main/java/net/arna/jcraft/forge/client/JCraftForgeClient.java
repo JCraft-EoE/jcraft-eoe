@@ -14,6 +14,8 @@ import net.arna.jcraft.client.gui.hud.EpitaphOverlay;
 import net.arna.jcraft.client.particle.*;
 import net.arna.jcraft.client.renderer.block.CoffinTileRenderer;
 import net.arna.jcraft.client.renderer.block.FakeBlockRenderer;
+import net.arna.jcraft.client.rendering.StandUserPoseLoader;
+import net.arna.jcraft.client.rendering.shader.JShaderRegistry;
 import net.arna.jcraft.forge.JCraftForge;
 import net.arna.jcraft.forge.capability.impl.entity.GrabCapability;
 import net.arna.jcraft.forge.capability.impl.entity.GravityCapability;
@@ -32,6 +34,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.ConfigScreenHandler;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -54,6 +57,12 @@ import static net.arna.jcraft.forge.capability.impl.world.ShockwaveHandlerCapabi
 
 @Mod.EventBusSubscriber(value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD, modid = JCraft.MOD_ID)
 public class JCraftForgeClient {
+
+    @SubscribeEvent
+    public static void handleShaderReload(final RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener(StandUserPoseLoader::onReload);
+        event.registerReloadListener(JShaderRegistry::onReload);
+    }
 
     @SubscribeEvent
     public static void handleClientSetup(final FMLClientSetupEvent event) {
