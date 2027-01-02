@@ -6,6 +6,7 @@ import lombok.NonNull;
 import net.arna.jcraft.api.attack.MoveType;
 import net.arna.jcraft.api.attack.enums.MobilityType;
 import net.arna.jcraft.api.attack.moves.AbstractMove;
+import net.arna.jcraft.api.stand.StandEntity;
 import net.arna.jcraft.common.entity.stand.MadeInHeavenEntity;
 import net.arna.jcraft.common.util.JUtils;
 import net.arna.jcraft.api.registry.JParticleTypeRegistry;
@@ -55,9 +56,11 @@ public final class CircleAttack extends AbstractMove<CircleAttack, MadeInHeavenE
 
         LivingEntity target = null;
         if (hit != null && hit.getEntity() instanceof LivingEntity living) {
-            final LivingEntity mapped = JUtils.getUserIfStand(living); // circle the stand's user, not the stand
-            if (mapped != user) {
-                target = mapped;
+            if (living instanceof final StandEntity<?,?> stand && !stand.isRemote()) {
+                living = JUtils.getUserIfStand(living); // circle the stand's user, not the stand
+            }
+            if (living != user) {
+                target = living;
             }
         }
 
