@@ -11,6 +11,7 @@ import net.arna.jcraft.common.entity.stand.MadeInHeavenEntity;
 import net.arna.jcraft.common.util.JUtils;
 import net.arna.jcraft.api.registry.JParticleTypeRegistry;
 import net.arna.jcraft.api.registry.JStatusRegistry;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
@@ -66,7 +67,7 @@ public final class CircleAttack extends AbstractMove<CircleAttack, MadeInHeavenE
 
         attacker.setCirclingTarget(target);
         this.target = new WeakReference<>(target);
-        orbitProg = user.getYHeadRot();
+        orbitProg = user.getYHeadRot() * Mth.DEG_TO_RAD;
     }
 
     @Override
