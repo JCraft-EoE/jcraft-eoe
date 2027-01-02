@@ -5,6 +5,7 @@ import dev.architectury.event.Event;
 import dev.architectury.event.EventFactory;
 import net.minecraft.client.Camera;
 
+@FunctionalInterface
 public interface PostWorldRenderCallback {
     // Much more efficient than using EventFactory#createLoop which uses reflection and proxies.
     Event<PostWorldRenderCallback> EVENT = EventFactory.of(callbacks ->
