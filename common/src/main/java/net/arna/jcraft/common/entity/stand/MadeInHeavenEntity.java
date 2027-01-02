@@ -30,6 +30,7 @@ import net.arna.jcraft.common.util.CooldownType;
 import net.arna.jcraft.common.util.JParticleType;
 import net.arna.jcraft.common.util.StandAnimationState;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
+import net.minecraft.client.Minecraft;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -53,6 +54,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
@@ -449,25 +451,24 @@ public class MadeInHeavenEntity extends StandEntity<MadeInHeavenEntity, MadeInHe
 
         if (level().isClientSide) {
             final Entity clientCircleTarget = getCircleTarget();
-            if (clientCircleTarget != null) {
-                lookAtWithoutReset(user, EntityAnchorArgument.Anchor.EYES, clientCircleTarget.getEyePosition());
+            if (clientCircleTarget != null && user == Minecraft.getInstance().player) {
+                // TODO this seems hacky
+                final Optional<CircleAttack> circleAttack = getMoveMap().findMoveByType(CircleAttack.class);
+                circleAttack.ifPresent(attack -> attack.tickOrbit(this, user, clientCircleTarget));
             }
 
-            // TODO move-related client ticking
-            if (getAccelTime() > 1) { // Updating on the client, to make sure all is smooth
+            if (getAccelTime() > 1) {
                 CircleAttack.createSpeedParticles(this, this);
+                final List<Entity> toCatch = level().getEntitiesOfClass(
+                        Entity.class,
+                        getBoundingBox().inflate(64),
+                        entity -> !(entity instanceof LivingEntity) && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(entity)
+                );
 
-                final List<Entity> toCatch = level().getEntitiesOfClass(Entity.class, // Lower range by 32 to reduce lag
-                        getBoundingBox().inflate(96), EntitySelector.NO_CREATIVE_OR_SPECTATOR);
-
-                for (Entity entity : toCatch) {
-                    if (entity instanceof LivingEntity) {
-                        continue;
-                    }
-                    if (entity.position().distanceToSqr(new Vec3(entity.xo, entity.yo, entity.zo)) > 0) {
+                for (final Entity entity : toCatch) {
+                    if (entity.position().distanceToSqr(entity.xo, entity.yo, entity.zo) > 1e-4) {
                         CircleAttack.createSpeedParticles(this, entity);
                     }
-                    entity.tick();
                 }
             }
 
@@ -587,21 +588,41 @@ public class MadeInHeavenEntity extends StandEntity<MadeInHeavenEntity, MadeInHe
         lastAppliedRamp = 0;
     }
 
-    // Copied from Entity#lookAt(EntityAnchor, Vec3d), but doesn't set prevYaw, prevPitch and prevHeadYaw to get rid of jitter.
-    private static void lookAtWithoutReset(LivingEntity entity, EntityAnchorArgument.Anchor anchorPoint, Vec3 target) {
-        entity.yRotO = entity.getYRot();
-        entity.yBodyRotO = entity.getVisualRotationYInDegrees();
-        entity.yHeadRotO = entity.getYHeadRot();
-        entity.xRotO = entity.getXRot();
+    // Copied from Entity#lookAt(EntityAnchor, Vec3d) and improved by cyber
+    public static void lookAtWithoutReset(final LivingEntity entity, final EntityAnchorArgument.Anchor anchorPoint, final Vec3 target, final float tickDelta, final boolean perFrame) {
+        float oldYRot = entity.getYRot();
+        float oldXRot = entity.getXRot();
+        float oldBodyRot = entity.yBodyRot;
+        float oldHeadRot = entity.yHeadRot;
 
-        Vec3 vec3d = anchorPoint.apply(entity);
-        double d = target.x - vec3d.x;
-        double e = target.y - vec3d.y;
-        double f = target.z - vec3d.z;
-        double g = Math.sqrt(d * d + f * f);
-        entity.setXRot(Mth.wrapDegrees((float) (-(Mth.atan2(e, g) * 57.2957763671875))));
-        entity.setYRot(Mth.wrapDegrees((float) (Mth.atan2(f, d) * 57.2957763671875) - 90.0f));
-        entity.setYHeadRot(entity.getYRot());
+        Vec3 eyePos = (anchorPoint == EntityAnchorArgument.Anchor.EYES)
+                ? entity.getEyePosition(tickDelta)
+                : anchorPoint.apply(entity);
+
+        double dx = target.x - eyePos.x;
+        double dy = target.y - eyePos.y;
+        double dz = target.z - eyePos.z;
+        double horizDist = Math.sqrt(dx * dx + dz * dz);
+
+        float newXRot = Mth.wrapDegrees((float) (-(Mth.atan2(dy, horizDist) * Mth.RAD_TO_DEG)));
+        float newYRot = Mth.wrapDegrees((float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0f);
+
+        entity.setXRot(newXRot);
+        entity.setYRot(newYRot);
+        entity.setYHeadRot(newYRot);
+        entity.setYBodyRot(newYRot);
+
+        if (perFrame) {
+            entity.xRotO = newXRot;
+            entity.yRotO = newYRot;
+            entity.yHeadRotO = newYRot;
+            entity.yBodyRotO = newYRot;
+        } else {
+            entity.xRotO = oldXRot;
+            entity.yRotO = newYRot + Mth.wrapDegrees(oldYRot - newYRot);
+            entity.yHeadRotO = newYRot + Mth.wrapDegrees(oldHeadRot - newYRot);
+            entity.yBodyRotO = newYRot + Mth.wrapDegrees(oldBodyRot - newYRot);
+        }
     }
 
     @Override

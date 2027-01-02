@@ -11,7 +11,6 @@ import net.arna.jcraft.common.entity.stand.MadeInHeavenEntity;
 import net.arna.jcraft.common.util.JUtils;
 import net.arna.jcraft.api.registry.JParticleTypeRegistry;
 import net.arna.jcraft.api.registry.JStatusRegistry;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
@@ -67,7 +66,7 @@ public final class CircleAttack extends AbstractMove<CircleAttack, MadeInHeavenE
 
         attacker.setCirclingTarget(target);
         this.target = new WeakReference<>(target);
-        orbitProg = user.getYHeadRot() * Mth.DEG_TO_RAD;
+        orbitProg = 0; // user.getYHeadRot() * Mth.DEG_TO_RAD; // start position (behind the target btw) doesn't matter
     }
 
     @Override
@@ -113,44 +112,52 @@ public final class CircleAttack extends AbstractMove<CircleAttack, MadeInHeavenE
         if (target == null || !target.isAlive() || target.isRemoved()) {
             circlingTime = 1;
         } else {
-            orbitProg += 0.15f;
-
-            boolean toExit = attacker.getCurrentMove() != null && attacker.getCurrentMove() != this;
-            Vec3 rotVec = user.getLookAngle();
-            Vec3 exitVel = Vec3.ZERO;
-            double side = attacker.getRemoteSideInput();
-            double forw = attacker.getRemoteForwardInput();
-
-            // This isn't normalized and idc - based
-            if (side != 0) {
-                exitVel = exitVel.add(rotVec.yRot(1.5707963f).scale(side));
-                toExit = true;
-            }
-            if (forw != 0) {
-                exitVel = exitVel.add(rotVec.scale(forw));
-                toExit = true;
-            }
-
-            final Vec3 newVelocity;
-            if (toExit) {
-                newVelocity = exitVel.add(0, 0.5, 0);
-                endCircle(attacker);
-            } else {
-                Vec3 orbitPos = target.getEyePosition().add(Math.sin(orbitProg) * 7, 0, Math.cos(orbitProg) * 7);
-                Vec3 towardsVel = orbitPos.subtract(user.position()).normalize();
-                double stabilization = user.position().distanceTo(orbitPos);
-                if (stabilization > 0.5) {
-                    stabilization = 0.5;
-                }
-                newVelocity = user.getDeltaMovement().scale(stabilization).add(towardsVel);
-            }
-
-            JUtils.setVelocity(user, newVelocity.x, newVelocity.y, newVelocity.z);
+            tickOrbit(attacker, user, target);
         }
 
         if (circlingTime == 1 || user.hasEffect(JStatusRegistry.DAZED.get())) {
             endCircle(attacker);
         }
+    }
+
+    public void tickOrbit(final MadeInHeavenEntity attacker, LivingEntity user, Entity target) {
+        orbitProg += 0.15f;
+
+        // On client, read local input directly (user.xxa / user.zza); on server, use remote input
+        double side = user.level().isClientSide ? user.xxa : attacker.getRemoteSideInput();
+        double forw = user.level().isClientSide ? user.zza : attacker.getRemoteForwardInput();
+
+        boolean toExit = attacker.getCurrentMove() != null && attacker.getCurrentMove() != this;
+        Vec3 rotVec = user.getLookAngle();
+        Vec3 exitVel = Vec3.ZERO;
+
+        if (side != 0) {
+            exitVel = exitVel.add(rotVec.yRot(1.5707963f).scale(side));
+            toExit = true;
+        }
+        if (forw != 0) {
+            exitVel = exitVel.add(rotVec.scale(forw));
+            toExit = true;
+        }
+
+        if (toExit) {
+            Vec3 newVelocity = exitVel.add(0, 0.5, 0);
+            user.setDeltaMovement(newVelocity);
+            if (!user.level().isClientSide) {
+                JUtils.setVelocity(user, newVelocity.x, newVelocity.y, newVelocity.z);
+                endCircle(attacker);
+            }
+            return;
+        }
+        Vec3 orbitPos = target.getEyePosition().add(Math.sin(orbitProg) * 7.0, 0, Math.cos(orbitProg) * 7.0);
+        Vec3 diff = orbitPos.subtract(user.position());
+        // prevent overshoot jitter when close to orbitPos
+        double dist = diff.length();
+        Vec3 towardsVel = dist > 1e-4 ? diff.scale(1.0 / dist) : Vec3.ZERO;
+        double stabilization = Math.min(dist, 0.5);
+        Vec3 newVelocity = user.getDeltaMovement().scale(stabilization).add(towardsVel);
+        user.setDeltaMovement(newVelocity);
+        user.hurtMarked = false; // prevents server from sending redundant motion packets every tick if desync is tiny
     }
 
     public static void createSpeedParticles(final MadeInHeavenEntity attacker, final Entity entity) {

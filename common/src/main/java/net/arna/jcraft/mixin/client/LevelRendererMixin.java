@@ -11,20 +11,23 @@ import net.arna.jcraft.client.rendering.api.callbacks.PostWorldRenderCallback;
 import net.arna.jcraft.client.rendering.skybox.SkyBoxManager;
 import net.arna.jcraft.client.util.BlockBreakerClient;
 import net.arna.jcraft.client.util.JClientUtils;
+import net.arna.jcraft.common.entity.stand.MadeInHeavenEntity;
+import net.arna.jcraft.common.util.JUtils;
 import net.arna.jcraft.mixin_logic.StillDepthHolder;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.server.level.BlockDestructionProgress;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.objectweb.asm.Opcodes;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -53,6 +56,20 @@ public abstract class LevelRendererMixin {
     private void jcraft$hookPostWorldRender(PoseStack matrices, float tickDelta, long nanoTime, boolean renderBlockOutline,
                                             Camera camera, GameRenderer renderer, LightTexture lmTexManager, Matrix4f matrix4f, CallbackInfo ci) {
         ((StillDepthHolder) Minecraft.getInstance().getMainRenderTarget()).jcraft$freezeDepth();
+
+        // smooth camera for MIH Circle attack
+        final LocalPlayer user = Minecraft.getInstance().player;
+        if (user != null && JUtils.getStand(user) instanceof final MadeInHeavenEntity mih) {
+            final Entity clientCircleTarget =  mih.getCircleTarget();
+            if (clientCircleTarget != null) {
+                final Vec3 targetEyes = clientCircleTarget.getEyePosition(tickDelta);
+                MadeInHeavenEntity.lookAtWithoutReset(user, EntityAnchorArgument.Anchor.EYES, targetEyes, tickDelta, true);
+                // Sync yRotO / xRotO so Minecraft doesn't re-interpolate from the previous tick's angle
+                user.yRotO = user.getYRot();
+                user.xRotO = user.getXRot();
+            }
+        }
+
         PostWorldRenderCallback.EVENT.invoker().onWorldRendered(matrices, camera, tickDelta, nanoTime);
     }
 
